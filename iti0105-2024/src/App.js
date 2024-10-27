@@ -10,22 +10,30 @@ import NoPage from "./pages/NoPage";
 import './App.css';
 
 export default function App() {
-  return (
-    <>
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="getpack" element={<GetPack />} />
-          <Route path="shop" element={<Shop />} />
-          <Route path="profile" element={<Profile />} />
-          <Route path="inventory" element={<Inventory />} />
-          <Route path="*" element={<NoPage />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
-    </>
-  );
+    const gradientStyle = {
+      height: '100vh',
+      background: 'linear-gradient(to bottom, black 0%, #260057 100%)',
+    };
+  
+    return (
+      <>
+        <div style={gradientStyle}>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<Layout />}>
+                <Route index element={<Home />} />
+                <Route path="getpack" element={<GetPack />} />
+                <Route path="shop" element={<Shop />} />
+                <Route path="profile" element={<Profile />} />
+                <Route path="inventory" element={<Inventory />} />
+                <Route path="*" element={<NoPage />} />
+              </Route>
+            </Routes>
+          </BrowserRouter>
+        </div>
+      </>
+    );
+    
 }
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
