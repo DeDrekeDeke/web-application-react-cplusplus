@@ -1,6 +1,6 @@
 import { Outlet, Link } from "react-router-dom";
 
-const Layout = () => {
+const NavBar = () => {
   return (
     <>
       <nav>
@@ -28,4 +28,4 @@ const Layout = () => {
   )
 };
 
-export default Layout;
+export default NavBar;
