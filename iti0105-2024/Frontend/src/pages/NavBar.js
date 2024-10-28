@@ -9,10 +9,10 @@ const NavBar = () => {
             <Link to="/iti0105-2024/public">Home page</Link>
           </li>
           <li>
-            <Link to="/GetPack">Get Pack</Link>
+            <Link to="/GetPack">Get Pack page</Link>
           </li>
           <li>
-            <Link to="/Shop">Shop</Link>
+            <Link to="/Shop">Shop page</Link>
           </li>
           <li>
             <Link to="/Profile">Profile page</Link>
