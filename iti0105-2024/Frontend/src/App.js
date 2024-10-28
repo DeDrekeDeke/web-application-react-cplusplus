@@ -1,6 +1,6 @@
 import ReactDOM from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Layout from "./pages/Layout";
+import NavBar from "./pages/NavBar";
 import Home from "./pages/Home";
 import GetPack from "./pages/GetPack";
 import Shop from "./pages/Shop";
@@ -20,7 +20,7 @@ export default function App() {
         <div style={gradientStyle}>
           <BrowserRouter>
             <Routes>
-              <Route path="/" element={<Layout />}>
+              <Route path="/" element={<NavBar />}>
                 <Route index element={<Home />} />
                 <Route path="getpack" element={<GetPack />} />
                 <Route path="shop" element={<Shop />} />
