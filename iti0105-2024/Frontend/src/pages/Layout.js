@@ -6,7 +6,7 @@ const NavBar = () => {
       <nav>
         <ul>
           <li>
-            <Link to="/">Home</Link>
+            <Link to="/iti0105-2024/public">Home</Link>
           </li>
           <li>
             <Link to="/GetPack">Get Pack</Link>
