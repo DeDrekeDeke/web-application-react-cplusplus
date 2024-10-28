@@ -17,7 +17,7 @@ const Layout = () => {
           <li>
             <Link to="/Profile">Profile</Link>
             <li>
-            <Link to="/Inventory">Inventory</Link>
+            <Link to="/Inventory">Inventory page</Link>
             </li>
           </li>
         </ul>
