@@ -6,18 +6,18 @@ const NavBar = () => {
       <nav>
         <ul>
           <li>
-            <Link to="/iti0105-2024/public">Home page</Link>
+            <Link to="/iti0105-2024/public">Home</Link>
           </li>
           <li>
-            <Link to="/GetPack">Get Pack page</Link>
+            <Link to="/GetPack">Get Pack</Link>
           </li>
           <li>
-            <Link to="/Shop">Shop page</Link>
+            <Link to="/Shop">Shop</Link>
           </li>
           <li>
-            <Link to="/Profile">Profile page</Link>
+            <Link to="/Profile">Profile</Link>
             <li>
-            <Link to="/Inventory">Inventory page</Link>
+            <Link to="/Inventory">Inventory</Link>
             </li>
           </li>
         </ul>
