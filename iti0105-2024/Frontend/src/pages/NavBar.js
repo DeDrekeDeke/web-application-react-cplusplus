@@ -1,21 +1,30 @@
-import './NavBar.css';
-import { NavLink } from 'react-router-dom';
-import "bootstrap/dist/css/bootstrap.css";
-import Col from "react-bootstrap/Col";
-import Row from "react-bootstrap/Row";
+import { Outlet, Link } from "react-router-dom";
 
 const NavBar = () => {
   return (
-      <nav className='navbar'>
-          <div className='nav-links '>
-            <Row>
-              <Col><NavLink className={({isActive}) => (isActive ? "active" : "nav-links")} to='../'>Home</NavLink></Col>
-              <Col><NavLink className={({isActive}) => (isActive ? "active" : "nav-links")} to='../getpack'>Get Pack</NavLink></Col>
-              <Col><NavLink className={({isActive}) => (isActive ? "active" : "nav-links")} to='../shop'>Shop</NavLink></Col>
-              <Col><NavLink className={({isActive}) => (isActive ? "active" : "nav-links")} to='../profile'>Profile</NavLink></Col>
-            </Row>
-          </div>
+    <>
+      <nav>
+        <ul>
+          <li>
+            <Link to="/iti0105-2024/public">Home</Link>
+          </li>
+          <li>
+            <Link to="/GetPack">Get Pack</Link>
+          </li>
+          <li>
+            <Link to="/Shop">Shop</Link>
+          </li>
+          <li>
+            <Link to="/Profile">Profile</Link>
+            <li>
+            <Link to="/Inventory">Inventory</Link>
+            </li>
+          </li>
+        </ul>
       </nav>
+
+      <Outlet />
+    </>
   )
 };
 
