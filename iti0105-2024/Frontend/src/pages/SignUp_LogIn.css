@@ -1,0 +1,36 @@
+.forms {
+    max-width: max-content;
+    max-height: max-content;
+    background-color: #202020;
+    border: solid #FFC3F9 2px;
+    border-radius: 10px;
+    color: white;
+    text-align: left;
+    padding: 2vh;   
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+
+}
+
+.submit{
+    margin-top: 2vh;
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #240053;
+    border: solid #4900A9 2px;
+    border-radius: 10px;
+    color: white;
+    padding: 1vh;
+}
+
+.input_field {
+    display: flex;
+    background-color: #070707;
+    border: solid white 2px;
+    border-radius: 6px;
+    color: white;
+    height: 4vh;
+    padding: 4px;
+}
