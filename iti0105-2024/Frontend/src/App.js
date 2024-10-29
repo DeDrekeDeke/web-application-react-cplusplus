@@ -1,6 +1,5 @@
 import ReactDOM from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import NavBar from "./pages/NavBar";
 import Home from "./pages/Home";
 import GetPack from "./pages/GetPack";
 import Shop from "./pages/Shop";
@@ -10,24 +9,17 @@ import NoPage from "./pages/NoPage";
 import './App.css';
 
 export default function App() {
-    const gradientStyle = {
-      height: '100vh',
-      background: 'linear-gradient(to bottom, black 0%, #260057 100%)',
-    };
-  
     return (
       <>
-        <div style={gradientStyle}>
+        <div className="whole-page">.
           <BrowserRouter>
             <Routes>
-              <Route path="/" element={<NavBar />}>
-                <Route index element={<Home />} />
+                <Route path="/" element={<Home />} />
                 <Route path="getpack" element={<GetPack />} />
                 <Route path="shop" element={<Shop />} />
                 <Route path="profile" element={<Profile />} />
                 <Route path="inventory" element={<Inventory />} />
                 <Route path="*" element={<NoPage />} />
-              </Route>
             </Routes>
           </BrowserRouter>
         </div>

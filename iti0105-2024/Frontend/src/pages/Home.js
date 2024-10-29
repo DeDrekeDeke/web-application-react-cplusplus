@@ -1,7 +1,12 @@
+import './NavBar.css';
+import "bootstrap/dist/css/bootstrap.css";
+import NavBar from "./NavBar";
+
 const Home = () => {
   return (
     <>
-        <h1 style={{color: 'white' }}>Home</h1>
+      <NavBar />
+      <h1 style={{color: 'white'}}>Home</h1> 
     </>
   );
     
