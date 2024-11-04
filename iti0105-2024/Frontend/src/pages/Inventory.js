@@ -19,7 +19,7 @@ const Inventory = () => {
       </nav>
       <h1 style={{color: 'white'}}>Inventory</h1> 
       <NavLink style={{maxHeight: 'max-content', backgroundColor: '#240053', border: 'solid #4900A9 2px'}} className={({isActive}) => (isActive ? "active" : "nav-links")} to='../profile'>Go to Profile</NavLink>
-      <NavLink style={{marginTop: '6vh', maxHeight: 'max-content', backgroundColor: '#4F0063', border: 'solid #DB00FF 2px'}} className={({isActive}) => (isActive ? "active" : "nav-links")} to='../signup_login'>Log Out</NavLink>
+      <NavLink style={{marginTop: '6vh', maxHeight: 'max-content', backgroundColor: '#4F0063', border: 'solid #DB00FF 2px'}} className={({isActive}) => (isActive ? "active" : "nav-links")} to='../login'>Log Out</NavLink>
       </>
     );
   };
