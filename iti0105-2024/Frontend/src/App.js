@@ -5,7 +5,7 @@ import GetPack from "./pages/GetPack";
 import Shop from "./pages/Shop";
 import Profile from "./pages/Profile";
 import Inventory from "./pages/Inventory";
-import SignUpLogIn from './pages/SignUp_LogIn';
+import Login from "./pages/Login"
 import NoPage from "./pages/NoPage";
 import './App.css';
 
@@ -20,7 +20,7 @@ export default function App() {
                 <Route path="shop" element={<Shop />} />
                 <Route path="profile" element={<Profile />} />
                 <Route path="inventory" element={<Inventory />} />
-                <Route path="signup_login" element={<SignUpLogIn />} />
+                <Route path="login" element={<Login />} />
                 <Route path="*" element={<NoPage />} />
             </Routes>
           </BrowserRouter>
