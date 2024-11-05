@@ -36,3 +36,7 @@
     text-decoration: none;
     color: white;
 }
+
+.nav-links:hover{
+    color: #f760e7;
+}
