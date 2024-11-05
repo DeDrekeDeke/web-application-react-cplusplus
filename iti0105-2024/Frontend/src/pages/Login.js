@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import ReactDOM from 'react-dom/client';
 import { NavLink } from 'react-router-dom';
 import './Login.css';
+import './Home.css';
+
 const useLoginAPI = (value, serviceAddress) =>  {
     const [val, setVal] = useState("");
     const makeURL = (value) => {
@@ -26,27 +27,30 @@ const useLoginAPI = (value, serviceAddress) =>  {
     return val
 }
 function Login() {
-    const [name, setName] = useState("");
-    const changed = useLoginAPI(name, "http://127.0.0.1:8080")
+    const [email, setEmail] = useState("");
+    const changed_email = useLoginAPI(email, "http://127.0.0.1:8080")
+    const [password, setPassword] = useState("");
+    const changed_password = useLoginAPI(email, "http://127.0.0.1:8080")
     const handleSubmit = (event) => {
         event.preventDefault();
-        alert(`Access was: ${changed}`)
+        alert(`Access was: ${changed_email}, ${changed_password}`)
     }
     return (
         <>
         <form className="forms" onSubmit={handleSubmit}>
-        <p>Enter data</p>
-            <label>
-                <input className="input_field" type="text" value={name} onChange={(e) => setName(e.target.value)}/>
-            </label>
-            <p><input className="submit" type="submit" /></p>
+        <label>Email
+            <input placeholder="uni-id@taltech.ee" className="input_field" type="text" value={email} onChange={(e) => setEmail(e.target.value)}/>
+        </label>
+        <br/>
+        <label>Password
+            <input placeholder="Password" className="input_field" type="text" value={password} onChange={(e) => setPassword(e.target.value)}/>
+        </label>    
+        <p><input className="submit" type="submit" value="Sign in"/></p>
+        <a href="signup">Sign Up</a>
         </form>
         <NavLink style={{maxHeight: 'max-content', backgroundColor: '#240053', border: 'solid #4900A9 2px', marginTop: '2vh'}} className={({isActive}) => (isActive ? "active" : "nav-links")} to='../'>Go to Home</NavLink>
         </>
     )
 }
-
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(<Login />);
   
 export default Login;
