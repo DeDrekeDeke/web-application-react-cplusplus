@@ -6,12 +6,14 @@ import Shop from "./pages/Shop";
 import Profile from "./pages/Profile";
 import Inventory from "./pages/Inventory";
 import Login from "./pages/Login"
+import SignUp from "./pages/SignUp"
 import NoPage from "./pages/NoPage";
 import './App.css';
 
 export default function App() {
     return (
       <>
+      <title>Kartech</title>
         <div className="whole-page">.
           <BrowserRouter>
             <Routes>
@@ -21,6 +23,7 @@ export default function App() {
                 <Route path="profile" element={<Profile />} />
                 <Route path="inventory" element={<Inventory />} />
                 <Route path="login" element={<Login />} />
+                <Route path="signup" element={<SignUp />} />
                 <Route path="*" element={<NoPage />} />
             </Routes>
           </BrowserRouter>
