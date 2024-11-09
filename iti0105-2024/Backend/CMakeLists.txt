@@ -3,12 +3,11 @@ project(Backend)
 set(CMAKE_CXX_STANDARD 20)
 
 add_executable(Backend
-        server.cpp
-        ServerResourceFactory.cpp
-        ServerService.cpp
-        ServerSettingsFactory.cpp
-        ServerService.cpp)
+        main.cpp
+        ServerRequestManager.cpp
+        ServerSettings.cpp
+        ServerFunctions.cpp)
 target_link_libraries(Backend restbed)
 target_include_directories(Backend PUBLIC ${CMAKE_SOURCE_DIR}/include)
-
-
+set(GCC_COVERAGE_COMPILE_FLAGS "-O2")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${GCC_COVERAGE_COMPILE_FLAGS}" )
