@@ -1,0 +1,168 @@
+/* Resetting margins, paddings, and box sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Gradient background */
+.gradient-bg {
+    background: linear-gradient(to bottom, black 0%, #260057 100%);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+/* Main container to arrange elements left, right, and bottom center */
+.main-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 90%;
+    max-width: 1200px;
+    margin-top: 10vh;
+    flex-grow: 1;
+}
+
+/* General body styling */
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+/* Adjusting .get-pack-text to align on the left */
+.get-pack-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-right: auto;
+}
+
+.promo-text-row {
+    display: flex;
+    gap: 5px;
+}
+
+.large-text {
+    font-size: 2rem;
+    color: #39FF14;
+}
+
+.largest-text {
+    font-size: 4rem;
+    color: #DFFF00;
+    font-weight: bold;
+}
+
+/* Adjusted "PACK" styling to be inline */
+.inline-text {
+    font-size: 2rem;
+    color: #39FF14;
+    margin-left: 10px;
+}
+
+/* Adjusting .pack-image to align on the right */
+.pack-image {
+    width: 150px;
+    height: 250px;
+    background-color: purple;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+}
+
+.pack-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* Centered code input section at the bottom */
+.code-input-container {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.code-input-container p {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+/* Input field styling */
+.code-input-container input[type="text"] {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid white;
+    font-size: 1em;
+    width: 100%;
+    max-width: 200px;
+    margin-bottom: 10px;
+    background-color: #1a001a;
+    color: white;
+    text-align: center;
+}
+
+/* Submit button styling */
+.code-input-container button {
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    background-color: #4a004a;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.code-input-container button:hover {
+    background-color: #6b006b;
+}
+
+/* Note below the input field */
+.note {
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: #aaaaaa;
+}
+
+/* Feedback message styling */
+.feedback {
+    color: #8fff00;
+    font-size: 1em;
+    margin-top: 10px;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    .largest-text {
+        font-size: 3rem;
+    }
+    .pack-image {
+        width: 100px;
+        height: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .largest-text {
+        font-size: 2.5rem;
+    }
+    .pack-image {
+        width: 80px;
+        height: 130px;
+    }
+    .code-input-container p {
+        font-size: 1.2em;
+    }
+}

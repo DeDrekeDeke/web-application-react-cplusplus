@@ -9,7 +9,6 @@ const Home = () => {
   return (
     <>
       <NavBar />
-      <h1 style={{ color: 'white' }}>Home</h1>
 
       <div className="promo-container">
         <div className="promo-card">
