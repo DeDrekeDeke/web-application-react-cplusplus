@@ -6,7 +6,8 @@ add_executable(Backend
         main.cpp
         ServerRequestManager.cpp
         ServerSettings.cpp
-        ServerFunctions.cpp)
+        ServerFunctions.cpp
+        Database.cpp)
 target_link_libraries(Backend restbed)
 target_include_directories(Backend PUBLIC ${CMAKE_SOURCE_DIR}/include)
 set(GCC_COVERAGE_COMPILE_FLAGS "-O2")
