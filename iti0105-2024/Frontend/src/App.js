@@ -14,7 +14,7 @@ export default function App() {
     return (
       <>
       <title>Kartech</title>
-        <div className="whole-page">.
+        <div className="whole-page">
           <BrowserRouter>
             <Routes>
                 <Route path="/" element={<Home />} />

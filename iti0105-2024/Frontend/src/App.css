@@ -1,6 +1,9 @@
 .whole-page {
-    height: 100vh;
+    min-height: 100vh; /* Ensures full coverage even if content is taller */
     background: linear-gradient(to bottom, black 0%, #260057 100%);
-    margin: 0px;
+    margin: 0;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
