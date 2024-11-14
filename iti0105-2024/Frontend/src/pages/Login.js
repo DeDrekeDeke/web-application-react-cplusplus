@@ -2,7 +2,16 @@ import { useState } from "react";
 import { NavLink, useNavigate } from 'react-router-dom';
 import './Login.css';
 import './Home.css';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
+import { Button} from "@mui/material";
+import { CheckCircle2, XCircle } from 'lucide-react'
+
 function Login() {
+    const [showPassword, setShowPassword] = useState(false)
+    const togglePasswordVisibility = () => {
+        setShowPassword(!showPassword)
+    }
     const navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -12,6 +21,20 @@ function Login() {
         password: "",
         repeat_password: "",
     })
+    const [EmailIsValid, setEmailIsValid] = useState(true)
+    const [PasswordIsValid, setPasswordIsValid] = useState(true)
+    const handleEmailChange = (e) => {
+        const email = e.target.value
+        setEmail(email)
+        setEmailIsValid(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+
+    }
+    const handlePasswordChange = (e) => {
+        const password = e.target.value
+        setPassword(password)
+        setPasswordIsValid(password.length >= 8)
+
+    }
     const handleSubmit = (event) => {
         event.preventDefault();
         let serviceAddress = "http://127.0.0.1:8080"
@@ -63,15 +86,61 @@ function Login() {
     return (
         <>
         <form className="forms" onSubmit={handleSubmit}>
-        <label>Email
-            <input placeholder="uni-id@taltech.ee" className="input_field" type="text" value={email} onChange={(e) => setEmail(e.target.value)}/>
-            {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
-        </label>
+        <div className="w-full max-w-sm space-y-4 ">
+                <div className="space-y-2">
+                    <label htmlFor="alphanumeric-input">Enter email</label>
+                        <div className="relative">
+                            <input
+                                type="text"
+                                placeholder="uni-id@taltech.ee"
+                                value={email}
+                                onChange={handleEmailChange}
+                                className={`input_field ${!EmailIsValid && email !== '' ? 'border-2 border-red-500' : ''}`}
+                            />
+                            {email !== '' && (
+                                <div className="inline-block content-center">
+                                    {EmailIsValid ? (
+                                        <CheckCircle2 className="h-5 w-5 text-green-500 ml-2" />
+                                    ) : (
+                                        <XCircle className="h-5 w-5 text-red-500 ml-2" />
+                                    )}
+                                </div>
+                            )}
+                    </div>
+                </div>
+                {!EmailIsValid && email !== '' && (<p className="text-sm text-red-500 mt-0.5" role="alert">Invalid email format</p>)}
+                {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
+            </div> 
         <br/>
-        <label>Password
-            <input placeholder="Password" className="input_field" type="password" value={password} onChange={(e) => setPassword(e.target.value)}/>
-            {errors.password && <p className="text-red-500 text-sm">{errors.password}</p>}
-        </label>    
+            <div className="w-full max-w-sm space-y-4 ">
+                <div className="space-y-2">
+                    <label htmlFor="alphanumeric-input">Password</label>
+                        <div className="relative">
+                            <input
+                                type={showPassword ? 'text' : 'password'}
+                                placeholder="Enter your password"
+                                value={password}
+                                onChange={handlePasswordChange}
+                                className={`input_field ${!PasswordIsValid && password !== '' ? 'border-2 border-red-500' : ''}`}
+                            /> 
+                            <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                onClick={togglePasswordVisibility}
+                                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                            >
+                                {showPassword ? (
+                                    <VisibilityOffIcon className="h-4 w-4 text-gray-500" />
+                                ) : (
+                                    <VisibilityIcon className="h-4 w-4 text-gray-500" />
+                                )}
+                            </Button>
+                    </div>
+                </div>
+                {!PasswordIsValid && password !== '' && (<p className="text-sm text-red-500 mt-0.5" role="alert">Password must be at least 8 characters long</p>)}
+                {errors.password && <p className="text-red-500 text-sm">{errors.password}</p>}
+            </div> 
         <p><input className="submit" type="submit" value="Sign in"/></p>
         <a href="signup">Sign Up</a>
         </form>
