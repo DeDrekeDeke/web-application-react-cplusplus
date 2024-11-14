@@ -7,8 +7,11 @@ add_executable(Backend
         ServerRequestManager.cpp
         ServerSettings.cpp
         ServerFunctions.cpp
-        Database.cpp)
+        Database.cpp
+        src/bcrypt.cpp
+        src/blowfish.cpp)
 target_link_libraries(Backend restbed)
 target_include_directories(Backend PUBLIC ${CMAKE_SOURCE_DIR}/include)
+target_include_directories(Backend PRIVATE ${CMAKE_SOURCE_DIR}/src)
 set(GCC_COVERAGE_COMPILE_FLAGS "-O2")
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${GCC_COVERAGE_COMPILE_FLAGS}" )

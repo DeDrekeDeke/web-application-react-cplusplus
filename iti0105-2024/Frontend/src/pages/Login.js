@@ -6,6 +6,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import { Button} from "@mui/material";
 import { CheckCircle2, XCircle } from 'lucide-react'
+import bcrypt from 'bcryptjs'
 
 function Login() {
     const [showPassword, setShowPassword] = useState(false)
@@ -37,14 +38,21 @@ function Login() {
     }
     const handleSubmit = (event) => {
         event.preventDefault();
-        let serviceAddress = "http://127.0.0.1:8080"
-        const makeURL = () => {
-            const resource = "login/" + email + "$" + password;
-            return new URL(resource, serviceAddress);
-        };
+        let serviceAddress = "http://127.0.0.1:8080/"
+        const hashedPassword = bcrypt.hashSync(password, "$2y$12$Nihh5UG6VTBjJxt0ChP8ieMnwML1LG3q/cgQoNkbf8SZkAERx7ksC")
         const login = async () => {
             try {
-                const response = await fetch(makeURL());
+                const response = await fetch(serviceAddress + 'login/0', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        'operation' : 'login',
+                        'email' : email,
+                        'password' : hashedPassword,
+                    }),
+                });
                 if (!response.ok) {
                     alert('Access was: "Failed to connect');
                     return
