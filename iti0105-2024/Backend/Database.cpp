@@ -9,12 +9,12 @@ bool does_file_exist(const string& filename) {
     struct stat buffer{};
     return (stat(filename.c_str(), &buffer)==0);
 }
-bool does_account_exist(const string& uniid) {
-    const string filename = "Database/Accounts/" + uniid + ".txt";
+bool does_account_exist(const string& email) {
+    const string filename = "Database/Accounts/" + email + ".txt";
     return does_file_exist(filename);
 }
-json read_from_credentials(const string& uniid) {
-    const string filename = "Database/Accounts/" + uniid + ".txt";
+json read_from_credentials(const string& email) {
+    const string filename = "Database/Accounts/" + email + ".txt";
     if (!does_file_exist(filename)) {
         return {};
     }
@@ -24,11 +24,11 @@ json read_from_credentials(const string& uniid) {
     f.close();
     return file;
 }
-void write_to_credentials(const string& uniid, const string& password, const string& nickname) {
-    const string filename = "Database/Accounts/" + uniid + ".txt";
+void write_to_credentials(const string& email, const string& password, const string& nickname) {
+    const string filename = "Database/Accounts/" + email + ".txt";
     ofstream f(filename.c_str());
     json file;
-    file["uniid"] = uniid;
+    file["email"] = email;
     file["password"] = password;
     file["nickname"] = nickname;
     f << file;

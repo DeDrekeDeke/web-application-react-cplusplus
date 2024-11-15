@@ -1,5 +1,7 @@
 #include "ServerRequestManager.h"
 #include <iostream>
+#include <memory>
+#include <restbed>
 #include "ServerFunctions.h"
 #include "json.hpp"
 using namespace nlohmann;
@@ -8,12 +10,14 @@ ServerResourceManager::ServerResourceManager() {
     _resource->set_path(
         "/{operation: login|signup}"
                 "/{value: .*}");
-    _resource->set_method_handler("GET", [&](const auto session) {get_handler(session);});
+    _resource->set_method_handler("GET", GET_handler);
+    _resource->set_method_handler("POST", POST_handler);
+    _resource->set_method_handler("OPTIONS", OPTIONS_handler);
 }
 shared_ptr<Resource> ServerResourceManager::get_resource() const {
         return _resource;
 }
-vector<string> value_parser(const string &operation, const string &value) {
+vector<string> GET_value_parser(const string &operation, const string &value) {
     vector<string> result;
     result.push_back(operation);
     string temp;
@@ -27,23 +31,19 @@ vector<string> value_parser(const string &operation, const string &value) {
             temp.push_back(c);
         }
     }
-    if (temp.length() != 0) {
+    if (!temp.empty()) {
         result.push_back(temp);
     }
     return result;
 }
-vector<string> ServerResourceManager::get_path_parameters(const shared_ptr<Session>& session) {
+vector<string> ServerResourceManager::GET_path_parameters(const shared_ptr<Session> &session) {
     const auto &request = session->get_request();
     const auto operation = request->get_path_parameter("operation");
     const auto value = request->get_path_parameter("value");
-    return value_parser(operation, value);
+    return GET_value_parser(operation, value);
 }
-void ServerResourceManager::get_handler(const shared_ptr<Session>& session) {
-    vector<string> v = get_path_parameters(session);
-    for (const auto &item : v) {
-        cout << item << " ";
-    }
-    cout << endl;
+void ServerResourceManager::GET_handler(const shared_ptr<Session> &session) {
+    const vector<string> v = GET_path_parameters(session);
     json result = {};
     if (v[0] == "login" && v.size() == 3) {
         result["result"] = login(v[1], v[2]);
@@ -54,4 +54,28 @@ void ServerResourceManager::get_handler(const shared_ptr<Session>& session) {
     }
     const auto content = result.dump();
     session->close(OK, content,{{"Content-Length", to_string(content.size())}});
+}
+json POST_processor(const Bytes &body) {
+    json v = json::parse(body.data(), body.data() + body.size()), result = {};
+    cout << v << endl;
+    if (v["operation"] == "login" && v.size() == 3) {
+        result["result"] = login(v["email"], v["password"]);
+    } else if (v["operation"] == "signup" && v.size() == 4) {
+        result["result"] = signup(v["email"], v["password"], v["nickname"]);
+    } else {
+        result["result"] = "error";
+    }
+    return result;
+}
+void ServerResourceManager::POST_handler(const shared_ptr<Session>& session) {
+    const auto &request = session->get_request();
+    const int content_length = request->get_header( "Content-Length", 0);
+    session->fetch(content_length, [](const shared_ptr<Session> &session, const Bytes &body){
+        const json result = POST_processor(body);
+        const auto content = result.dump();
+        session->close(OK, content,{{"Content-Length", to_string(content.size())}});
+    });
+}
+void ServerResourceManager::OPTIONS_handler(const shared_ptr<Session> &session) {
+    session->close(OK);
 }
