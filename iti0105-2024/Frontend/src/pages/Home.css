@@ -130,7 +130,6 @@
   filter: blur(5px); /* Thicker blur for a more prominent glow */
   animation: glowing 10s linear infinite;
   opacity: 0; /* Hidden by default */
-  transition: opacity 0.3s ease-in-out; /* Smooth transition */
 }
 
 .promo-button::after {
