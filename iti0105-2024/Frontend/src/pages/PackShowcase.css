@@ -1,0 +1,50 @@
+/* Resetting margins, paddings, and box sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Container styling */
+.packshowcase-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh; /* Full viewport height */
+    background: linear-gradient(to bottom, #260057, black); /* Background gradient */
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Pack image wrapper */
+.pack-image-wrapper {
+    margin-bottom: 20px; /* Space between the image and the button */
+}
+
+/* Pack image styling */
+.pack-image {
+    width: 300px; /* Adjust the size as needed */
+    height: auto;
+    border-radius: 10px; /* Rounded corners for the image */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .pack-image {
+        width: 200px; /* Smaller image size for smaller screens */
+    }
+}
+
+@media (max-width: 480px) {
+    .pack-image {
+        width: 150px; /* Even smaller image for very small screens */
+    }
+}
+
+
+
+
+

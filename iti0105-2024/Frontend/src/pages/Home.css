@@ -99,7 +99,7 @@
   color: #fff; /* Sets text color */
   font-size: 1rem; /* Sets text size */
   cursor: pointer; /* Indicates the button is clickable */
-  border-radius: 10px; /* Rounds the corners */
+  border-radius: 60px; /* Rounds the corners */
   position: relative; /* Positions pseudo-elements relative to the button */
   z-index: 0; /* Elevated stacking context */
   overflow: visible; /* Ensures pseudo-elements are clipped */
@@ -125,7 +125,7 @@
       #ff0000);
   background-size: 400% 400%; /* Expanded to both axes for smoother animation */
   background-repeat: no-repeat;
-  border-radius: 10px; /* Match the button's border-radius */
+  border-radius: 60px; /* Match the button's border-radius */
   z-index: -1; /* Behind button content but above ::after */
   filter: blur(5px); /* Thicker blur for a more prominent glow */
   animation: glowing 10s linear infinite;
@@ -142,7 +142,7 @@
   left: 0;
   top: 0;
   z-index: -1; /* Behind ::before */
-  border-radius: 10px;
+  border-radius: 60px;
 }
 
 .promo-button:hover::before {
