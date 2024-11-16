@@ -1,51 +1,61 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import './GetPack.css';
 import "bootstrap/dist/css/bootstrap.css";
 import NavBar from "./NavBar";
+import packImage from '../images/Karttech_mystery.png';
 
 const GetPack = () => {
   const [code, setCode] = useState("");
-  const [message, setMessage] = useState(""); // State for feedback message
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   const submitCode = () => {
-    if (code) {
-      setMessage(`You successfully entered the code: ${code}`);
-      setCode(""); // Clear the input after submission
-    } else {
-      setMessage("Please enter a code.");
+    if (code.trim() === "") {
+      setError("Please enter a valid code.");
+      return;
     }
+    setError("");
+    setCode("");
+    navigate("/PackShowcase");
   };
 
   return (
     <>
       <NavBar />
-
-      <div className="gradient-bg">
-        <div className="main-content">
-          <div className="get-pack-text">
-            <div className="promo-text-row">
-              <span className="promo-text-green large-text">GET A</span>
-              <span className="promo-text-yellow largest-text">FREE</span>
-              <span className="promo-text-green inline-text">PACK</span>
+      <div className="get-pack-container">
+        <div className="gradient-bg">
+          <div className="main-content">
+            <div className="get-pack-text">
+              <div className="promo-text-row get-a">
+                <span className="large-text">GET</span>
+                <span className="large-text">A</span>
+              </div>
+              <div className="promo-text-row free">
+                <span className="largest-text">FREE</span>
+              </div>
+              <div className="promo-text-row pack">
+                <span className="large-text">PACK</span>
+              </div>
+            </div>
+            <div className="pack-image">
+              <img src={packImage} alt="Pack Image" />
             </div>
           </div>
-
-          <div className="pack-image">
-            <img src="path-to-your-image/pack-placeholder.png" alt="Pack Image" />
+          <div className="code-input-container">
+            <p>Enter code below:</p>
+            <input
+              type="text"
+              placeholder="Code"
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+            />
+            <button onClick={submitCode}>Submit</button>
+            {error && <p className="feedback error">{error}</p>}
+            <p className="note">
+              NB! Code for a pack will be found at your classes.
+            </p>
           </div>
-        </div>
-
-        <div className="code-input-container">
-          <p>Enter code below:</p>
-          <input
-            type="text"
-            placeholder="Code"
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-          />
-          <button onClick={submitCode}>Submit</button>
-          <p className="note">NB! Code for a pack will be found at your classes.</p>
-          {message && <p className="feedback">{message}</p>}
         </div>
       </div>
     </>
@@ -53,3 +63,4 @@ const GetPack = () => {
 };
 
 export default GetPack;
+

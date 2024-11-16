@@ -24,7 +24,7 @@ const Home = () => {
           </div>
           <img src={packImage} alt="Free Pack" className="promo-image" />
           <Link to="/getpack">
-            <button className="promo-button">Get free pack</button>
+            <button className="promo-button">Get a free pack</button>
           </Link>
         </div>
 
