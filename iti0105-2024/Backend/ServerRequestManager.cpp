@@ -2,13 +2,13 @@
 #include <iostream>
 #include <memory>
 #include <restbed>
-#include "ServerFunctions.h"
+#include "ServerRequestFunctions.h"
 #include "json.hpp"
 using namespace nlohmann;
 ServerResourceManager::ServerResourceManager() {
     _resource = make_shared<Resource>();
     _resource->set_path(
-        "/{operation: login|signup}"
+        "/{operation: nexus|login|signup}"
                 "/{value: .*}");
     _resource->set_method_handler("GET", GET_handler);
     _resource->set_method_handler("POST", POST_handler);
@@ -45,13 +45,7 @@ vector<string> ServerResourceManager::GET_path_parameters(const shared_ptr<Sessi
 void ServerResourceManager::GET_handler(const shared_ptr<Session> &session) {
     const vector<string> v = GET_path_parameters(session);
     json result = {};
-    if (v[0] == "login" && v.size() == 3) {
-        result["result"] = login(v[1], v[2]);
-    } else if (v[0] == "signup" && v.size() == 4) {
-        result["result"] = signup(v[1], v[2], v[3]);
-    } else {
-        result["result"] = "error";
-    }
+    result["result"] = "error";
     const auto content = result.dump();
     session->close(OK, content,{{"Content-Length", to_string(content.size())}});
 }
@@ -61,7 +55,9 @@ json POST_processor(const Bytes &body) {
     if (v["operation"] == "login" && v.size() == 3) {
         result["result"] = login(v["email"], v["password"]);
     } else if (v["operation"] == "signup" && v.size() == 4) {
-        result["result"] = signup(v["email"], v["password"], v["nickname"]);
+        result["result"] = sign_up(v["email"], v["password"], v["nickname"]);
+    } else if (v["operation"] == "token_auth" && v.size() == 2) {
+        result["result"] = token_authentication(v["token"]);
     } else {
         result["result"] = "error";
     }

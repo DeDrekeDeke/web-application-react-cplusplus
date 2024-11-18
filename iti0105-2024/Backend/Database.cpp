@@ -20,6 +20,9 @@ json read_from_credentials(const string& email) {
     }
     json file;
     ifstream f(filename.c_str());
+    if (!f.good()) {
+        return {};
+    }
     f >> file;
     f.close();
     return file;
@@ -27,6 +30,9 @@ json read_from_credentials(const string& email) {
 void write_to_credentials(const string& email, const string& password, const string& nickname) {
     const string filename = "Database/Accounts/" + email + ".txt";
     ofstream f(filename.c_str());
+    if (!f.good()) {
+        return;
+    }
     json file;
     file["email"] = email;
     file["password"] = password;
