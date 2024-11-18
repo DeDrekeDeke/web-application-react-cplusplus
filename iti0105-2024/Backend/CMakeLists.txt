@@ -6,10 +6,11 @@ add_executable(Backend
         main.cpp
         ServerRequestManager.cpp
         ServerSettings.cpp
-        ServerFunctions.cpp
+        ServerRequestFunctions.cpp
         Database.cpp
         src/bcrypt.cpp
-        src/blowfish.cpp)
+        src/blowfish.cpp
+        TokenManager.cpp)
 target_link_libraries(Backend restbed)
 target_include_directories(Backend PUBLIC ${CMAKE_SOURCE_DIR}/include)
 target_include_directories(Backend PRIVATE ${CMAKE_SOURCE_DIR}/src)
