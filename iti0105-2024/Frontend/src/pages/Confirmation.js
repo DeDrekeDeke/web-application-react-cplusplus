@@ -1,7 +1,18 @@
-import { useState } from "react";
+import {useLayoutEffect, useState} from "react";
+import {useNavigate} from "react-router-dom";
+import {GetToken, VerifyToken} from "./TokenVerifier";
 
 const Confirmation = () => {
     const [code, setCode] = useState("");
+    const navigate = useNavigate();
+    useLayoutEffect(()  => {
+        const check = async () => {
+            if (await VerifyToken(GetToken()).then() === false) {
+                navigate("../login")
+            }
+        }
+        check().then()
+    }, [navigate]);
     const handleSubmit = (event) => {
         event.preventDefault();
         alert(`Access was: `)

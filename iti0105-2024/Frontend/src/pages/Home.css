@@ -1,171 +1,171 @@
 .gradient-bg {
-  background: linear-gradient(to bottom, black 0%, #260057 100%);
-  height: 100vh;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    background: linear-gradient(to bottom, black 0%, #260057 100%);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .promo-container {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
 }
 
 .promo-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  text-align: center;
-  color: limegreen;
-  font-family: Arial, sans-serif;
-  padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    color: limegreen;
+    font-family: Arial, sans-serif;
+    padding: 10px;
 }
 
 .promo-text-container {
-  display: flex;
-  flex-direction: column;
-  align-items: left;
-  position: relative;
-  margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    position: relative;
+    margin: 0;
 }
 
 .promo-text-row {
-  display: flex;
-  align-items: left;
-  gap: 5px;
-  margin: 0;
-  padding: 0;
+    display: flex;
+    align-items: left;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
 }
 
 .promo-text-row + .promo-text-row {
-  margin-top: -5px;
+    margin-top: -5px;
 }
 
 .promo-text-container .promo-text-row span {
-  margin: 0;
-  padding: 0;
-  line-height: 1;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
 }
 
 .large-text {
-  font-size: 2rem;
+    font-size: 2rem;
 }
 
 .largest-text {
-  font-size: 4rem;
+    font-size: 4rem;
 }
 
 .rotated-text {
-  font-size: 2rem;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  position: absolute;
-  top: 0px;
-  right: -40px;
+    font-size: 2rem;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    position: absolute;
+    top: 0px;
+    right: -40px;
 }
 
 .promo-text-green {
-  color: #39FF14;
+    color: #39FF14;
 }
 
 .promo-text-yellow {
-  color: #DFFF00;
+    color: #DFFF00;
 }
 
 .promo-image {
-  width: 200px;
-  height: auto;
-  margin: 10px 0;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  filter: blur(1px);
+    width: 200px;
+    height: auto;
+    margin: 10px 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    filter: blur(1px);
 }
 
 .promo-image:hover {
-  transform: scaleX(-1);
+    transform: scaleX(-1);
 }
 
 /* Corrected promo-button styles */
 .promo-button {
-  width: 220px;
-  height: 50px;
-  background-color: #240053; /* Matches the glow-on-hover background */
-  border: 2px solid #4900A9;
-  outline: none;
-  color: #fff; /* Sets text color */
-  font-size: 1rem; /* Sets text size */
-  cursor: pointer; /* Indicates the button is clickable */
-  border-radius: 60px; /* Rounds the corners */
-  position: relative; /* Positions pseudo-elements relative to the button */
-  z-index: 0; /* Elevated stacking context */
-  overflow: visible; /* Ensures pseudo-elements are clipped */
+    width: 220px;
+    height: 50px;
+    background-color: #240053; /* Matches the glow-on-hover background */
+    border: 2px solid #4900A9;
+    outline: none;
+    color: #fff; /* Sets text color */
+    font-size: 1rem; /* Sets text size */
+    cursor: pointer; /* Indicates the button is clickable */
+    border-radius: 60px; /* Rounds the corners */
+    position: relative; /* Positions pseudo-elements relative to the button */
+    z-index: 0; /* Elevated stacking context */
+    overflow: visible; /* Ensures pseudo-elements are clipped */
 }
 
 /* Pseudo-element for the glowing effect */
 .promo-button::before {
-  content: '';
-  position: absolute;
-  top: -1px; /* Increased to make the glow bigger */
-  left: -1px;
-  right: -1px; /* Changed to -1px to ensure full coverage */
-  bottom: -1px; /* Changed to -1px to ensure full coverage */
-  background: linear-gradient(45deg,
-      #ff0000,
-      #ff7300,
-      #fffb00,
-      #48ff00,
-      #00ffd5,
-      #002bff,
-      #7a00ff,
-      #ff00c8,
-      #ff0000);
-  background-size: 400% 400%; /* Expanded to both axes for smoother animation */
-  background-repeat: no-repeat;
-  border-radius: 60px; /* Match the button's border-radius */
-  z-index: -1; /* Behind button content but above ::after */
-  filter: blur(5px); /* Thicker blur for a more prominent glow */
-  animation: glowing 10s linear infinite;
-  opacity: 0; /* Hidden by default */
+    content: '';
+    position: absolute;
+    top: -1px; /* Increased to make the glow bigger */
+    left: -1px;
+    right: -1px; /* Changed to -1px to ensure full coverage */
+    bottom: -1px; /* Changed to -1px to ensure full coverage */
+    background: linear-gradient(45deg,
+    #ff0000,
+    #ff7300,
+    #fffb00,
+    #48ff00,
+    #00ffd5,
+    #002bff,
+    #7a00ff,
+    #ff00c8,
+    #ff0000);
+    background-size: 400% 400%; /* Expanded to both axes for smoother animation */
+    background-repeat: no-repeat;
+    border-radius: 60px; /* Match the button's border-radius */
+    z-index: -1; /* Behind button content but above ::after */
+    filter: blur(5px); /* Thicker blur for a more prominent glow */
+    animation: glowing 10s linear infinite;
+    opacity: 0; /* Hidden by default */
 }
 
 .promo-button::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: #240053; /* Matches button background */
-  left: 0;
-  top: 0;
-  z-index: -1; /* Behind ::before */
-  border-radius: 60px;
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #240053; /* Matches button background */
+    left: 0;
+    top: 0;
+    z-index: -1; /* Behind ::before */
+    border-radius: 60px;
 }
 
 .promo-button:hover::before {
-  opacity: 1; /* Shows the glow on hover */
+    opacity: 1; /* Shows the glow on hover */
 }
 
 .promo-button:active {
-  color: #000;
+    color: #000;
 }
 
 .promo-button:active::after {
-  background: transparent;
+    background: transparent;
 }
 
 /* Glowing animation keyframes */
 @keyframes glowing {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
