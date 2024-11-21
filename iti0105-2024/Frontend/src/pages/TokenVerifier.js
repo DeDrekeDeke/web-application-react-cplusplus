@@ -18,7 +18,7 @@ const SaveToken = (givenToken) => {
 };
 const VerifyToken = async (token) => {
     const serviceAddress = "http://127.0.0.1:8080/";
-    const TestValue = false; // the value has to be false for tokens to work
+    const TestValue = true; // the value has to be false for tokens to work
     if (!token || token.length !== 50) {
         return TestValue;
     }
