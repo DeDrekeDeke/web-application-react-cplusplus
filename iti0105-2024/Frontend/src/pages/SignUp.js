@@ -1,4 +1,4 @@
-import { useState } from "react";
+import {useLayoutEffect, useState} from "react";
 import { NavLink, useNavigate } from 'react-router-dom';
 import './Login.css';
 import './Home.css';
@@ -7,14 +7,14 @@ import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import { Button } from "@mui/material";
 import { CheckCircle2, XCircle } from 'lucide-react'
 import bcrypt from "bcryptjs";
+import {GetToken, VerifyToken} from "./TokenVerifier";
 
 function SignUp() {
+    const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false)
     const togglePasswordVisibility = () => {setShowPassword(!showPassword)}
     const [showRepeatPassword, setShowRepeatPassword] = useState(false)
     const toggleRepeatPasswordVisibility = () => {setShowRepeatPassword(!showRepeatPassword)}
-    const navigate = useNavigate();
-
     const [nickname, setNickname] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -25,7 +25,6 @@ function SignUp() {
         password: "",
         repeat_password: "",
     })
-
     const [NicknameIsValid, setNicknameIsValid] = useState(true)
     const [EmailIsValid, setEmailIsValid] = useState(true)
     const [PasswordIsValid, setPasswordIsValid] = useState(true)
@@ -116,7 +115,7 @@ function SignUp() {
         }
         if (validateForm()) {
             signup().then();
-            navigate("../")
+            navigate("../login")
         }
     
     }

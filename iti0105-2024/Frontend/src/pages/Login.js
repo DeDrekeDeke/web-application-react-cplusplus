@@ -7,6 +7,7 @@ import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import { Button} from "@mui/material";
 import { CheckCircle2, XCircle } from 'lucide-react'
 import bcrypt from 'bcryptjs'
+import { VerifyToken, SaveToken } from './TokenVerifier'
 
 function Login() {
     const [showPassword, setShowPassword] = useState(false)
@@ -58,7 +59,12 @@ function Login() {
                     return
                 }
                 const data = await response.json();
-                alert(`Access was: ${data['result']}`);
+                const answer = data['result']
+                console.log("answer is " + answer)
+                if (await VerifyToken(answer) === true) {
+                    SaveToken(answer)
+                    navigate("../")
+                }
             } catch (error) {
                 alert('Access was: "Failed to connect');
             }
@@ -88,7 +94,6 @@ function Login() {
         }
         if (validateForm()) {
             login().then();
-            navigate("../")
         }
     }
     return (
