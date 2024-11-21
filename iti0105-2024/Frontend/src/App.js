@@ -10,11 +10,13 @@ import SignUp from "./pages/SignUp";
 import Confirmation from "./pages/Confirmation";
 import NoPage from "./pages/NoPage";
 import PackShowcase from "./pages/PackShowcase"; // Import PackShowcase
+import Background from './pages/Background';
 import './App.css';
 
 export default function App() {
     return (
       <>
+      <Background className="background"/>
       <title>Kartech</title>
         <div className="whole-page">
         <br />
