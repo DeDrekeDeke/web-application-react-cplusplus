@@ -235,7 +235,7 @@ function SignUp() {
                 {errors.repeat_password && <p className="text-red-500 text-sm">{errors.repeat_password}</p>}
         </div>
         <p><input className="submit" type="submit" value="Register account"/></p>
-        <a href="login">Sign in</a>
+        <NavLink to="../login">Log In</NavLink>
         </form>
         <NavLink style={{maxHeight: 'max-content', backgroundColor: '#240053', border: 'solid #4900A9 2px', marginTop: '2vh'}} className={({isActive}) => (isActive ? "active" : "nav-links")} to='../'>Go to Home</NavLink>
         </>
