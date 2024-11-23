@@ -1,48 +1,78 @@
-import React, {useLayoutEffect} from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import './PackShowcase.css';
 import packImage from '../images/Karttech_mystery.png';
-import { Button } from "@mui/material";
-import {GetToken, VerifyToken} from "./TokenVerifier";
+import cardImage1 from '../images/Ago Luberg rare.png';
+import cardImage2 from '../images/Mohammad common.png';
+import cardImage3 from '../images/Tanel Tammet Winter edition.png';
+import { GetToken, VerifyToken } from "./TokenVerifier";
 
 const PackShowcase = () => {
     const navigate = useNavigate();
-    useLayoutEffect(()  => {
+    const packImageRef = useRef(null);
+    const cardsContainerRef = useRef(null);
+    const [buttonText, setButtonText] = useState("Open Pack");
+
+    useLayoutEffect(() => {
         const check = async () => {
-            if (await VerifyToken(GetToken()).then() === false) {
-                navigate("../login")
+            if (await VerifyToken(GetToken()) === false) {
+                navigate("../login");
             }
-        }
-        check().then()
+        };
+        check();
     }, [navigate]);
-    const openPack = () => {
-        navigate("/NextPage");
+
+    const handleButtonClick = () => {
+        if (buttonText === "Open Pack") {
+            setButtonText("Claim Cards");
+            openPack();
+        } else {
+            navigate("/inventory");
+        }
     };
+
+    const openPack = () => {
+        const packImageElement = packImageRef.current;
+        const cardsContainer = cardsContainerRef.current;
+        if (packImageElement && cardsContainer) {
+            packImageElement.classList.add('hide');
+            cardsContainer.classList.add('show');
+            const cards = cardsContainer.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('reveal');
+                }, index * 200); // Stagger the reveal of each card
+            });
+        }
+    };
+
     return (
         <div className="packshowcase-container">
-            <div className="pack-image-wrapper">
-                <img src={packImage} alt="Pack" className="pack-image" />
+            <div className="pack-and-cards-wrapper">
+                <div className="pack-image-wrapper" ref={packImageRef}>
+                    <img src={packImage} alt="Pack" className="pack-image" />
+                </div>
+                <div className="cards-container" ref={cardsContainerRef}>
+                    <div className="card">
+                        <img src={cardImage1} alt="Card 1" className="card-image" />
+                    </div>
+                    <div className="card">
+                        <img src={cardImage2} alt="Card 2" className="card-image" />
+                    </div>
+                    <div className="card">
+                        <img src={cardImage3} alt="Card 3" className="card-image" />
+                    </div>
+                </div>
             </div>
-            <Button
-                variant="contained"
-                color="secondary"
-                size="large"
-                onClick={openPack}
-                sx={{
-                    borderRadius: "10px",
-                    textTransform: "none",
-                    fontWeight: "bold",
-                    backgroundColor: "#240053",
-                    border: "2px solid #4900A9",
-                    "&:hover": {
-                        backgroundColor: "#240053",
-                        borderColor: "#f760e7",
-                    },
-                }}
-            >
-                Open Pack
-            </Button>
+            <button className="promo-button" onClick={handleButtonClick}>
+                {buttonText}
+            </button>
         </div>
     );
 };
+
 export default PackShowcase;
+
+
+
+
