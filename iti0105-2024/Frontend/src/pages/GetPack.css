@@ -123,12 +123,9 @@
     flex-direction: column; /* Stack items vertically */
     align-items: center; /* Center align items */
     gap: 10px; /* Spacing between input and button */
-}
-
-/* Add spacing between "Enter code below" and the input box */
-.get-pack-container .code-input-container p {
     font-size: 1em; /* Smaller text */
     margin-bottom: 5px; /* Reduced gap */
+    z-index: 1;
 }
 
 /* Input field */
@@ -142,6 +139,7 @@
     padding: 4px; /* Padding for inner spacing */
     text-align: center; /* Center-align text */
     transition: border 0.5s; /* Smooth transition for hover */
+    z-index: 1;
 }
 
 /* Input focus */
@@ -159,6 +157,7 @@ textarea:focus, .get-pack-container input[type="text"]:focus {
     padding: 1vh; /* Padding for inner spacing */
     cursor: pointer; /* Pointer cursor on hover */
     transition: border 0.3s; /* Smooth transition for border only */
+    z-index: 1;
 }
 
 /* Submit button hover */
