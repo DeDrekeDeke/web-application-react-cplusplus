@@ -8,3 +8,4 @@ string sign_up(const string& email, const string& password, const string& nickna
 string token_authentication(const string& received_token);
 void logoff(const string& received_token);
 json fetch_from_inventory(const string& received_token, const string& collection);
+string open_card(const string& received_token);

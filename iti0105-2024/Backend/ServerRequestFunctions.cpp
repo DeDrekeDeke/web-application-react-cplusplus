@@ -1,6 +1,7 @@
 #include "ServerRequestFunctions.h"
 #include "Database.h"
 #include "TokenManager.h"
+#include "CardManager.h"
 #include <string>
 #include <iostream>
 using namespace std;
@@ -32,4 +33,12 @@ void logoff(const string& received_token) {
 json fetch_from_inventory(const string& received_token, const string& collection) {
     const string email = who_owns_token(received_token);
     return get_inventory(email, collection);
+}
+string open_card(const string& received_token) {
+    const string collection = random_collection();
+    const string email = who_owns_token(received_token);
+    const string card = random_card(email, collection);
+    cout << card << endl;
+    update_inventory(email, collection, card);
+    return card;
 }

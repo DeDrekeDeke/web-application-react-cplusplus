@@ -63,6 +63,8 @@ json POST_processor(const Bytes &body) {
         result["result"] = "approved";
     } else if (v["operation"] == "get_inventory" && v.size() == 3) {
         result = fetch_from_inventory(v["token"], v["collection"]);
+    } else if (v["operation"] == "open_card" && v.size() == 2) {
+        result["result"] = open_card(v["token"]);
     } else {
         result["result"] = "error";
     }

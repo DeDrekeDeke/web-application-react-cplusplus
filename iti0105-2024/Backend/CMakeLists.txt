@@ -10,7 +10,8 @@ add_executable(Backend
         Database.cpp
         src/bcrypt.cpp
         src/blowfish.cpp
-        TokenManager.cpp)
+        TokenManager.cpp
+        CardManager.cpp)
 target_link_libraries(Backend restbed)
 target_include_directories(Backend PUBLIC ${CMAKE_SOURCE_DIR}/include)
 target_include_directories(Backend PRIVATE ${CMAKE_SOURCE_DIR}/src)
