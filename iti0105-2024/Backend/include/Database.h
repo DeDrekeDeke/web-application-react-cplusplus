@@ -6,3 +6,4 @@ using namespace nlohmann;
 bool does_account_exist(const string& email);
 json read_from_credentials(const string& email);
 void write_to_credentials(const string& email, const string& password, const string& nickname);
+json get_inventory(const string &email, const string &collection);

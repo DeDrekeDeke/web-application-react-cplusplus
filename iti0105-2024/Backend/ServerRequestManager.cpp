@@ -61,6 +61,8 @@ json POST_processor(const Bytes &body) {
     } else if (v["operation"] == "logoff" && v.size() == 2) {
         logoff(v["token"]);
         result["result"] = "approved";
+    } else if (v["operation"] == "get_inventory" && v.size() == 3) {
+        result = fetch_from_inventory(v["token"], v["collection"]);
     } else {
         result["result"] = "error";
     }
