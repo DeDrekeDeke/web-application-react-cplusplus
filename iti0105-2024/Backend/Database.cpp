@@ -37,12 +37,12 @@ void write_to_credentials(const string &email, const string &password, const str
     file["email"] = email;
     file["password"] = password;
     file["nickname"] = nickname;
-    fout << file;
+    fout << file.dump(0);
     fout.flush();
     fout.close();
 }
 void create_inventory(const string &email, const string &collection) {
-    const string tempfile = "Database/Cards/" + collection + "/a.json", filename = "Database/Cards/" + collection + "/" + email + ".txt";
+    const string tempfile = "Database/Cards/" + collection + "/" + collection + ".json", filename = "Database/Cards/" + collection + "/" + email + ".txt";
     ifstream fin(tempfile.c_str());
     if (!fin.good()) {
         return;
@@ -51,7 +51,30 @@ void create_inventory(const string &email, const string &collection) {
     fin >> temp;
     fin.close();
     ofstream fout(filename.c_str());
-    fout << temp;
+    fout << temp.dump(0);
+    fout.flush();
+    fout.close();
+}
+void update_inventory(const string &email, const string &collection, const string &card) {
+    const string filename = "Database/Cards/" + collection + "/" + email + ".txt";
+    if (!does_file_exist(filename)) {
+        create_inventory(email, collection);
+    }
+    json temp;
+    ifstream fin(filename.c_str());
+    if (!fin.good()) {
+        return;
+    }
+    fin >> temp;
+    fin.close();
+    int val = temp[card];
+    val++;
+    temp[card] = val;
+    ofstream fout(filename.c_str());
+    if (!fout.good()) {
+        return;
+    }
+    fout << temp.dump(0);
     fout.flush();
     fout.close();
 }
