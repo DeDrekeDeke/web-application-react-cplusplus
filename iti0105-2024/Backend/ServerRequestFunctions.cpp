@@ -9,7 +9,7 @@ string login(const string& email, const string& password) {
         return "error";
     }
     if (json login_json = read_from_credentials(email); login_json["password"] == password) {
-        return create_token();
+        return create_token(email);
     }
     return "declined";
 }
@@ -25,4 +25,7 @@ string token_authentication(const string& received_token) {
         return "approved";
     }
     return "declined";
+}
+void logoff(const string& received_token) {
+    remove_specific_token(received_token);
 }

@@ -58,6 +58,9 @@ json POST_processor(const Bytes &body) {
         result["result"] = sign_up(v["email"], v["password"], v["nickname"]);
     } else if (v["operation"] == "token_auth" && v.size() == 2) {
         result["result"] = token_authentication(v["token"]);
+    } else if (v["operation"] == "logoff" && v.size() == 2) {
+        logoff(v["token"]);
+        result["result"] = "approved";
     } else {
         result["result"] = "error";
     }
