@@ -5,39 +5,67 @@
 #include "json.hpp"
 using namespace std;
 using namespace nlohmann;
-bool does_file_exist(const string& filename) {
+bool does_file_exist(const string &filename) {
     struct stat buffer{};
     return (stat(filename.c_str(), &buffer)==0);
 }
-bool does_account_exist(const string& email) {
+bool does_account_exist(const string &email) {
     const string filename = "Database/Accounts/" + email + ".txt";
     return does_file_exist(filename);
 }
-json read_from_credentials(const string& email) {
+json read_from_credentials(const string &email) {
     const string filename = "Database/Accounts/" + email + ".txt";
     if (!does_file_exist(filename)) {
         return {};
     }
     json file;
-    ifstream f(filename.c_str());
-    if (!f.good()) {
+    ifstream fin(filename.c_str());
+    if (!fin.good()) {
         return {};
     }
-    f >> file;
-    f.close();
+    fin >> file;
+    fin.close();
     return file;
 }
-void write_to_credentials(const string& email, const string& password, const string& nickname) {
+void write_to_credentials(const string &email, const string &password, const string &nickname) {
     const string filename = "Database/Accounts/" + email + ".txt";
-    ofstream f(filename.c_str());
-    if (!f.good()) {
+    ofstream fout(filename.c_str());
+    if (!fout.good()) {
         return;
     }
     json file;
     file["email"] = email;
     file["password"] = password;
     file["nickname"] = nickname;
-    f << file;
-    f.flush();
-    f.close();
+    fout << file;
+    fout.flush();
+    fout.close();
+}
+void create_inventory(const string &email, const string &collection) {
+    const string tempfile = "Database/Cards/" + collection + "/a.json", filename = "Database/Cards/" + collection + "/" + email + ".txt";
+    ifstream fin(tempfile.c_str());
+    if (!fin.good()) {
+        return;
+    }
+    json temp;
+    fin >> temp;
+    fin.close();
+    ofstream fout(filename.c_str());
+    fout << temp;
+    fout.flush();
+    fout.close();
+}
+json get_inventory(const string &email, const string &collection) {
+    const string filename = "Database/Cards/" + collection + "/" + email + ".txt";
+    if (!does_file_exist(filename)) {
+        create_inventory(email, collection);
+    }
+    if (!does_file_exist(filename)) {
+        return {};
+    }
+    json file;
+    ifstream fin(filename.c_str());
+    fin >> file;
+    fin.close();
+    return file;
 }

@@ -29,3 +29,7 @@ string token_authentication(const string& received_token) {
 void logoff(const string& received_token) {
     remove_specific_token(received_token);
 }
+json fetch_from_inventory(const string& received_token, const string& collection) {
+    const string email = who_owns_token(received_token);
+    return get_inventory(email, collection);
+}
