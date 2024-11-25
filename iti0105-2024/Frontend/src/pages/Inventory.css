@@ -1,0 +1,211 @@
+@keyframes btn-glow {
+    0% {
+      background-position: 0 100%;
+    }
+    100% {
+      background-position: 0 300%;
+    }
+  }
+  
+  .btn-aurora {
+    --rarity-color: #ffd700; /* Default gold */
+    --rarity-color-30: rgba(255, 215, 0, 0.3);
+    --rarity-color-10: rgba(255, 215, 0, 0.1);
+    --rarity-color-05: rgba(255, 215, 0, 0.05);
+}
+  
+  .btn-inner {
+    position: relative;
+    z-index: 2;
+    display: block;
+    padding: 1px;
+    border-radius: inherit;
+    overflow: hidden;
+  }
+  
+  .btn-inner:before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    z-index: 1;
+    display: block;
+    border-radius: inherit;
+    opacity: 0.01;
+    background: linear-gradient(
+      20deg,
+      var(--rarity-color-30),
+      var(--rarity-color-10) 10%,
+      var(--rarity-color-30) 20%,
+      var(--rarity-color-10) 30%,
+      var(--rarity-color-30) 40%,
+      var(--rarity-color-10) 50%,
+      var(--rarity-color-30) 60%,
+      var(--rarity-color-10) 70%,
+      var(--rarity-color-30) 80%,
+      var(--rarity-color-10) 90%,
+      var(--rarity-color-30) 100%
+    ) 0 100% / 100% 300%;
+    animation: btn-glow 10s infinite linear;
+    filter: blur(3px);
+    mix-blend-mode: overlay;
+  }
+  
+  .btn-background {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+}
+  
+  .btn-background:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: transparent;
+    border: 1px solid var(--rarity-color);
+    transition: background 0.3s linear 0s;
+    box-shadow: 0 0 10px var(--rarity-color), 0 0 20px var(--rarity-color), inset 0 0 10px var(--rarity-color);
+  }
+  
+  .btn-background:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 1;
+    background: linear-gradient(
+        20deg,
+        var(--rarity-color-30),
+        var(--rarity-color-10) 10%,
+        var(--rarity-color-30) 20%,
+        var(--rarity-color-10) 30%,
+        var(--rarity-color-30) 40%,
+        var(--rarity-color-10) 50%,
+        var(--rarity-color-30) 60%,
+        var(--rarity-color-10) 70%,
+        var(--rarity-color-30) 80%,
+        var(--rarity-color-10) 90%,
+        var(--rarity-color-30) 100%
+    ) 0 100% / 100% 300%;
+    animation: btn-glow 10s linear infinite;
+    filter: blur(3px);
+    mix-blend-mode: overlay;
+}
+  .btn-label {
+    position: relative;
+    display: block;
+    padding: 0.95em 2em 0.9em;
+    border-radius: inherit;
+    overflow: hidden;
+    color: transparent;
+    white-space: nowrap;
+  }
+  
+  .btn-label:before,
+  .btn-label:after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: inherit;
+    color: var(--rarity-color);
+    white-space: nowrap;
+    transition: transform 0.3s cubic-bezier(1, 0, 0, 1) 0s;
+  }
+  
+  .btn-label:before {
+    content: attr(data-label);
+    transform: translate3d(0, 0, 0);
+  }
+  
+  .btn-label:after {
+    content: attr(data-hover);
+    transform: translate3d(0, -100%, 0);
+  }
+  
+  .btn-aurora:hover .btn-background:before {
+    background: var(--rarity-color-05);
+  }
+  
+  .btn-aurora:hover .btn-label:before {
+    transform: translate3d(0, 100%, 0);
+    transition: transform 0.6s cubic-bezier(1, -0.6, 0, 1.6);
+  }
+  
+  .btn-aurora:hover .btn-label:after {
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.6s cubic-bezier(1, -0.6, 0, 1.6);
+  }
+  
+  @keyframes shine {
+    0% {
+      background-position: -100% 50%;
+    }
+    100% {
+      background-position: 200% 50%;
+    }
+  }
+  
+  .card-glow {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .card-glow::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      to bottom right,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: rotate(30deg);
+    animation: shine 3s infinite linear;
+    pointer-events: none;
+  }
+  
+  .card-glow-common::before {
+    background: linear-gradient(
+      to bottom right,
+      rgba(107, 114, 128, 0) 0%,
+      rgba(107, 114, 128, 0.2) 50%,
+      rgba(107, 114, 128, 0) 100%
+    );
+  }
+  
+  .card-glow-uncommon::before {
+    background: linear-gradient(
+      to bottom right,
+      rgba(16, 185, 129, 0) 0%,
+      rgba(16, 185, 129, 0.2) 50%,
+      rgba(16, 185, 129, 0) 100%
+    );
+  }
+  
+  .card-glow-rare::before {
+    background: linear-gradient(
+      to bottom right,
+      rgba(59, 130, 246, 0) 0%,
+      rgba(59, 130, 246, 0.2) 50%,
+      rgba(59, 130, 246, 0) 100%
+    );
+  }
+
+  .card-glow-legendary::before {
+    background: linear-gradient(
+      to bottom right,
+      rgba(59, 130, 246, 0) 0%,
+      rgba(255, 215, 0, 0.2) 50%,
+      rgba(59, 130, 246, 0) 100%
+    );
+  }
+  
+  

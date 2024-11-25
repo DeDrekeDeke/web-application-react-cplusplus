@@ -2,9 +2,9 @@ import React, { useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import './PackShowcase.css';
 import packImage from '../images/Karttech_mystery.png';
-import cardImage1 from '../images/Ago Luberg rare.png';
-import cardImage2 from '../images/Mohammad common.png';
-import cardImage3 from '../images/Tanel Tammet Winter edition.png';
+import cardImage1 from '../images/teachers/Ago_Luberg_rare.png';
+import cardImage2 from '../images/teachers/Mohammad_common.png';
+import cardImage3 from '../images/teachers/Tanel_Tammet_legendary.png';
 import { GetToken, VerifyToken } from "./TokenVerifier";
 
 const PackShowcase = () => {
