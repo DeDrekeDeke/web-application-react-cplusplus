@@ -9,3 +9,5 @@ string token_authentication(const string& received_token);
 void logoff(const string& received_token);
 json fetch_from_inventory(const string& received_token, const string& collection);
 string open_card(const string& received_token);
+void create_account(const string &email, const string &password, const string &nickname);
+json get_account_info(const string& token);

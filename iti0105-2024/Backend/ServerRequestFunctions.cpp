@@ -18,7 +18,7 @@ string sign_up(const string& email, const string& password, const string& nickna
     if (does_account_exist(email)) {
         return "error";
     }
-    write_to_credentials(email, password, nickname);
+    create_account(email, password, nickname);
     return "approved";
 }
 string token_authentication(const string& received_token) {
@@ -32,13 +32,25 @@ void logoff(const string& received_token) {
 }
 json fetch_from_inventory(const string& received_token, const string& collection) {
     const string email = who_owns_token(received_token);
+    if (email.empty()) {
+        return {};
+    }
     return get_inventory(email, collection);
 }
 string open_card(const string& received_token) {
     const string collection = random_collection();
     const string email = who_owns_token(received_token);
+    if (email.empty()) {
+        return "error";
+    }
     const string card = random_card(email, collection);
-    cout << card << endl;
     update_inventory(email, collection, card);
     return card;
+}
+json get_account_info(const string& token) {
+    const string email = who_owns_token(token);
+    if (email.empty()) {
+        return {};
+    }
+    return read_from_info(email);
 }

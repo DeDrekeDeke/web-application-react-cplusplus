@@ -65,6 +65,8 @@ json POST_processor(const Bytes &body) {
         result = fetch_from_inventory(v["token"], v["collection"]);
     } else if (v["operation"] == "open_card" && v.size() == 2) {
         result["result"] = open_card(v["token"]);
+    } else if (v["operation"] == "get_account_info" && v.size() == 2) {
+        result = get_account_info(v["token"]);
     } else {
         result["result"] = "error";
     }
