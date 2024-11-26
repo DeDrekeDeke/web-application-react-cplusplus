@@ -29,8 +29,8 @@ const VerifyToken = async (token) => {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                operation: 'token_auth',
-                token,
+                "operation": 'token_auth',
+                "token" : token,
             }),
         });
         if (!response.ok) {

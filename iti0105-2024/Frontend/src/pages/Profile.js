@@ -1,12 +1,14 @@
 import './NavBar.css';
-import Button from '@mui/material/Button';
 import NavBar from './NavBar';
 import {NavLink, useNavigate} from "react-router-dom";
-import {useLayoutEffect} from "react";
+import {useState, useLayoutEffect} from "react";
 import {GetToken, VerifyToken} from "./TokenVerifier";
 
 const Profile = () => {
     const navigate = useNavigate();
+    const [nickname, setNickname] = useState("");
+    const [created, setCreated] = useState("");
+    const [karbux, setKarbux] = useState(0);
     useLayoutEffect(()  => {
         const check = async () => {
             if (await VerifyToken(GetToken()).then() === false) {
@@ -14,6 +16,33 @@ const Profile = () => {
             }
         }
         check().then()
+        const token = GetToken();
+        let serviceAddress = "http://127.0.0.1:8080/"
+        const get_info = async () => {
+            try {
+                const response = await fetch(serviceAddress + 'nexus/0', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        'operation' : 'get_account_info',
+                        'token' : token,
+                    }),
+                });
+                if (!response.ok) {
+                    alert('Access was: "Failed to connect');
+                    return
+                }
+                const data = await response.json();
+                setNickname(data['Nickname'])
+                setCreated(data['Created'])
+                setKarbux(data['Karbux'])
+            } catch (error) {
+                alert('Access was: "Failed to connect');
+            }
+        };
+        get_info().then()
     }, [navigate]);
     return (
         <>
@@ -21,10 +50,9 @@ const Profile = () => {
             <div className='flex items-center justify-center relative w-fit ml-auto mr-auto p-4 backdrop-blur-sm rounded-xl border-current border-2 mt-4'>
                 <div className="flex space-x-20">
                 <div className='text-sm text-left text-white'>
-                    <p>UNI-ID: </p>
-                    <p>Account-ID: </p>
-                    <p>Created: </p>
-                    <p>KarBux: </p>
+                    <p>Nickname: {nickname}</p>
+                    <p>Created: {created}</p>
+                    <p>KarBux: {karbux}</p>
                 </div>
                 <div className='profile_pic'>
 
