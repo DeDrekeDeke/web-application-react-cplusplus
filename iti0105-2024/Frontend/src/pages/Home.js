@@ -35,7 +35,6 @@ const Home = () => {
                             <div className="promo-text-row">
                                 <span className="promo-text-yellow largest-text">FREE</span>
                             </div>
-                            <span className="promo-text-green rotated-text">PACK</span>
                         </div>
                         <img src={packImage} alt="Free Pack" className="promo-image" />
                         <PromoButton text="Get a free pack" link="/getpack" />

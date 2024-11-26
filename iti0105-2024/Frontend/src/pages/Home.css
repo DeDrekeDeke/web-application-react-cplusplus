@@ -17,7 +17,7 @@
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
-    height: 100vh; /* Full viewport height */
+    height: 80vh; /* Full viewport height */
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -48,7 +48,6 @@
     padding: 20px;
     background: none;
     border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow for card depth */
 }
 
 /* Promo Text Styling */
@@ -89,7 +88,7 @@
     font-size: 2rem;
     writing-mode: vertical-rl;
     transform: rotate(180deg);
-    position: absolute;
+    position: relative;
     top: 0;
     right: -40px;
 }
