@@ -2,6 +2,8 @@
 #include <string>
 #include <sys/stat.h>
 #include <fstream>
+#include <ctime>
+#include <iostream>
 #include "json.hpp"
 using namespace std;
 using namespace nlohmann;
@@ -27,7 +29,7 @@ json read_from_credentials(const string &email) {
     fin.close();
     return file;
 }
-void write_to_credentials(const string &email, const string &password, const string &nickname) {
+void write_to_credentials(const string &email, const string &password) {
     const string filename = "Database/Accounts/" + email + ".txt";
     ofstream fout(filename.c_str());
     if (!fout.good()) {
@@ -36,7 +38,23 @@ void write_to_credentials(const string &email, const string &password, const str
     json file;
     file["email"] = email;
     file["password"] = password;
-    file["nickname"] = nickname;
+    fout << file.dump(0);
+    fout.flush();
+    fout.close();
+}
+void create_account(const string &email, const string &password, const string &nickname) {
+    write_to_credentials(email, password);
+    const string filename = "Database/Information/" + email + ".txt";
+    ofstream fout(filename.c_str());
+    if (!fout.good()) {
+        return;
+    }
+    json file;
+    const time_t timestamp = time(nullptr);
+    const tm datetime = *localtime(&timestamp);
+    file["Nickname"] = nickname;
+    file["Created"] = to_string(datetime.tm_mday) + "/" + to_string(datetime.tm_mon+1) + "/" + to_string(datetime.tm_year+1900);
+    file["Karbux"] = 0;
     fout << file.dump(0);
     fout.flush();
     fout.close();
@@ -54,6 +72,33 @@ void create_inventory(const string &email, const string &collection) {
     fout << temp.dump(0);
     fout.flush();
     fout.close();
+}
+void write_to_info(const string &email, const string &nickname, const string &karbux) {
+    const string filename = "Database/Information/" + email + ".txt";
+    ifstream fin(filename.c_str());
+    if (!fin.good()) {
+        return;
+    }
+    json temp;
+    fin >> temp;
+    fin.close();
+    ofstream fout(filename.c_str());
+    temp["Nickname"] = nickname;
+    temp["Karbux"] = karbux;
+    fout << temp.dump(0);
+    fout.flush();
+    fout.close();
+}
+json read_from_info(const string &email) {
+    const string filename = "Database/Information/" + email + ".txt";
+    ifstream fin(filename.c_str());
+    if (!fin.good()) {
+        return {};
+    }
+    json temp;
+    fin >> temp;
+    fin.close();
+    return temp;
 }
 void update_inventory(const string &email, const string &collection, const string &card) {
     const string filename = "Database/Cards/" + collection + "/" + email + ".txt";
