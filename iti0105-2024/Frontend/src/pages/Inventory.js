@@ -147,7 +147,7 @@ const Inventory = () => {
     const [_2, forceUpdate2] = useState(0);
     useEffect(() => {
         forceUpdate2((prev) => prev + 1);
-    }, [inventoryTeachers]);
+    }, [inventoryBasketball]);
 
     const getHoverEffectClass = (rarity) => {
         switch (rarity) {
