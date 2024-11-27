@@ -12,36 +12,40 @@ import './Inventory.css';
 const Inventory = () => {
     const inventoryTeachersData = [
         { id: 1, id2: "Teachers-C-AgoLuberg", name: 'Luberg', fullname: 'Ago Luberg', image: require('../images/teachers/Ago_Luberg_common.png'), rarity: 'common', quantity: 0, locked: true },
-        { id: 2, id2: "Teachers-C-TanelTammet", name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_common.png'), rarity: 'common', quantity: 0, locked: true },
-        { id: 3, id2: "Teachers-C-JaanPenjam", name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_common.png'), rarity: 'common', quantity: 0, locked: true },
-        { id: 4, id2: "Teachers-C-MohammadTariqMeeran", name: 'Meeran', fullname: 'Mohammad Tariq Meeran', image: require('../images/teachers/Mohammad_common.png'), rarity: 'common', quantity: 0, locked: true },
-        { id: 5, id2: "Teachers-L-AgoLuberg", name: 'Luberg', fullname: 'Ago Luberg', image: require('../images/teachers/Ago_Luberg_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
-        { id: 6, id2: "Teachers-L-TanelTammet", name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
-        { id: 7, id2: "Teachers-L-JaanPenjam", name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
-        { id: 8, id2: "Teachers-L-MohammadTariqMeeran", name: 'Meeran', fullname: 'Mohammad Tariq Meeran', image: require('../images/teachers/Mohammad_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
+        { id: 3, id2: "Teachers-C-MohammadTariqMeeran", name: 'Meeran', fullname: 'Mohammad Tariq Meeran', image: require('../images/teachers/Mohammad_common.png'), rarity: 'common', quantity: 0, locked: true },
+        { id: 2, id2: "Teachers-C-JaanPenjam", name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_common.png'), rarity: 'common', quantity: 0, locked: true },
+        { id: 4, id2: "Teachers-C-TanelTammet", name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_common.png'), rarity: 'common', quantity: 0, locked: true },
+        { id: 5, id2: "Teachers-U-AgoLuberg", name: 'Luberg', fullname: 'Ago Luberg', image: require('../images/teachers/Ago_Luberg_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
+        { id: 8, id2: "Teachers-U-MohammadTariqMeeran", name: 'Meeran', fullname: 'Mohammad Tariq Meeran', image: require('../images/teachers/Mohammad_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
+        { id: 7, id2: "Teachers-U-JaanPenjam", name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
+        { id: 6, id2: "Teachers-U-TanelTammet", name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
         { id: 9, id2: "Teachers-R-AgoLuberg", name: 'Luberg', fullname: 'Ago Luberg', image: require('../images/teachers/Ago_Luberg_rare.png'), rarity: 'rare', quantity: 0, locked: true },
-        { id: 10, id2: "Teachers-R-TanelTammet", name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_rare.png'), rarity: 'rare', quantity: 0, locked: true },
-        { id: 11, id2: "Teachers-R-JaanPenjam", name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_rare.png'), rarity: 'rare', quantity: 0, locked: true },
         { id: 12, id2: "Teachers-R-MohammadTariqMeeran", name: 'Meeran', fullname: 'Mohammad Tariq Meeran', image: require('../images/teachers/Mohammad_rare.png'), rarity: 'rare', quantity: 0, locked: true },
-        { id: 13, id2: "Teachers-U-AgoLuberg", name: 'Luberg', fullname: 'Ago Luberg', image: require('../images/teachers/Ago_Luberg_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
-        { id: 14, id2: "Teachers-U-TanelTammet", name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
-        { id: 15, id2: "Teachers-U-JaanPenjam", name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
-        { id: 16, id2: "Teachers-U-MohammadTariqMeeran", name: 'Meeran', fullname: 'Mohammad Tariq Meeran', image: require('../images/teachers/Mohammad_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
-    ];
+        { id: 11, id2: "Teachers-R-JaanPenjam", name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_rare.png'), rarity: 'rare', quantity: 0, locked: true },
+        { id: 10, id2: "Teachers-R-TanelTammet", name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_rare.png'), rarity: 'rare', quantity: 0, locked: true },
+        { id: 13, id2: "Teachers-E-AgoLuberg", name: 'Luberg', fullname: 'Ago Luberg', image: require('../images/teachers/Ago_Luberg_epic.png'), video: require('../images/teachers/Ago_Luberg_epic.mp4'), rarity: 'epic', quantity: 0, locked: false },
+        { id: 16, id2: "Teachers-E-MohammadTariqMeeran", name: 'Meeran', fullname: 'Mohammad Tariq Meeran', image: require('../images/teachers/Mohammad_epic.png'), video: require('../images/teachers/Mohammad_epic.mp4'), rarity: 'epic', quantity: 0, locked: false },
+        { id: 15, id2: "Teachers-E-JaanPenjam", name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_epic.png'), video: require('../images/teachers/Jaan_Penjam_epic.mp4'), rarity: 'epic', quantity: 0, locked: false },
+        { id: 14, id2: "Teachers-E-TanelTammet", name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_epic.png'), video: require('../images/teachers/Tanel_Tammet_epic.mp4'), rarity: 'epic', quantity: 0, locked: false },
+        { id: 17, id2: "Teachers-L-AgoLuberg", name: 'Luberg', fullname: 'Ago Luberg', image: require('../images/teachers/Ago_Luberg_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
+        { id: 20, id2: "Teachers-L-MohammadTariqMeeran", name: 'Meeran', fullname: 'Mohammad Tariq Meeran', image: require('../images/teachers/Mohammad_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
+        { id: 19, id2: "Teachers-L-JaanPenjam", name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
+        { id: 18, id2: "Teachers-L-TanelTammet", name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
+        ];
     const inventoryBasketballData = [
-        { id: 1, id2: "Basketball-E-Varrak",name: 'Varrak', fullname: 'Alar Varrak', image: require('../images/basketball_players/Alar_Varrak_pilt.png'), video: require('../images/basketball_players/Alar_Varrak_video.mp4'), quantity: 0, locked: true },
-        { id: 2, id2: "Basketball-E-Tassa",name: 'Tassa', fullname: 'Aleksander Tassa', image: require('../images/basketball_players/Aleksander_Tassa_pilt.png'), video: require('../images/basketball_players/Aleksander_Tassa_video.mp4'), quantity: 0, locked: true },
-        { id: 3, id2: "Basketball-E-Arop",name: 'Arop', fullname: 'Birk Birger Arop', image: require('../images/basketball_players/Birk_Birger_Arop_pilt.png'), video: require('../images/basketball_players/Birk_Birger_Arop_video.mp4'), quantity: 0, locked: true },
-        { id: 4, id2: "Basketball-E-Valb",name: 'Välb', fullname: 'Kaarel Välb', image: require('../images/basketball_players/Kaarel_Välb_pilt.png'), video: require('../images/basketball_players/Kaarel_Välb_video.mp4'), quantity: 0, locked: true },
-        { id: 5, id2: "Basketball-E-Killing",name: 'Killing', fullname: 'Kris Killing', image: require('../images/basketball_players/Kris_Killing_pilt.png'), video: require('../images/basketball_players/Kris_Killing_video.mp4'), quantity: 0, locked: true },
-        { id: 6, id2: "Basketball-E-Kitsing",name: 'Kitsing', fullname: 'Kristjan Kitsing', image: require('../images/basketball_players/Kristjan_Kitsing_pilt.png'), video: require('../images/basketball_players/Kristjan_Kitsing_video.mp4'), quantity: 0, locked: true },
-        { id: 7, id2: "Basketball-E-Metsalu",name: 'Metsalu', fullname: 'Oliver Metsalu', image: require('../images/basketball_players/Oliver_Metsalu_pilt.png'), video: require('../images/basketball_players/Oliver_Metsalu_video.mp4'), quantity: 0, locked: true },
-        { id: 8, id2: "Basketball-E-Pehka",name: 'Pehka', fullname: 'Ran Andre Pehka', image: require('../images/basketball_players/Ran_Andre_Pehka_pilt.png'), video: require('../images/basketball_players/Ran_Andre_Pehka_video.mp4'), quantity: 0, locked: true },
-        { id: 9, id2: "Basketball-E-Andre",name: 'Andre', fullname: 'Rasmus Andre', image: require('../images/basketball_players/Rasmus_Andre_pilt.png'), video: require('../images/basketball_players/Rasmus_Andre_video.mp4'), quantity: 0, locked: true },
-        { id: 10, id2: "Basketball-E-Post",name: 'Post', fullname: 'Siim-Markus Post', image: require('../images/basketball_players/Siim_Markus_Post_pilt.png'), video: require('../images/basketball_players/Siim_Markus_Post_video.mp4'), quantity: 0, locked: true },
-        { id: 11, id2: "Basketball-E-Jurkatamm",name: 'Jurkatamm', fullname: 'Taavi Jurkatamm', image: require('../images/basketball_players/Taavi_Jurkatamm_pilt.png'), video: require('../images/basketball_players/Taavi_Jurkatamm_video.mp4'), quantity: 0, locked: true },
-        { id: 12, id2: "Basketball-E-Jurgens",name: 'Jürgens', fullname: 'Carlos Jürgens', image: require('../images/basketball_players/Carlos_Jürgens_pilt.png'), video: require('../images/basketball_players/Carlos_Jürgens_video.mp4'), quantity: 0, locked: true },
-    
+        { id: 1, id2: "Basketball-C-Arop",name: 'Arop', fullname: 'Birk Birger Arop', image: require('../images/basketball_players/Birk_Birger_Arop_pilt.png'), video: require('../images/basketball_players/Birk_Birger_Arop_video.mp4'), rarity: 'common', quantity: 0, locked: false },
+        { id: 2, id2: "Basketball-C-Pehka",name: 'Pehka', fullname: 'Ran Andre Pehka', image: require('../images/basketball_players/Ran_Andre_Pehka_pilt.png'), video: require('../images/basketball_players/Ran_Andre_Pehka_video.mp4'), rarity: 'common', quantity: 0, locked: false },
+        { id: 3, id2: "Basketball-C-Tassa",name: 'Tassa', fullname: 'Aleksander Tassa', image: require('../images/basketball_players/Aleksander_Tassa_pilt.png'), video: require('../images/basketball_players/Aleksander_Tassa_video.mp4'), rarity: 'common', quantity: 0, locked: false },
+        { id: 4, id2: "Basketball-U-Jurkatamm",name: 'Jurkatamm', fullname: 'Taavi Jurkatamm', image: require('../images/basketball_players/Taavi_Jurkatamm_uncommon_pilt.png'), video: require('../images/basketball_players/Taavi_Jurkatamm_uncommon_video.mp4'), rarity: 'uncommon', quantity: 0, locked: false },
+        { id: 5, id2: "Basketball-U-Killing",name: 'Killing', fullname: 'Kris Killing', image: require('../images/basketball_players/Kris_Killing_uncommon_pilt.png'), video: require('../images/basketball_players/Kris_Killing_uncommon_video.mp4'), rarity: 'uncommon', quantity: 0, locked: false },
+        { id: 6, id2: "Basketball-U-Valb",name: 'Välb', fullname: 'Kaarel Välb', image: require('../images/basketball_players/Kaarel_Välb_uncommon_pilt.png'), video: require('../images/basketball_players/Kaarel_Välb_uncommon_video.mp4'), rarity: 'uncommon', quantity: 0, locked: false },
+        { id: 7, id2: "Basketball-R-Andre",name: 'Andre', fullname: 'Rasmus Andre', image: require('../images/basketball_players/Rasmus_Andre_rare_pilt.png'), video: require('../images/basketball_players/Rasmus_Andre_rare_video.mp4'), rarity: 'rare', quantity: 0, locked: false },
+        { id: 8, id2: "Basketball-R-Jurgens",name: 'Jürgens', fullname: 'Carlos Jürgens', image: require('../images/basketball_players/Carlos_Jürgens_rare_pilt.png'), video: require('../images/basketball_players/Carlos_Jürgens_rare_video.mp4'), rarity: 'rare', quantity: 0, locked: false },
+        { id: 9, id2: "Basketball-R-Varrak",name: 'Varrak', fullname: 'Alar Varrak', image: require('../images/basketball_players/Alar_Varrak_rare_pilt.png'), video: require('../images/basketball_players/Alar_Varrak_rare_video.mp4'), rarity: 'rare', quantity: 0, locked: false },        
+        { id: 10, id2: "Basketball-E-Kitsing",name: 'Kitsing', fullname: 'Kristjan Kitsing', image: require('../images/basketball_players/Kristjan_Kitsing_epic_pilt.png'), video: require('../images/basketball_players/Kristjan_Kitsing_epic_video.mp4'), rarity: 'epic', quantity: 0, locked: false },
+        { id: 11, id2: "Basketball-E-Post",name: 'Post', fullname: 'Siim-Markus Post', image: require('../images/basketball_players/Siim_Markus_Post_epic_pilt.png'), video: require('../images/basketball_players/Siim_Markus_Post_epic_video.mp4'), rarity: 'epic', quantity: 0, locked: false },
+        { id: 12, id2: "Basketball-L-Metsalu",name: 'Metsalu', fullname: 'Oliver Metsalu', image: require('../images/basketball_players/Oliver_Metsalu_legendary_pilt.png'), video: require('../images/basketball_players/Oliver_Metsalu_legendary_video.mp4'), rarity: 'legendary', quantity: 0, locked: false },
+        
     ];
     const [inventoryTeachers, setInventoryTeachers] = useState(inventoryTeachersData);
     const [inventoryBasketball, setInventoryBasketball] = useState(inventoryBasketballData);
@@ -208,7 +212,6 @@ const Inventory = () => {
 
             if (enlargedItem.rarity) {
                 setInventoryTeachers(updatedInventory);
-            } else {
                 setInventoryBasketball(updatedInventory);
             }
             setEnlargedItem(updatedItem.quantity > 0 ? updatedItem : null);
