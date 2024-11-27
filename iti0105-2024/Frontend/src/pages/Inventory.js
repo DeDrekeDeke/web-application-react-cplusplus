@@ -1,4 +1,4 @@
-import { useState, useLayoutEffect } from 'react';
+import { useState, useLayoutEffect, useEffect } from 'react';
 import { Button, Card, CardContent } from '@mui/material';
 import { ChevronDown, Lock } from 'lucide-react';
 import "bootstrap/dist/css/bootstrap.css";
@@ -8,62 +8,147 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { GetToken, VerifyToken } from './TokenVerifier';
 import './Inventory.css';
 
-export const inventoryTeachersData = [
-    { id: 1, name: 'Luberg', fullname: 'Ago Luberg', image: require('../images/teachers/Ago_Luberg_common.png'), rarity: 'common', quantity: 0, locked: true },
-    { id: 2, name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_common.png'), rarity: 'common', quantity: 0, locked: true },
-    { id: 3, name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_common.png'), rarity: 'common', quantity: 0, locked: true },
-    { id: 4, name: 'Meeran', fullname: 'Mohammad Tariq Meeran', image: require('../images/teachers/Mohammad_common.png'), rarity: 'common', quantity: 0, locked: true },
-    { id: 5, name: 'Luberg', fullname: 'Ago Luberg', image: require('../images/teachers/Ago_Luberg_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
-    { id: 6, name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
-    { id: 7, name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
-    { id: 8, name: 'Meeran', fullname: 'Mohammad Tariq Meeran', image: require('../images/teachers/Mohammad_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
-    { id: 9, name: 'Luberg', fullname: 'Ago Luberg', image: require('../images/teachers/Ago_Luberg_rare.png'), rarity: 'rare', quantity: 0, locked: true },
-    { id: 10, name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_rare.png'), rarity: 'rare', quantity: 0, locked: true },
-    { id: 11, name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_rare.png'), rarity: 'rare', quantity: 0, locked: true },
-    { id: 12, name: 'Meeran', fullname: 'Mohammad Tariq Meeran', image: require('../images/teachers/Mohammad_rare.png'), rarity: 'rare', quantity: 0, locked: true },
-    { id: 13, name: 'Luberg', fullname: 'Ago Luberg', image: require('../images/teachers/Ago_Luberg_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
-    { id: 14, name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
-    { id: 15, name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
-    { id: 16, name: 'Meeran', fullname: 'Mohammad Tariq Meeran', image: require('../images/teachers/Mohammad_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
-];
-
-export const inventoryBasketballPlayersData = [
-    { id: 1, name: 'Varrak', fullname: 'Alar Varrak', image: require('../images/basketball_players/Alar_Varrak_pilt.png'), video: require('../images/basketball_players/Alar_Varrak_video.mp4'), quantity: 0, locked: true },
-    { id: 2, name: 'Tassa', fullname: 'Aleksander Tassa', image: require('../images/basketball_players/Aleksander_Tassa_pilt.png'), video: require('../images/basketball_players/Aleksander_Tassa_video.mp4'), quantity: 0, locked: true },
-    { id: 3, name: 'Arop', fullname: 'Birk Birger Arop', image: require('../images/basketball_players/Birk_Birger_Arop_pilt.png'), video: require('../images/basketball_players/Birk_Birger_Arop_video.mp4'), quantity: 0, locked: true },
-    { id: 4, name: 'Välb', fullname: 'Kaarel Välb', image: require('../images/basketball_players/Kaarel_Välb_pilt.png'), video: require('../images/basketball_players/Kaarel_Välb_video.mp4'), quantity: 0, locked: true },
-    { id: 5, name: 'Killing', fullname: 'Kris Killing', image: require('../images/basketball_players/Kris_Killing_pilt.png'), video: require('../images/basketball_players/Kris_Killing_video.mp4'), quantity: 0, locked: true },
-    { id: 6, name: 'Kitsing', fullname: 'Kristjan Kitsing', image: require('../images/basketball_players/Kristjan_Kitsing_pilt.png'), video: require('../images/basketball_players/Kristjan_Kitsing_video.mp4'), quantity: 0, locked: true },
-    { id: 7, name: 'Metsalu', fullname: 'Oliver Metsalu', image: require('../images/basketball_players/Oliver_Metsalu_pilt.png'), video: require('../images/basketball_players/Oliver_Metsalu_video.mp4'), quantity: 0, locked: true },
-    { id: 8, name: 'Pehka', fullname: 'Ran Andre Pehka', image: require('../images/basketball_players/Ran_Andre_Pehka_pilt.png'), video: require('../images/basketball_players/Ran_Andre_Pehka_video.mp4'), quantity: 0, locked: true },
-    { id: 9, name: 'Andre', fullname: 'Rasmus Andre', image: require('../images/basketball_players/Rasmus_Andre_pilt.png'), video: require('../images/basketball_players/Rasmus_Andre_video.mp4'), quantity: 0, locked: true },
-    { id: 10, name: 'Post', fullname: 'Siim-Markus Post', image: require('../images/basketball_players/Siim_Markus_Post_pilt.png'), video: require('../images/basketball_players/Siim_Markus_Post_video.mp4'), quantity: 0, locked: true },
-    { id: 11, name: 'Jurkatamm', fullname: 'Taavi Jurkatamm', image: require('../images/basketball_players/Taavi_Jurkatamm_pilt.png'), video: require('../images/basketball_players/Taavi_Jurkatamm_video.mp4'), quantity: 0, locked: true },
-    { id: 12, name: 'Jürgens', fullname: 'Carlos Jürgens', image: require('../images/basketball_players/Carlos_Jürgens_pilt.png'), video: require('../images/basketball_players/Carlos_Jürgens_video.mp4'), quantity: 0, locked: true },
-
-];
-
 
 const Inventory = () => {
-    const [inventoryTeachers, setInventoryTeachers] = useState(inventoryTeachersData); // Keep track of inventory items
-    const [inventoryBasketball, setInventoryBasketball] = useState(inventoryBasketballPlayersData); // Keep track of basketball inventory items
-    const [enlargedItem, setEnlargedItem] = useState(null); // Keep track of enlarged item
+    const inventoryTeachersData = [
+        { id: 1, id2: "Teachers-C-AgoLuberg", name: 'Luberg', fullname: 'Ago Luberg', image: require('../images/teachers/Ago_Luberg_common.png'), rarity: 'common', quantity: 0, locked: true },
+        { id: 2, id2: "Teachers-C-TanelTammet", name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_common.png'), rarity: 'common', quantity: 0, locked: true },
+        { id: 3, id2: "Teachers-C-JaanPenjam", name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_common.png'), rarity: 'common', quantity: 0, locked: true },
+        { id: 4, id2: "Teachers-C-MohammadTariqMeeran", name: 'Meeran', fullname: 'Mohammad Tariq Meeran', image: require('../images/teachers/Mohammad_common.png'), rarity: 'common', quantity: 0, locked: true },
+        { id: 5, id2: "Teachers-L-AgoLuberg", name: 'Luberg', fullname: 'Ago Luberg', image: require('../images/teachers/Ago_Luberg_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
+        { id: 6, id2: "Teachers-L-TanelTammet", name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
+        { id: 7, id2: "Teachers-L-JaanPenjam", name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
+        { id: 8, id2: "Teachers-L-MohammadTariqMeeran", name: 'Meeran', fullname: 'Mohammad Tariq Meeran', image: require('../images/teachers/Mohammad_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
+        { id: 9, id2: "Teachers-R-AgoLuberg", name: 'Luberg', fullname: 'Ago Luberg', image: require('../images/teachers/Ago_Luberg_rare.png'), rarity: 'rare', quantity: 0, locked: true },
+        { id: 10, id2: "Teachers-R-TanelTammet", name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_rare.png'), rarity: 'rare', quantity: 0, locked: true },
+        { id: 11, id2: "Teachers-R-JaanPenjam", name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_rare.png'), rarity: 'rare', quantity: 0, locked: true },
+        { id: 12, id2: "Teachers-R-MohammadTariqMeeran", name: 'Meeran', fullname: 'Mohammad Tariq Meeran', image: require('../images/teachers/Mohammad_rare.png'), rarity: 'rare', quantity: 0, locked: true },
+        { id: 13, id2: "Teachers-U-AgoLuberg", name: 'Luberg', fullname: 'Ago Luberg', image: require('../images/teachers/Ago_Luberg_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
+        { id: 14, id2: "Teachers-U-TanelTammet", name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
+        { id: 15, id2: "Teachers-U-JaanPenjam", name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
+        { id: 16, id2: "Teachers-U-MohammadTariqMeeran", name: 'Meeran', fullname: 'Mohammad Tariq Meeran', image: require('../images/teachers/Mohammad_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
+    ];
+    const inventoryBasketballData = [
+        { id: 1, id2: "Basketball-E-Varrak",name: 'Varrak', fullname: 'Alar Varrak', image: require('../images/basketball_players/Alar_Varrak_pilt.png'), video: require('../images/basketball_players/Alar_Varrak_video.mp4'), quantity: 0, locked: true },
+        { id: 2, id2: "Basketball-E-Tassa",name: 'Tassa', fullname: 'Aleksander Tassa', image: require('../images/basketball_players/Aleksander_Tassa_pilt.png'), video: require('../images/basketball_players/Aleksander_Tassa_video.mp4'), quantity: 0, locked: true },
+        { id: 3, id2: "Basketball-E-Arop",name: 'Arop', fullname: 'Birk Birger Arop', image: require('../images/basketball_players/Birk_Birger_Arop_pilt.png'), video: require('../images/basketball_players/Birk_Birger_Arop_video.mp4'), quantity: 0, locked: true },
+        { id: 4, id2: "Basketball-E-Valb",name: 'Välb', fullname: 'Kaarel Välb', image: require('../images/basketball_players/Kaarel_Välb_pilt.png'), video: require('../images/basketball_players/Kaarel_Välb_video.mp4'), quantity: 0, locked: true },
+        { id: 5, id2: "Basketball-E-Killing",name: 'Killing', fullname: 'Kris Killing', image: require('../images/basketball_players/Kris_Killing_pilt.png'), video: require('../images/basketball_players/Kris_Killing_video.mp4'), quantity: 0, locked: true },
+        { id: 6, id2: "Basketball-E-Kitsing",name: 'Kitsing', fullname: 'Kristjan Kitsing', image: require('../images/basketball_players/Kristjan_Kitsing_pilt.png'), video: require('../images/basketball_players/Kristjan_Kitsing_video.mp4'), quantity: 0, locked: true },
+        { id: 7, id2: "Basketball-E-Metsalu",name: 'Metsalu', fullname: 'Oliver Metsalu', image: require('../images/basketball_players/Oliver_Metsalu_pilt.png'), video: require('../images/basketball_players/Oliver_Metsalu_video.mp4'), quantity: 0, locked: true },
+        { id: 8, id2: "Basketball-E-Pehka",name: 'Pehka', fullname: 'Ran Andre Pehka', image: require('../images/basketball_players/Ran_Andre_Pehka_pilt.png'), video: require('../images/basketball_players/Ran_Andre_Pehka_video.mp4'), quantity: 0, locked: true },
+        { id: 9, id2: "Basketball-E-Andre",name: 'Andre', fullname: 'Rasmus Andre', image: require('../images/basketball_players/Rasmus_Andre_pilt.png'), video: require('../images/basketball_players/Rasmus_Andre_video.mp4'), quantity: 0, locked: true },
+        { id: 10, id2: "Basketball-E-Post",name: 'Post', fullname: 'Siim-Markus Post', image: require('../images/basketball_players/Siim_Markus_Post_pilt.png'), video: require('../images/basketball_players/Siim_Markus_Post_video.mp4'), quantity: 0, locked: true },
+        { id: 11, id2: "Basketball-E-Jurkatamm",name: 'Jurkatamm', fullname: 'Taavi Jurkatamm', image: require('../images/basketball_players/Taavi_Jurkatamm_pilt.png'), video: require('../images/basketball_players/Taavi_Jurkatamm_video.mp4'), quantity: 0, locked: true },
+        { id: 12, id2: "Basketball-E-Jurgens",name: 'Jürgens', fullname: 'Carlos Jürgens', image: require('../images/basketball_players/Carlos_Jürgens_pilt.png'), video: require('../images/basketball_players/Carlos_Jürgens_video.mp4'), quantity: 0, locked: true },
+    
+    ];
+    const [inventoryTeachers, setInventoryTeachers] = useState(inventoryTeachersData);
+    const [inventoryBasketball, setInventoryBasketball] = useState(inventoryBasketballData);
+    const [enlargedItem, setEnlargedItem] = useState(null);
     const [isFirstInventoryOpen, setIsFirstInventoryOpen] = useState(false);
     const [isSecondInventoryOpen, setIsSecondInventoryOpen] = useState(false);
-    const [errorMessage, setErrorMessage] = useState(""); // For showing error message on sell attempt
+    const [errorMessage, setErrorMessage] = useState("");
     const navigate = useNavigate();
-
-    // Check user token for authentication
-    useLayoutEffect(() => {
+    useLayoutEffect(()  => {
         const check = async () => {
-            if (await VerifyToken(GetToken()) === false) {
-                navigate("../login");
+            if (await VerifyToken(GetToken()).then() === false) {
+                navigate("../login")
+            }
+        }
+        check().then()
+        const token = GetToken();
+        let serviceAddress = "http://127.0.0.1:8080/"
+        const get_inventory = async () => {
+            try {
+                const response = await fetch(serviceAddress + 'nexus/0', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        'operation' : 'get_inventory',
+                        'token' : token,
+                        "collection" : "Teachers"
+                    }),
+                });
+                if (!response.ok) {
+                    alert('Access was: "Failed to connect');
+                    return
+                }
+                const data = await response.json();
+                
+                const updatedInventoryTeachers = inventoryTeachersData.map((teacher) => {
+                    const quantityFromJson = data[teacher.id2];
+                    console.log(quantityFromJson)
+                    return {
+                        ...teacher,
+                        quantity: quantityFromJson !== undefined ? quantityFromJson : teacher.quantity,
+                        locked: quantityFromJson > 0 ? false : teacher.locked
+                    };
+                });
+                setInventoryTeachers(updatedInventoryTeachers);
+
+            } catch (error) {
+                alert('Access was: "Failed to connect');
             }
         };
-        check();
+        get_inventory().then()
     }, [navigate]);
+    const [_, forceUpdate] = useState(0);
+    useEffect(() => {
+        forceUpdate((prev) => prev + 1);
+    }, [inventoryTeachers]);
+    useLayoutEffect(()  => {
+        const check = async () => {
+            if (await VerifyToken(GetToken()).then() === false) {
+                navigate("../login")
+            }
+        }
+        check().then()
+        const token = GetToken();
+        let serviceAddress = "http://127.0.0.1:8080/"
+        const get_inventory = async () => {
+            try {
+                const response = await fetch(serviceAddress + 'nexus/0', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        'operation' : 'get_inventory',
+                        'token' : token,
+                        "collection" : "Basketball"
+                    }),
+                });
+                if (!response.ok) {
+                    alert('Access was: "Failed to connect');
+                    return
+                }
+                const data = await response.json();
+                
+                const updatedInventoryBasketball = inventoryBasketballData.map((teacher) => {
+                    const quantityFromJson = data[teacher.id2];
+                    console.log(quantityFromJson)
+                    return {
+                        ...teacher,
+                        quantity: quantityFromJson !== undefined ? quantityFromJson : teacher.quantity,
+                        locked: quantityFromJson > 0 ? false : teacher.locked
+                    };
+                });
+                setInventoryBasketball(updatedInventoryBasketball);
 
-    // Handle the rarity classes for text and hover effects
+            } catch (error) {
+                alert('Access was: "Failed to connect');
+            }
+        };
+        get_inventory().then()
+    }, [navigate]);
+    const [_2, forceUpdate2] = useState(0);
+    useEffect(() => {
+        forceUpdate2((prev) => prev + 1);
+    }, [inventoryBasketball]);
+
     const getHoverEffectClass = (rarity) => {
         switch (rarity) {
             case 'common': return 'text-gray hover:shadow-gray-500';
@@ -86,31 +171,28 @@ const Inventory = () => {
 
     const getRarityColor = (rarity) => {
         switch (rarity) {
-            case 'common': return '#6B7280'; // gray-500
-            case 'uncommon': return '#10B981'; // green-500
-            case 'rare': return '#3B82F6'; // blue-500
+            case 'common': return '#6B7280';
+            case 'uncommon': return '#10B981';
+            case 'rare': return '#3B82F6';
             case 'legendary': return '#FFD700';
-            default: return '#D946EF'; // fuchsia-500
+            default: return '#D946EF';
         }
     };
 
-    // Close enlarged item view
     const closeEnlargedItem = () => {
         setEnlargedItem(null);
-        setErrorMessage(""); // Clear error message when closing the view
+        setErrorMessage("");
     };
 
-    // Handle selling of item, update the inventory
-    const handleSell = (e) => {
-        e.stopPropagation(); // Prevent closing the enlarged item card
 
-        // Only allow selling if the quantity is more than 1
+    const handleSell = (e) => {
+        e.stopPropagation();
+
         if (enlargedItem.quantity === 1) {
             setErrorMessage("You can't sell the last card!");
             return;
         }
 
-        // Update the correct inventory state based on item type (teacher or basketball)
         const updatedInventory = enlargedItem.rarity ? [...inventoryTeachers] : [...inventoryBasketball]; 
         const itemIndex = updatedInventory.findIndex(item => item.id === enlargedItem.id);
 
@@ -119,24 +201,20 @@ const Inventory = () => {
             updatedItem.quantity -= 1;
 
             if (updatedItem.quantity === 0) {
-                updatedInventory.splice(itemIndex, 1); // Remove item if quantity is 0
+                updatedInventory.splice(itemIndex, 1);
             } else {
-                updatedInventory[itemIndex] = updatedItem; // Update item with new quantity
+                updatedInventory[itemIndex] = updatedItem;
             }
 
-            // Update the inventory state based on the item type
             if (enlargedItem.rarity) {
                 setInventoryTeachers(updatedInventory);
             } else {
                 setInventoryBasketball(updatedInventory);
             }
-            // Update the enlarged item (or close if quantity is 0)
             setEnlargedItem(updatedItem.quantity > 0 ? updatedItem : null);
-            setErrorMessage(""); // Clear error message after successful sell
+            setErrorMessage("");
         }
     };
-
-    // Inventory dropdown for displaying item categories
 
     const InventoryDropdown = ({ isOpen, setIsOpen, label, inventoryItems, setEnlargedItem }) => (
         <div className="relative">
@@ -153,20 +231,20 @@ const Inventory = () => {
                 <Card className="top-full items-center left-0 mt-2 w-[400px] z-10 border-4 border-fuchsia-950 bg-black">
                     <CardContent className="p-2">
                         <div className="grid grid-cols-4 gap-3">
-                            {inventoryItems.filter(item => !item.image.endsWith('.mp4')).map((item, index) => (
+                            {inventoryItems.filter(item => !item.image.endsWith('.mp4')).map((item) => (
                                 <Button
                                     key={item.id}
                                     variant="ghost"
                                     className={`p-2 h-auto aspect-auto hover:shadow-lg ${getHoverEffectClass(item.rarity)} relative card-glow card-glow-${item.rarity} ${item.locked ? 'cursor-not-allowed opacity-50' : ''}`} 
                                     onClick={(e) => {
                                         if (item.locked) {
-                                            e.preventDefault(); // Prevent click on locked items
-                                            return; // Do not proceed further for locked items
+                                            e.preventDefault();
+                                            return;
                                         }
                                         e.stopPropagation();
-                                        setEnlargedItem(item); // Set enlarged item on click for unlocked items
+                                        setEnlargedItem(item);
                                     }}
-                                    disabled={item.locked} // Disable button entirely for locked items
+                                    disabled={item.locked}
                                 >
                                     <div className="flex flex-col items-center justify-center">
                                         {item.locked ? (
@@ -218,7 +296,7 @@ const Inventory = () => {
                 <InventoryDropdown
                     isOpen={isFirstInventoryOpen}
                     setIsOpen={setIsFirstInventoryOpen}
-                    label="Teachers"
+                    label="Teacher"
                     inventoryItems={inventoryTeachers}
                     setEnlargedItem={setEnlargedItem}
                 />
