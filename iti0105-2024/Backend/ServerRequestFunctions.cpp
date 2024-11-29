@@ -37,15 +37,24 @@ json fetch_from_inventory(const string& received_token, const string& collection
     }
     return get_inventory(email, collection);
 }
-string open_card(const string& received_token) {
+json open_card(const string& received_token) {
     const string collection = random_collection();
     const string email = who_owns_token(received_token);
     if (email.empty()) {
         return "error";
     }
-    const string card = random_card(email, collection);
-    update_inventory(email, collection, card);
-    return card;
+    const string card1 = random_card(email, collection);
+    const string card2 = random_card(email, collection);
+    const string card3 = random_card(email, collection);
+    cout << card1 << " " << card2 << " " << card3 << endl;
+    update_inventory(email, collection, card1);
+    update_inventory(email, collection, card2);
+    update_inventory(email, collection, card3);
+    json result;
+    result["card1"] = card1;
+    result["card2"] = card2;
+    result["card3"] = card3;
+    return result;
 }
 json get_account_info(const string& token) {
     const string email = who_owns_token(token);
