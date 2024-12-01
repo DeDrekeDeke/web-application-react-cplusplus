@@ -43,17 +43,17 @@ json open_card(const string& received_token) {
     if (email.empty()) {
         return "error";
     }
-    const string card1 = random_card(email, collection);
-    const string card2 = random_card(email, collection);
-    const string card3 = random_card(email, collection);
-    cout << card1 << " " << card2 << " " << card3 << endl;
-    update_inventory(email, collection, card1);
-    update_inventory(email, collection, card2);
-    update_inventory(email, collection, card3);
+    int co = 0; // for an infinite while loop to be finite
+    vector<string> cards;
+    while(cards.size() < 3 && co <= 105) {
+        cards = random_card(email, collection);
+        co++; // this should never get big
+    }
+    update_inventory(email, collection, cards);
     json result;
-    result["card1"] = card1;
-    result["card2"] = card2;
-    result["card3"] = card3;
+    result["card1"] = cards[0];
+    result["card2"] = cards[1];
+    result["card3"] = cards[2];
     return result;
 }
 json get_account_info(const string& token) {

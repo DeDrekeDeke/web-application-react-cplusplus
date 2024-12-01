@@ -100,7 +100,7 @@ json read_from_info(const string &email) {
     fin.close();
     return temp;
 }
-void update_inventory(const string &email, const string &collection, const string &card) {
+void update_inventory(const string &email, const string &collection, const vector<string> &cards) {
     const string filename = "Database/Cards/" + collection + "/" + email + ".txt";
     if (!does_file_exist(filename)) {
         create_inventory(email, collection);
@@ -112,9 +112,11 @@ void update_inventory(const string &email, const string &collection, const strin
     }
     fin >> temp;
     fin.close();
-    int val = temp[card];
-    val++;
-    temp[card] = val;
+    for (const auto &card : cards) {
+        int val = temp[card];
+        val++;
+        temp[card] = val;
+    }
     ofstream fout(filename.c_str());
     if (!fout.good()) {
         return;

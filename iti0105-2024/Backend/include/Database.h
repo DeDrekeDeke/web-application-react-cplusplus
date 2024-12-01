@@ -7,6 +7,6 @@ bool does_account_exist(const string& email);
 json read_from_credentials(const string& email);
 void write_to_credentials(const string& email, const string& password, const string& nickname);
 json get_inventory(const string &email, const string &collection);
-void update_inventory(const string &email, const string &collection, const string &card);
+void update_inventory(const string &email, const string &collection, const vector<string> &cards);
 void write_to_info(const string &email, const string &nickname, const string &karbux);
 json read_from_info(const string &email);

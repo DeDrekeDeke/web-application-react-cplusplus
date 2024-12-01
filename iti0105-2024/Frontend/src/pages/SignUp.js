@@ -58,7 +58,7 @@ function SignUp() {
         const hashedPassword = bcrypt.hashSync(password, "$2y$12$Nihh5UG6VTBjJxt0ChP8ieMnwML1LG3q/cgQoNkbf8SZkAERx7ksC")
         const signup = async () => {
             try {
-                const response = await fetch(serviceAddress + 'signup/0', {
+                const response = await fetch(serviceAddress + 'nexus/0', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'

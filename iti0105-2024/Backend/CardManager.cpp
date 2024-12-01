@@ -41,25 +41,35 @@ char random_rarity() {
     thread_local uniform_int_distribution<vector<char>::size_type> roll(0, 99);
     return table[roll(rg)];
 }
-string random_card(const string &email, const string &collection) {
-    const char rarity = random_rarity();
+vector<string> random_card(const string &email, const string &collection) {
     json file = get_inventory(email, collection);
     vector<string> cards;
-    for (auto [card, val] : file.items()) {
-        cards.push_back(card);
-    }
-    for (auto &card : cards) {
-        if (card[collection.size()+1] == rarity) {
-            cards.push_back(card);
-        }
-    }
-    if (cards.empty()) {
-        if (collection == "Teachers") {
-            return "Teachers-C-AgoLuberg";
-        }
-        return "Basketball-C-Tassa";
+    for (auto it = file.begin(); it != file.end(); ++it) {
+        cards.push_back(it.key());
     }
     thread_local mt19937 rg{random_device{}()};
-    thread_local uniform_int_distribution<vector<string>::size_type> roll(0, cards.size()-1);
-    return cards[roll(rg)];
+    thread_local uniform_int_distribution<vector<string>::size_type> roll(0, 99);
+    vector<string> result;
+    for (int co = 0; co < 3; co++) {
+        const char rarity = random_rarity();
+        vector<string> selected_cards;
+        for (auto &card : cards) {
+            if (card.size() <= collection.size()+1) {
+                continue;
+            }
+            if (card[collection.size()+1] == rarity) {
+                selected_cards.push_back(card);
+            }
+        }
+        if (selected_cards.empty()) {
+            if (collection == "Teachers") {
+                result.emplace_back("Teachers-C-AgoLuberg");
+            } else {
+                result.emplace_back("Basketball-C-Tassa");
+            }
+        } else {
+            result.emplace_back(selected_cards[roll(rg) % selected_cards.size()]);
+        }
+    }
+    return result;
 }

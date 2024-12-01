@@ -2,18 +2,22 @@ import './NavBar.css';
 import "bootstrap/dist/css/bootstrap.css";
 import NavBar from "./NavBar";
 import {useNavigate} from "react-router-dom";
-import {useLayoutEffect} from "react";
+import {useLayoutEffect, useRef} from "react";
 import {GetToken, VerifyToken} from "./TokenVerifier";
 
 const Shop = () => {
     const navigate = useNavigate();
-    useLayoutEffect(()  => {
-        const check = async () => {
-            if (await VerifyToken(GetToken()).then() === false) {
-                navigate("../login")
-            }
+    const initialized = useRef(false)
+    useLayoutEffect(() => {
+        if (!initialized.current) {
+            initialized.current = true
+            const check = async () => {
+                if (await VerifyToken(GetToken()) === false) {
+                    navigate("../login");
+                }
+            };
+            check().then();
         }
-        check().then()
     }, [navigate]);
     return (
         <>
