@@ -1,4 +1,4 @@
-import { useState, useLayoutEffect, useEffect } from 'react';
+import {useState, useLayoutEffect, useEffect, useRef} from 'react';
 import { Button, Card, CardContent } from '@mui/material';
 import { ChevronDown, Lock } from 'lucide-react';
 import "bootstrap/dist/css/bootstrap.css";
@@ -54,100 +54,93 @@ const Inventory = () => {
     const [isSecondInventoryOpen, setIsSecondInventoryOpen] = useState(false);
     const [errorMessage, setErrorMessage] = useState("");
     const navigate = useNavigate();
-    useLayoutEffect(()  => {
-        const check = async () => {
-            if (await VerifyToken(GetToken()).then() === false) {
-                navigate("../login")
-            }
-        }
-        check().then()
-        const token = GetToken();
-        let serviceAddress = "http://127.0.0.1:8080/"
-        const get_inventory = async () => {
-            try {
-                const response = await fetch(serviceAddress + 'nexus/0', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        'operation' : 'get_inventory',
-                        'token' : token,
-                        "collection" : "Teachers"
-                    }),
-                });
-                if (!response.ok) {
-                    alert('Access was: "Failed to connect');
-                    return
+    const initialized = useRef(false)
+    useLayoutEffect(() => {
+        if (!initialized.current) {
+            initialized.current = true
+            const check = async () => {
+                if (await VerifyToken(GetToken()) === false) {
+                    navigate("../login");
                 }
-                const data = await response.json();
-                
-                const updatedInventoryTeachers = inventoryTeachersData.map((teacher) => {
-                    const quantityFromJson = data[teacher.id2];
-                    console.log(quantityFromJson)
-                    return {
-                        ...teacher,
-                        quantity: quantityFromJson !== undefined ? quantityFromJson : teacher.quantity,
-                        locked: quantityFromJson > 0 ? false : teacher.locked
-                    };
-                });
-                setInventoryTeachers(updatedInventoryTeachers);
+            };
+            check().then();
+            const token = GetToken();
+            let serviceAddress = "http://127.0.0.1:8080/"
+            const get_inventory = async () => {
+                try {
+                    const response = await fetch(serviceAddress + 'nexus/0', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            'operation' : 'get_inventory',
+                            'token' : token,
+                            "collection" : "Teachers"
+                        }),
+                    });
+                    if (!response.ok) {
+                        alert('Access was: "Failed to connect');
+                        return
+                    }
+                    const data = await response.json();
+                    const updatedInventoryTeachers = inventoryTeachersData.map((teacher) => {
+                        const quantityFromJson = data[teacher.id2];
+                        console.log(quantityFromJson)
+                        return {
+                            ...teacher,
+                            quantity: quantityFromJson !== undefined ? quantityFromJson : teacher.quantity,
+                            locked: quantityFromJson > 0 ? false : teacher.locked
+                        };
+                    });
+                    setInventoryTeachers(updatedInventoryTeachers);
 
-            } catch (error) {
-                alert('Access was: "Failed to connect');
-            }
-        };
-        get_inventory().then()
+                } catch (error) {
+                    alert('Access was: "Failed to connect');
+                }
+            };
+            get_inventory().then()
+            const get_basketball = async () => {
+                try {
+                    const response = await fetch(serviceAddress + 'nexus/0', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            'operation' : 'get_inventory',
+                            'token' : token,
+                            "collection" : "Basketball"
+                        }),
+                    });
+                    if (!response.ok) {
+                        alert('Access was: "Failed to connect');
+                        return
+                    }
+                    const data = await response.json();
+
+                    const updatedInventoryBasketball = inventoryBasketballData.map((teacher) => {
+                        const quantityFromJson = data[teacher.id2];
+                        console.log(quantityFromJson)
+                        return {
+                            ...teacher,
+                            quantity: quantityFromJson !== undefined ? quantityFromJson : teacher.quantity,
+                            locked: quantityFromJson > 0 ? false : teacher.locked
+                        };
+                    });
+                    setInventoryBasketball(updatedInventoryBasketball);
+
+                } catch (error) {
+                    alert('Access was: "Failed to connect');
+                }
+            };
+            get_basketball().then()
+        }
     }, [navigate]);
     const [_, forceUpdate] = useState(0);
     useEffect(() => {
         forceUpdate((prev) => prev + 1);
     }, [inventoryTeachers]);
-    useLayoutEffect(()  => {
-        const check = async () => {
-            if (await VerifyToken(GetToken()).then() === false) {
-                navigate("../login")
-            }
-        }
-        check().then()
-        const token = GetToken();
-        let serviceAddress = "http://127.0.0.1:8080/"
-        const get_inventory = async () => {
-            try {
-                const response = await fetch(serviceAddress + 'nexus/0', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        'operation' : 'get_inventory',
-                        'token' : token,
-                        "collection" : "Basketball"
-                    }),
-                });
-                if (!response.ok) {
-                    alert('Access was: "Failed to connect');
-                    return
-                }
-                const data = await response.json();
-                
-                const updatedInventoryBasketball = inventoryBasketballData.map((teacher) => {
-                    const quantityFromJson = data[teacher.id2];
-                    console.log(quantityFromJson)
-                    return {
-                        ...teacher,
-                        quantity: quantityFromJson !== undefined ? quantityFromJson : teacher.quantity,
-                        locked: quantityFromJson > 0 ? false : teacher.locked
-                    };
-                });
-                setInventoryBasketball(updatedInventoryBasketball);
-
-            } catch (error) {
-                alert('Access was: "Failed to connect');
-            }
-        };
-        get_inventory().then()
-    }, [navigate]);
     const [_2, forceUpdate2] = useState(0);
     useEffect(() => {
         forceUpdate2((prev) => prev + 1);

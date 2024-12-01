@@ -1,7 +1,7 @@
 import './NavBar.css';
 import NavBar from './NavBar';
 import {NavLink, useNavigate} from "react-router-dom";
-import {useState, useLayoutEffect} from "react";
+import {useState, useLayoutEffect, useRef} from "react";
 import {GetToken, VerifyToken} from "./TokenVerifier";
 
 const Profile = () => {
@@ -9,40 +9,44 @@ const Profile = () => {
     const [nickname, setNickname] = useState("");
     const [created, setCreated] = useState("");
     const [karbux, setKarbux] = useState(0);
-    useLayoutEffect(()  => {
-        const check = async () => {
-            if (await VerifyToken(GetToken()).then() === false) {
-                navigate("../login")
-            }
-        }
-        check().then()
-        const token = GetToken();
-        let serviceAddress = "http://127.0.0.1:8080/"
-        const get_info = async () => {
-            try {
-                const response = await fetch(serviceAddress + 'nexus/0', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        'operation' : 'get_account_info',
-                        'token' : token,
-                    }),
-                });
-                if (!response.ok) {
-                    alert('Access was: "Failed to connect');
-                    return
+    const initialized = useRef(false)
+    useLayoutEffect(() => {
+        if (!initialized.current) {
+            initialized.current = true
+            const check = async () => {
+                if (await VerifyToken(GetToken()) === false) {
+                    navigate("../login");
                 }
-                const data = await response.json();
-                setNickname(data['Nickname'])
-                setCreated(data['Created'])
-                setKarbux(data['Karbux'])
-            } catch (error) {
-                alert('Access was: "Failed to connect');
-            }
-        };
-        get_info().then()
+            };
+            check().then();
+            const token = GetToken();
+            let serviceAddress = "http://127.0.0.1:8080/"
+            const get_info = async () => {
+                try {
+                    const response = await fetch(serviceAddress + 'nexus/0', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            'operation' : 'get_account_info',
+                            'token' : token,
+                        }),
+                    });
+                    if (!response.ok) {
+                        alert('Access was: "Failed to connect');
+                        return
+                    }
+                    const data = await response.json();
+                    setNickname(data['Nickname'])
+                    setCreated(data['Created'])
+                    setKarbux(data['Karbux'])
+                } catch (error) {
+                    alert('Access was: "Failed to connect');
+                }
+            };
+            get_info().then()
+        }
     }, [navigate]);
     return (
         <>

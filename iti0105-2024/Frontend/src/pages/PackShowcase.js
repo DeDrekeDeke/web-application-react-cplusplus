@@ -50,25 +50,34 @@ const PackShowcase = () => {
     const [cardImage1, setCardImage1] = useState("")
     const [cardImage2, setCardImage2] = useState("")
     const [cardImage3, setCardImage3] = useState("")
+    const opened = useRef(false)
+    const initialized = useRef(false)
     useLayoutEffect(() => {
-        const check = async () => {
-            if (await VerifyToken(GetToken()) === false) {
-                navigate("../login");
-            }
-        };
-        check();
+        if (!initialized.current) {
+            initialized.current = true
+            const check = async () => {
+                if (await VerifyToken(GetToken()) === false) {
+                    navigate("../login");
+                }
+            };
+            check().then();
+        }
     }, [navigate]);
-
     const handleButtonClick = () => {
         if (buttonText === "Open Pack") {
             setButtonText("Claim Cards");
-            openPack();
+            if (!opened.current) {
+                openPack();
+            }
         } else {
             navigate("/inventory");
         }
         const token = GetToken();
         let serviceAddress = "http://127.0.0.1:8080/"
         const get_card = async () => {
+            if (opened.current) {
+                return
+            }
             try {
                 const response = await fetch(serviceAddress + 'nexus/0', {
                     method: 'POST',
@@ -84,8 +93,8 @@ const PackShowcase = () => {
                     alert('Access was: "Failed to connect');
                     return
                 }
-                
                 const data = await response.json();
+                opened.current = true
                 const card1image = data.card1
                 const card2image = data.card2
                 const card3image = data.card3

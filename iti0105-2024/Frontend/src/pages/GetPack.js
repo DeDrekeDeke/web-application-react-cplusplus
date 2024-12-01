@@ -1,4 +1,4 @@
-import React, {useLayoutEffect, useState} from "react";
+import React, {useLayoutEffect, useRef, useState} from "react";
 import { useNavigate } from "react-router-dom";
 import './GetPack.css';
 import "bootstrap/dist/css/bootstrap.css";
@@ -10,13 +10,17 @@ const GetPack = () => {
     const [code, setCode] = useState("");
     const [error, setError] = useState("");
     const navigate = useNavigate();
-    useLayoutEffect(()  => {
-        const check = async () => {
-            if (await VerifyToken(GetToken()).then() === false) {
-                navigate("../login")
-            }
+    const initialized = useRef(false)
+    useLayoutEffect(() => {
+        if (!initialized.current) {
+            initialized.current = true
+            const check = async () => {
+                if (await VerifyToken(GetToken()) === false) {
+                    navigate("../login");
+                }
+            };
+            check().then();
         }
-        check().then()
     }, [navigate]);
     const submitCode = () => {
         if (code.trim() === "") {

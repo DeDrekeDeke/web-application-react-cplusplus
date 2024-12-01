@@ -1,4 +1,4 @@
-import React, { useLayoutEffect } from "react";
+import React, {useLayoutEffect, useRef} from "react";
 import { useNavigate } from "react-router-dom";
 import './Home.css';
 import "bootstrap/dist/css/bootstrap.css";
@@ -10,17 +10,24 @@ import { VerifyToken, GetToken } from "./TokenVerifier";
 
 const Home = () => {
     const navigate = useNavigate();
-
-    // Verify user token on component load
+    const initialized = useRef(false)
     useLayoutEffect(() => {
-        const check = async () => {
-            if (await VerifyToken(GetToken()).then() === false) {
-                navigate("../login");
-            }
-        };
-        check();
+        if (!initialized.current) {
+            initialized.current = true
+            const check = async () => {
+                if (await VerifyToken(GetToken()) === false) {
+                    navigate("../login");
+                }
+            };
+            check().then();
+        }
     }, [navigate]);
-
+    const handleButtonClick1 = () => {
+        navigate("../getpack")
+    }
+    const handleButtonClick2 = () => {
+        navigate("../shop")
+    }
     return (
         <div className="home-container">
             <NavBar />
@@ -37,7 +44,9 @@ const Home = () => {
                             </div>
                         </div>
                         <img src={packImage} alt="Free Pack" className="promo-image" />
-                        <PromoButton text="Get a free pack" link="/getpack" />
+                        <button className = "promo-button" onClick = {handleButtonClick1}>
+                            {"Get a free pack"}
+                        </button>
                     </div>
 
                     {/* Second Promo Card */}
@@ -52,8 +61,10 @@ const Home = () => {
                                 <span className="promo-text-yellow largest-text">SHOP</span>
                             </div>
                         </div>
-                        <img src={packImage} alt="Shop" className="promo-image" />
-                        <PromoButton text="Shop" link="/shop" />
+                        <img src={packImage} alt="Shop" className="promo-image"/>
+                        <button className="promo-button" onClick={handleButtonClick2}>
+                            {"Shop"}
+                        </button>
                     </div>
                 </div>
             </div>
