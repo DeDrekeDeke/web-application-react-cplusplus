@@ -57,7 +57,7 @@ const Home = () => {
                         </button>
                     </div>
 
-                    {/* Second Promo Card (Unchanged) */}
+                    {/* Second Promo Card */}
                     <div className="promo-card">
                         <div className="promo-text-container">
                             <div className="promo-text-row">

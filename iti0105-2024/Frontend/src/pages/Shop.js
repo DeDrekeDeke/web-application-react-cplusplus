@@ -13,8 +13,8 @@ import MohammadRare from '../images/teachers/Mohammad_rare.png';
 const Shop = () => {
     const navigate = useNavigate();
     const initialized = useRef(false);
-    const [karbux, setKarbux] = useState(400); // User's current KarBux
-    const [message, setMessage] = useState(""); // Message for insufficient funds
+    const [karbux, setKarbux] = useState(400); // User's KarBux
+    const [message, setMessage] = useState("");
 
     useLayoutEffect(() => {
         if (!initialized.current) {
@@ -28,14 +28,13 @@ const Shop = () => {
         }
     }, [navigate]);
 
-    // Function to handle the "BUY" button click
+    // "BUY" button click
     const handleBuy = (price) => {
         if (karbux >= price) {
-            // Deduct the price and redirect to the inventory page
             setKarbux((prevKarbux) => prevKarbux - price);
             navigate("/inventory");
         } else {
-            // Set an error message if the user doesn't have enough KarBux
+            // Error message
             setMessage("You don't have enough KarBux!");
         }
     };
@@ -50,7 +49,7 @@ const Shop = () => {
             <div className="shop-header">
                 <h1 className="shop-title">
                     <span className="shop-text-green">BUY</span>{" "}
-                    <span className="shop-text-yellow">PACKS</span>
+                    <span className="shop-text-yellow">CARDS</span>
                 </h1>
             </div>
             <div className="packs-container">

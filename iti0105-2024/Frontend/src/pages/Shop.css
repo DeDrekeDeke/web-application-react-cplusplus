@@ -1,11 +1,10 @@
-/* Global Reset */
+/* Reset */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Shop Page Container */
 .shop-container {
     font-family: Arial, sans-serif;
     background: linear-gradient(to bottom, black 0%, #260057 100%);
@@ -17,7 +16,6 @@
     padding: 20px;
 }
 
-/* Header Section */
 .shop-header {
     text-align: left;
     width: 100%;
@@ -40,7 +38,6 @@
     color: #DFFF00;
 }
 
-/* Packs Container */
 .packs-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -51,7 +48,6 @@
     z-index: 1;
 }
 
-/* Pack Card */
 .pack-card {
     background: #333333;
     border-radius: 10px;
@@ -70,27 +66,25 @@
     margin-bottom: 10px;
 }
 
-/* Pack Price Styling */
 .pack-price {
     font-size: 1.2rem;
     color: #39FF14;
     margin: 10px 0;
 }
 
-/* Buy Button */
 .buy-button {
-    background-color: #240053; /* Dark purple background */
-    border: solid #4900A9 2px; /* Purple border */
-    border-radius: 10px; /* Rounded corners */
-    color: white; /* White text */
-    padding: 1vh; /* Padding for inner spacing */
-    cursor: pointer; /* Pointer cursor on hover */
-    transition: border 0.3s; /* Smooth transition for border only */
+    background-color: #240053;
+    border: solid #4900A9 2px;
+    border-radius: 10px;
+    color: white;
+    padding: 1vh;
+    cursor: pointer;
+    transition: border 0.3s;
     z-index: 1;
 }
 
 .buy-button:hover {
-    border-color: #f760e7; /* Change only the border color */
+    border-color: #f760e7;
 }
 
 /* KarBux Display */
@@ -105,10 +99,9 @@
     padding: 10px 15px;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-    z-index: 100; /* Ensure it appears above other elements */
+    z-index: 1;
 }
 
-/* Error Message */
 .error-message {
     margin-top: 20px;
     color: red;

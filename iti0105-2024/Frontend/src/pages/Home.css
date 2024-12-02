@@ -1,29 +1,26 @@
-/* Global Reset */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* General container styling */
 .home-container {
     margin: 0;
     padding: 0;
     z-index: 1;
 }
 
-/* Background Styling */
 .home-background {
     background: linear-gradient(to bottom, black 0%, #260057 100%);
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
-    height: 80vh; /* Adjust as needed */
+    height: 80vh;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    padding-top: 2rem; /* Controlled spacing at the top */
+    padding-top: 2rem;
     overflow: hidden;
 }
 
@@ -54,7 +51,7 @@
     display: flex;
     flex-direction: column;
     position: relative; /* For positioning the rotated text */
-    align-items: flex-start; /* Align text to the left */
+    align-items: flex-start;
     margin-bottom: 10px;
 }
 
@@ -78,13 +75,13 @@
 .promo-text-row.pack {
     position: absolute;
     top: 0;
-    right: -40px; /* Adjust as needed */
+    right: -40px;
     writing-mode: vertical-rl;
     transform: rotate(180deg);
-    font-size: 6.5rem; /* Adjust font size as needed */
+    font-size: 6.5rem;
     line-height: 1.2;
     color: #39FF14;
-    height: 5.5rem; /* Adjust height as needed */
+    height: 5.5rem;
 }
 
 .promo-text .promo-text-row span {
@@ -105,7 +102,7 @@
     font-weight: bold;
 }
 
-/* Promo Text Styling for Second Promo Card (Unchanged) */
+/* Promo Text Styling for Second Promo Card */
 .promo-text-container {
     display: flex;
     flex-direction: column;
