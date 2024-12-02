@@ -1,4 +1,4 @@
-import React, {useLayoutEffect, useRef} from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import './Home.css';
 import "bootstrap/dist/css/bootstrap.css";
@@ -10,10 +10,11 @@ import { VerifyToken, GetToken } from "./TokenVerifier";
 
 const Home = () => {
     const navigate = useNavigate();
-    const initialized = useRef(false)
+    const initialized = useRef(false);
+
     useLayoutEffect(() => {
         if (!initialized.current) {
-            initialized.current = true
+            initialized.current = true;
             const check = async () => {
                 if (await VerifyToken(GetToken()) === false) {
                     navigate("../login");
@@ -22,12 +23,15 @@ const Home = () => {
             check().then();
         }
     }, [navigate]);
+
     const handleButtonClick1 = () => {
-        navigate("../getpack")
-    }
+        navigate("../getpack");
+    };
+
     const handleButtonClick2 = () => {
-        navigate("../shop")
-    }
+        navigate("../shop");
+    };
+
     return (
         <div className="home-container">
             <NavBar />
@@ -35,21 +39,25 @@ const Home = () => {
                 <div className="promo-container">
                     {/* First Promo Card */}
                     <div className="promo-card">
-                        <div className="promo-text-container">
-                            <div className="promo-text-row">
-                                <span className="promo-text-green large-text">GET A</span>
+                        <div className="promo-text">
+                            <div className="promo-text-row get-a">
+                                <span className="large-text">GET</span>
+                                <span className="large-text">A</span>
                             </div>
-                            <div className="promo-text-row">
-                                <span className="promo-text-yellow largest-text">FREE</span>
+                            <div className="promo-text-row free">
+                                <span className="largest-text">FREE</span>
+                            </div>
+                            <div className="promo-text-row pack">
+                                <span className="large-text">PACK</span>
                             </div>
                         </div>
                         <img src={packImage} alt="Free Pack" className="promo-image" />
-                        <button className = "promo-button" onClick = {handleButtonClick1}>
-                            {"Get a free pack"}
+                        <button className="promo-button" onClick={handleButtonClick1}>
+                            Get a free pack
                         </button>
                     </div>
 
-                    {/* Second Promo Card */}
+                    {/* Second Promo Card (Unchanged) */}
                     <div className="promo-card">
                         <div className="promo-text-container">
                             <div className="promo-text-row">
@@ -61,9 +69,9 @@ const Home = () => {
                                 <span className="promo-text-yellow largest-text">SHOP</span>
                             </div>
                         </div>
-                        <img src={packImage} alt="Shop" className="promo-image"/>
+                        <img src={packImage} alt="Shop" className="promo-image" />
                         <button className="promo-button" onClick={handleButtonClick2}>
-                            {"Shop"}
+                            Shop
                         </button>
                     </div>
                 </div>
@@ -73,5 +81,3 @@ const Home = () => {
 };
 
 export default Home;
-
-

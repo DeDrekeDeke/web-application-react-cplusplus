@@ -9,6 +9,7 @@
 .home-container {
     margin: 0;
     padding: 0;
+    z-index: 1;
 }
 
 /* Background Styling */
@@ -17,7 +18,7 @@
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
-    height: 80vh; /* Full viewport height */
+    height: 80vh; /* Adjust as needed */
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -32,7 +33,6 @@
     justify-content: space-around;
     align-items: center;
     width: 100%;
-    height: auto; /* Adjusts to content */
     padding: 20px;
 }
 
@@ -40,7 +40,6 @@
 .promo-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     align-items: center;
     text-align: center;
     color: limegreen;
@@ -50,12 +49,69 @@
     border-radius: 10px;
 }
 
-/* Promo Text Styling */
+/* Promo Text Styling for First Promo Card */
+.promo-text {
+    display: flex;
+    flex-direction: column;
+    position: relative; /* For positioning the rotated text */
+    align-items: flex-start; /* Align text to the left */
+    margin-bottom: 10px;
+}
+
+/* Row containing "GET A" */
+.promo-text-row.get-a {
+    display: flex;
+    gap: 0.8rem; /* Space between "GET" and "A" */
+    position: relative;
+    width: 100%;
+    justify-content: flex-start;
+}
+
+/* Row containing "FREE" */
+.promo-text-row.free {
+    position: relative;
+    width: 100%;
+    justify-content: flex-start;
+}
+
+/* Rotated "PACK" */
+.promo-text-row.pack {
+    position: absolute;
+    top: 0;
+    right: -40px; /* Adjust as needed */
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 6.5rem; /* Adjust font size as needed */
+    line-height: 1.2;
+    color: #39FF14;
+    height: 5.5rem; /* Adjust height as needed */
+}
+
+.promo-text .promo-text-row span {
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+}
+
+/* Individual text styles */
+.large-text {
+    font-size: 2rem;
+    color: #39FF14;
+}
+
+.largest-text {
+    font-size: 4rem;
+    color: #DFFF00;
+    font-weight: bold;
+}
+
+/* Promo Text Styling for Second Promo Card (Unchanged) */
 .promo-text-container {
     display: flex;
     flex-direction: column;
     align-items: center;
     margin-bottom: 10px;
+    z-index: 1;
 }
 
 .promo-text-row {
@@ -76,23 +132,6 @@
     line-height: 1;
 }
 
-.large-text {
-    font-size: 2rem;
-}
-
-.largest-text {
-    font-size: 4rem;
-}
-
-.rotated-text {
-    font-size: 2rem;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    position: relative;
-    top: 0;
-    right: -40px;
-}
-
 .promo-text-green {
     color: #39FF14;
 }
@@ -108,13 +147,29 @@
     margin: 10px 0;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease-in-out;
+    transition: filter 0.3s ease;
     filter: blur(1px);
 }
 
 .promo-image:hover {
     transform: scaleX(-1);
     filter: none;
+}
+
+/* Promo Button */
+.promo-button {
+    font-size: 1rem;
+    padding: 10px 20px;
+    color: white;
+    background-color: limegreen;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.promo-button:hover {
+    background-color: darkgreen;
 }
 
 /* Responsive Design */
@@ -124,12 +179,16 @@
         gap: 20px;
     }
 
+    .promo-card {
+        width: 90%;
+    }
+
     .promo-image {
         width: 150px;
     }
 
-    .promo-card {
-        width: 90%;
+    .largest-text {
+        font-size: 3rem;
     }
 }
 
@@ -150,6 +209,5 @@
         padding: 15px;
     }
 }
-
 
 
