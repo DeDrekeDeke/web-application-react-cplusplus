@@ -140,8 +140,16 @@ const PackShowcase = () => {
         <div className="packshowcase-container">
             <div className="pack-and-cards-wrapper">
                 <div className="pack-image-wrapper" ref={packImageRef}>
-                    <img src={packImage} alt="Pack" className="pack-image" />
+                    <img
+                        src={packImage}
+                        alt="Pack"
+                        className="pack-image"
+                        width="300"
+                        height="400"
+                        style={{ maxWidth: '80%', height: 'auto' }}
+                    />
                 </div>
+                {/* Cards Container */}
                 <div className="cards-container" ref={cardsContainerRef}>
                     <div className="card">
                         <img src={cardImage1} alt="Card 1" className="card-image" />
@@ -154,6 +162,7 @@ const PackShowcase = () => {
                     </div>
                 </div>
             </div>
+            {/* Promo Button */}
             <button className="promo-button" onClick={handleButtonClick}>
                 {buttonText}
             </button>
@@ -162,6 +171,7 @@ const PackShowcase = () => {
 };
 
 export default PackShowcase;
+
 
 
 
