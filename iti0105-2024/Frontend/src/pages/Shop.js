@@ -49,7 +49,7 @@ const Shop = () => {
             <div className="shop-header">
                 <h1 className="shop-title">
                     <span className="shop-text-green">BUY</span>{" "}
-                    <span className="shop-text-yellow">CARDS</span>
+                    <span className="shop-text-yellow">PACKS</span>
                 </h1>
             </div>
             <div className="packs-container">
