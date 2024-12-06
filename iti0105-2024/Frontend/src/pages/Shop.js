@@ -5,10 +5,10 @@ import NavBar from "./NavBar";
 import { useNavigate } from "react-router-dom";
 import { useLayoutEffect, useRef, useState } from "react";
 import { GetToken, VerifyToken } from "./TokenVerifier";
-import TaaviJurkatamm from '../images/basketball_players/Taavi_Jurkatamm_uncommon_pilt.png';
-import AgoLuberg from '../images/teachers/Ago_Luberg_legendary.png';
-import JaanPenjam from '../images/teachers/Jaan_Penjam_epic.png';
-import MohammadRare from '../images/teachers/Mohammad_rare.png';
+import Basketball from '../images/basketball_players/pack/Tal Tech Basketball card pack pilt 1.png';
+import Christmas from '../images/christmas/pack/Taltech Christmas pack.png';
+import Taltech from '../images/taltech/pack/Tal Tech card pack.png';
+import Teachers from '../images/teachers/pack/TalTech Teachers Pack pilt.png';
 
 const Shop = () => {
     const navigate = useNavigate();
@@ -55,28 +55,28 @@ const Shop = () => {
             <div className="packs-container">
                 {/*Pack 1*/}
                 <div className="pack-card">
-                    <img src={TaaviJurkatamm} alt="Taavi Jurkatamm Uncommon" className="pack-image" />
+                    <img src={Basketball} alt="Taavi Jurkatamm Uncommon" className="pack-image" />
                     <p className="pack-price">300 KarBux</p>
                     <button className="buy-button" onClick={() => handleBuy(300)}>BUY</button>
                 </div>
 
                 {/*Pack 2*/}
                 <div className="pack-card">
-                    <img src={AgoLuberg} alt="Ago Luberg Legendary" className="pack-image" />
+                    <img src={Christmas} alt="Ago Luberg Legendary" className="pack-image" />
                     <p className="pack-price">500 KarBux</p>
                     <button className="buy-button" onClick={() => handleBuy(500)}>BUY</button>
                 </div>
 
                 {/*Pack 3*/}
                 <div className="pack-card">
-                    <img src={JaanPenjam} alt="Jaan Penjam Epic" className="pack-image" />
+                    <img src={Taltech} alt="Jaan Penjam Epic" className="pack-image" />
                     <p className="pack-price">450 KarBux</p>
                     <button className="buy-button" onClick={() => handleBuy(450)}>BUY</button>
                 </div>
 
                 {/*Pack 4*/}
                 <div className="pack-card">
-                    <img src={MohammadRare} alt="Mohammad Rare" className="pack-image" />
+                    <img src={Teachers} alt="Mohammad Rare" className="pack-image" />
                     <p className="pack-price">400 KarBux</p>
                     <button className="buy-button" onClick={() => handleBuy(400)}>BUY</button>
                 </div>
