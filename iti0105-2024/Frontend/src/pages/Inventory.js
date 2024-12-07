@@ -31,7 +31,7 @@ const Inventory = () => {
         { id: 20, id2: "Teachers-L-MohammadTariqMeeran", name: 'Meeran', fullname: 'Mohammad Tariq Meeran', image: require('../images/teachers/Mohammad_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
         { id: 19, id2: "Teachers-L-JaanPenjam", name: 'Penjam', fullname: 'Jaan Penjam', image: require('../images/teachers/Jaan_Penjam_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
         { id: 18, id2: "Teachers-L-TanelTammet", name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
-        ];
+    ];
     const inventoryBasketballData = [
         { id: 1, id2: "Basketball-C-Arop",name: 'Arop', fullname: 'Birk Birger Arop', image: require('../images/basketball_players/Birk_Birger_Arop_pilt.png'), video: require('../images/basketball_players/Birk_Birger_Arop_video.mp4'), rarity: 'common', quantity: 0, locked: true },
         { id: 2, id2: "Basketball-C-Pehka",name: 'Pehka', fullname: 'Ran Andre Pehka', image: require('../images/basketball_players/Ran_Andre_Pehka_pilt.png'), video: require('../images/basketball_players/Ran_Andre_Pehka_video.mp4'), rarity: 'common', quantity: 0, locked: true },
@@ -45,8 +45,8 @@ const Inventory = () => {
         { id: 10, id2: "Basketball-E-Kitsing",name: 'Kitsing', fullname: 'Kristjan Kitsing', image: require('../images/basketball_players/Kristjan_Kitsing_epic_pilt.png'), video: require('../images/basketball_players/Kristjan_Kitsing_epic_video.mp4'), rarity: 'epic', quantity: 0, locked: true },
         { id: 11, id2: "Basketball-E-Post",name: 'Post', fullname: 'Siim-Markus Post', image: require('../images/basketball_players/Siim_Markus_Post_epic_pilt.png'), video: require('../images/basketball_players/Siim_Markus_Post_epic_video.mp4'), rarity: 'epic', quantity: 0, locked: true },
         { id: 12, id2: "Basketball-L-Metsalu",name: 'Metsalu', fullname: 'Oliver Metsalu', image: require('../images/basketball_players/Oliver_Metsalu_legendary_pilt.png'), video: require('../images/basketball_players/Oliver_Metsalu_legendary_video.mp4'), rarity: 'legendary', quantity: 0, locked: true },
-        
     ];
+
     const [inventoryTeachers, setInventoryTeachers] = useState(inventoryTeachersData);
     const [inventoryBasketball, setInventoryBasketball] = useState(inventoryBasketballData);
     const [enlargedItem, setEnlargedItem] = useState(null);
@@ -55,6 +55,7 @@ const Inventory = () => {
     const [errorMessage, setErrorMessage] = useState("");
     const navigate = useNavigate();
     const initialized = useRef(false)
+
     useLayoutEffect(() => {
         if (!initialized.current) {
             initialized.current = true
@@ -64,8 +65,10 @@ const Inventory = () => {
                 }
             };
             check().then();
+
             const token = GetToken();
             let serviceAddress = "http://127.0.0.1:8080/"
+
             const get_inventory = async () => {
                 try {
                     const response = await fetch(serviceAddress + 'nexus/0', {
@@ -100,6 +103,7 @@ const Inventory = () => {
                 }
             };
             get_inventory().then()
+
             const get_basketball = async () => {
                 try {
                     const response = await fetch(serviceAddress + 'nexus/0', {
@@ -137,10 +141,12 @@ const Inventory = () => {
             get_basketball().then()
         }
     }, [navigate]);
+
     const [_, forceUpdate] = useState(0);
     useEffect(() => {
         forceUpdate((prev) => prev + 1);
     }, [inventoryTeachers]);
+
     const [_2, forceUpdate2] = useState(0);
     useEffect(() => {
         forceUpdate2((prev) => prev + 1);
@@ -180,7 +186,6 @@ const Inventory = () => {
         setEnlargedItem(null);
         setErrorMessage("");
     };
-
 
     const handleSell = (e) => {
         e.stopPropagation();
@@ -269,8 +274,6 @@ const Inventory = () => {
         </div>
     );
 
-      
-
     return (
         <>
             <nav className="navbar">
@@ -308,20 +311,21 @@ const Inventory = () => {
                 </div>
 
                 {enlargedItem && (
-                    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50" onClick={closeEnlargedItem}>
-                        <Card className="w-[500px] aspect-auto relative"
+                    <div className="fixed-overlay" onClick={closeEnlargedItem}>
+                        <Card className="enlarged-card relative"
                             style={{
                                 '--rarity-color': getRarityColor(enlargedItem.rarity),
                                 '--rarity-color-30': `${getRarityColor(enlargedItem.rarity)}4D`,
                                 '--rarity-color-10': `${getRarityColor(enlargedItem.rarity)}1A`,
                                 '--rarity-color-05': `${getRarityColor(enlargedItem.rarity)}0D`,
                             }}
+                            onClick={(e) => e.stopPropagation()}
                         >
                             <span className="btn-inner">
                                 <span className="btn-label">
                                     <Button
                                         variant="contained"
-                                        className="bg-red-200 text-red-600 px-4 py-2 rounded-md hover:bg-red-300 z-10"
+                                        className="bg-red-200 text-red-600 px-3 py-1 rounded-md hover:bg-red-300 z-10"
                                         onClick={handleSell}
                                         disabled={enlargedItem.quantity <= 1}
                                     >
@@ -329,37 +333,36 @@ const Inventory = () => {
                                     </Button>
                                     <br/>
                                     <span className={`text-lg font-bold ${getRarityClasses(enlargedItem.rarity)}`}>
-                                            {enlargedItem.quantity > 1 && `${enlargedItem.quantity}x`}
-                                        </span>
+                                        {enlargedItem.quantity > 1 && `${enlargedItem.quantity}x`}
+                                    </span>
                                     {errorMessage && (
-                                        <div className="text-red-600 mt-2 text-sm">{errorMessage}</div>
+                                        <div className="text-red-600 mt-1 text-sm">{errorMessage}</div>
                                     )}
-                                    <CardContent className="p-6 flex flex-col items-center justify-center h-full">
-                                    {enlargedItem.video && enlargedItem.video.endsWith('.mp4') ? (
-                    <video
-                        src={enlargedItem.video}
-                        className="w-full h-full mb-4 object-contain"
-                        loop
-                        muted
-                        autoPlay
-                    />
-                ) : (
-                    <img
-                        src={enlargedItem.image}
-                        alt={enlargedItem.fullname}
-                        className="max-w-full h-full object-contain mb-4"
-                    />
-                )}
-
-                <span
-                    className={`text-xl font-semibold ${getRarityClasses(enlargedItem.rarity)}`}
-                >
-                    {enlargedItem.fullname}
-                </span>
-                                    </CardContent>
                                 </span>
-                                <span className="btn-background" />
+                                <CardContent className="p-6 flex flex-col items-center justify-center h-full">
+                                    {enlargedItem.video && enlargedItem.video.endsWith('.mp4') ? (
+                                        <video
+                                            src={enlargedItem.video}
+                                            className="mb-4 object-contain"
+                                            loop
+                                            muted
+                                            autoPlay
+                                        />
+                                    ) : (
+                                        <img
+                                            src={enlargedItem.image}
+                                            alt={enlargedItem.fullname}
+                                            className="mb-4 object-contain"
+                                        />
+                                    )}
+                                    <span
+                                        className={`text-xl font-semibold ${getRarityClasses(enlargedItem.rarity)}`}
+                                    >
+                                        {enlargedItem.fullname}
+                                    </span>
+                                </CardContent>
                             </span>
+                            <span className="btn-background" />
                         </Card>
                     </div>
                 )}
