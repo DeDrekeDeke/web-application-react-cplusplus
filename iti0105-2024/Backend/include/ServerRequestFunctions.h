@@ -11,3 +11,4 @@ json fetch_from_inventory(const string& received_token, const string& collection
 json open_card(const string& received_token);
 void create_account(const string &email, const string &password, const string &nickname);
 json get_account_info(const string& token);
+json buy_card_pack(const string &token, const string &collection, const int &rec_karbux);
