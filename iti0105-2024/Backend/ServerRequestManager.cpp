@@ -69,6 +69,10 @@ json POST_processor(const Bytes &body) {
         result = get_account_info(v["token"]);
     } else if (v["operation"] == "buy_card_pack" && v.size() == 4) {
         result = buy_card_pack(v["token"], v["collection"], v["karbux"]);
+    } else if (v["operation"] == "sell_card" && v.size() == 4) {
+        result["result"] = sell_card(v["token"], v["card"], v["quantity"]);
+    } else if (v["operation"] == "get_karbux" && v.size() == 2) {
+        result["result"] = get_karbux(v["token"]);
     } else {
         result["result"] = "error";
     }
