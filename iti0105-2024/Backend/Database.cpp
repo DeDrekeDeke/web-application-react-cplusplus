@@ -42,11 +42,14 @@ void write_to_credentials(const string &email, const string &password) {
     fout.flush();
     fout.close();
 }
-void create_inventory(const string &email, const string &collection) {
+bool create_inventory(const string &email, const string &collection) {
     const string tempfile = "Database/Cards/" + collection + "/" + collection + ".json", filename = "Database/Cards/" + collection + "/" + email + ".txt";
+    if (!does_file_exist(tempfile)) {
+        return false;
+    }
     ifstream fin(tempfile.c_str());
     if (!fin.good()) {
-        return;
+        return false;
     }
     json temp;
     fin >> temp;
@@ -55,6 +58,7 @@ void create_inventory(const string &email, const string &collection) {
     fout << temp.dump(0);
     fout.flush();
     fout.close();
+    return true;
 }
 void write_to_info(const string &email, const string &nickname) {
     // Pointless function, useful maybe for name changing
@@ -74,6 +78,9 @@ void write_to_info(const string &email, const string &nickname) {
 }
 json read_from_info(const string &email) {
     const string filename = "Database/Information/" + email + ".txt";
+    if (!does_file_exist(filename)) {
+        return {};
+    }
     ifstream fin(filename.c_str());
     if (!fin.good()) {
         return {};
@@ -85,6 +92,9 @@ json read_from_info(const string &email) {
 }
 int read_from_bank(const string &email) {
     const string filename = "Database/Bank/" + email + ".txt";
+    if (!does_file_exist(filename)) {
+        return 0;
+    }
     ifstream fin(filename.c_str());
     if (!fin.good()) {
         return 0;
@@ -127,7 +137,9 @@ void create_account(const string &email, const string &password, const string &n
 void add_to_inventory(const string &email, const string &collection, const vector<string> &cards) {
     const string filename = "Database/Cards/" + collection + "/" + email + ".txt";
     if (!does_file_exist(filename)) {
-        create_inventory(email, collection);
+        if (!create_inventory(email, collection)) {
+            return;
+        }
     }
     json temp;
     ifstream fin(filename.c_str());
@@ -152,7 +164,9 @@ void add_to_inventory(const string &email, const string &collection, const vecto
 void delete_from_inventory(const string &email, const string &collection, const vector<string> &cards) {
     const string filename = "Database/Cards/" + collection + "/" + email + ".txt";
     if (!does_file_exist(filename)) {
-        create_inventory(email, collection);
+        if (!create_inventory(email, collection)) {
+            return;
+        }
     }
     json temp;
     ifstream fin(filename.c_str());
@@ -180,10 +194,9 @@ void delete_from_inventory(const string &email, const string &collection, const 
 json get_inventory(const string &email, const string &collection) {
     const string filename = "Database/Cards/" + collection + "/" + email + ".txt";
     if (!does_file_exist(filename)) {
-        create_inventory(email, collection);
-    }
-    if (!does_file_exist(filename)) {
-        return {};
+        if (!create_inventory(email, collection)) {
+            return {};
+        }
     }
     json file;
     ifstream fin(filename.c_str());
