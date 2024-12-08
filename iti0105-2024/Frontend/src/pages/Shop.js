@@ -9,12 +9,14 @@ import Basketball from '../images/basketball_players/pack/Tal Tech Basketball ca
 import Christmas from '../images/christmas/pack/Taltech Christmas pack.png';
 import Taltech from '../images/taltech/pack/Tal Tech card pack.png';
 import Teachers from '../images/teachers/pack/TalTech Teachers Pack pilt.png';
+import { useCollection } from './CollectionContext';
 
 const Shop = () => {
     const navigate = useNavigate();
     const initialized = useRef(false);
-    const [karbux, setKarbux] = useState(400); // User's KarBux
+    const [karbux, setKarbux] = useState(1500); // User's KarBux
     const [message, setMessage] = useState("");
+    const {collection, setCollection} = useCollection("")
 
     useLayoutEffect(() => {
         if (!initialized.current) {
@@ -29,10 +31,11 @@ const Shop = () => {
     }, [navigate]);
 
     // "BUY" button click
-    const handleBuy = (price) => {
+    const handleBuy = (price, PackName) => {
         if (karbux >= price) {
             setKarbux((prevKarbux) => prevKarbux - price);
-            navigate("/inventory");
+            setCollection(PackName)
+            navigate("/packshowcase");
         } else {
             // Error message
             setMessage("You don't have enough KarBux!");
@@ -55,30 +58,30 @@ const Shop = () => {
             <div className="packs-container">
                 {/*Pack 1*/}
                 <div className="pack-card">
-                    <img src={Basketball} alt="Taavi Jurkatamm Uncommon" className="pack-image" />
+                    <img src={Basketball} className="pack-image" />
                     <p className="pack-price">300 KarBux</p>
-                    <button className="buy-button" onClick={() => handleBuy(300)}>BUY</button>
+                    <button className="buy-button" onClick={() => handleBuy(300, "Basketball")}>BUY</button>
                 </div>
 
                 {/*Pack 2*/}
                 <div className="pack-card">
-                    <img src={Christmas} alt="Ago Luberg Legendary" className="pack-image" />
+                    <img src={Christmas} className="pack-image" />
                     <p className="pack-price">500 KarBux</p>
-                    <button className="buy-button" onClick={() => handleBuy(500)}>BUY</button>
+                    <button className="buy-button" onClick={() => handleBuy(500, "Christmas")}>BUY</button>
                 </div>
 
                 {/*Pack 3*/}
                 <div className="pack-card">
-                    <img src={Taltech} alt="Jaan Penjam Epic" className="pack-image" />
+                    <img src={Taltech} className="pack-image" />
                     <p className="pack-price">450 KarBux</p>
-                    <button className="buy-button" onClick={() => handleBuy(450)}>BUY</button>
+                    <button className="buy-button" onClick={() => handleBuy(450, "Taltech")}>BUY</button>
                 </div>
 
                 {/*Pack 4*/}
                 <div className="pack-card">
-                    <img src={Teachers} alt="Mohammad Rare" className="pack-image" />
+                    <img src={Teachers} className="pack-image" />
                     <p className="pack-price">400 KarBux</p>
-                    <button className="buy-button" onClick={() => handleBuy(400)}>BUY</button>
+                    <button className="buy-button" onClick={() => handleBuy(400, "Teachers")}>BUY</button>
                 </div>
             </div>
 
