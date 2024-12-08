@@ -67,6 +67,8 @@ json POST_processor(const Bytes &body) {
         result = open_card(v["token"]);
     } else if (v["operation"] == "get_account_info" && v.size() == 2) {
         result = get_account_info(v["token"]);
+    } else if (v["operation"] == "buy_card_pack" && v.size() == 4) {
+        result = buy_card_pack(v["token"], v["collection"], v["karbux"]);
     } else {
         result["result"] = "error";
     }
