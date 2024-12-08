@@ -90,3 +90,41 @@ json buy_card_pack(const string &token, const string &collection, const int &rec
     result["card3"] = cards[2];
     return result;
 }
+string sell_card(const string &token, const string& card, const int &quantity) {
+    const string email = who_owns_token(token);
+    if (email.empty() || quantity <= 1) {
+        return "error";
+    }
+    string collection;
+    for (const char i : card) {
+        if (i == '-') {
+            break;
+        }
+        collection.push_back(i);
+    }
+    if (json file = get_inventory(email, collection); !file.contains(card) || file[card] != quantity) {
+        return "error";
+    }
+    delete_from_inventory(email, collection, {card});
+    int karbux = read_from_bank(email);
+    if (card[collection.size()+1] == 'C') {
+        karbux += 50;
+    } else if (card[collection.size()+1] == 'U') {
+        karbux += 100;
+    } else if (card[collection.size()+1] == 'R') {
+        karbux += 200;
+    } else if (card[collection.size()+1] == 'E') {
+        karbux += 400;
+    } else if (card[collection.size()+1] == 'L') {
+        karbux += 800;
+    }
+    write_to_bank(email, karbux);
+    return "success";
+}
+int get_karbux(const string &token) {
+    const string email = who_owns_token(token);
+    if (email.empty()) {
+        return 0;
+    }
+    return read_from_bank(email);
+}

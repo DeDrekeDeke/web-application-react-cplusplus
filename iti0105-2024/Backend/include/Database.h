@@ -12,3 +12,4 @@ void write_to_info(const string &email, const string &nickname, const string &ka
 json read_from_info(const string &email);
 int read_from_bank(const string &email);
 void write_to_bank(const string &email, const int &karbux);
+void delete_from_inventory(const string &email, const string &collection, const vector<string> &cards);
