@@ -5,11 +5,13 @@ import "bootstrap/dist/css/bootstrap.css";
 import NavBar from "./NavBar";
 import packImage from '../images/Karttech_mystery.png';
 import {GetToken, VerifyToken} from "./TokenVerifier";
+import { useCollection } from './CollectionContext';
 
 const GetPack = () => {
     const [code, setCode] = useState("");
     const [error, setError] = useState("");
     const navigate = useNavigate();
+    const {collection, setCollection} = useCollection("")
     const initialized = useRef(false)
     useLayoutEffect(() => {
         if (!initialized.current) {
@@ -29,6 +31,7 @@ const GetPack = () => {
         }
         setError("");
         setCode("");
+        setCollection("")
         navigate("/PackShowcase");
     };
 

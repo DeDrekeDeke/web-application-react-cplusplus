@@ -11,31 +11,34 @@ import Confirmation from "./pages/Confirmation";
 import NoPage from "./pages/NoPage";
 import PackShowcase from "./pages/PackShowcase"; // Import PackShowcase
 import Background from './pages/Background';
+import { CollectionProvider } from './pages/CollectionContext';
 import './App.css';
 
 export default function App() {
     return (
       <>
-      <Background className="background"/>
-      <title>Kartech</title>
-        <div className="whole-page">
-        <br />
-          <BrowserRouter>
-            <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="getpack" element={<GetPack />} />
-                <Route path="shop" element={<Shop />} />
-                <Route path="profile" element={<Profile />} />
-                <Route path="inventory" element={<Inventory />} />
-                <Route path="login" element={<Login />} />
-                <Route path="signup" element={<SignUp />} />
-                <Route path="confirmation" element={<Confirmation />} />
-                <Route path="packshowcase" element={<PackShowcase />} /> {/* Route for PackShowcase */}
-                <Route path="*" element={<NoPage />} />
-            </Routes>
-          </BrowserRouter>
-        </div>
-      </>
+        <Background className="background"/>
+        <title>Kartech</title>
+          <div className="whole-page">
+          <br />
+          <CollectionProvider>
+                <BrowserRouter>
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="getpack" element={<GetPack />} />
+                        <Route path="shop" element={<Shop />} />
+                        <Route path="profile" element={<Profile />} />
+                        <Route path="inventory" element={<Inventory />} />
+                        <Route path="login" element={<Login />} />
+                        <Route path="signup" element={<SignUp />} />
+                        <Route path="confirmation" element={<Confirmation />} />
+                        <Route path="packshowcase" element={<PackShowcase />} />
+                        <Route path="*" element={<NoPage />} />
+                    </Routes>
+                </BrowserRouter>
+            </CollectionProvider>
+          </div>
+          </>
     );
 }
 
