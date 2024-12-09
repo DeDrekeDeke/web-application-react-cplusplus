@@ -210,16 +210,43 @@ const Inventory = () => {
         }
     
         const itemIndex = updatedInventory.findIndex(item => item.id === enlargedItem.id);
-    
+        
+        const token = GetToken();
+        let serviceAddress = "http://127.0.0.1:8080/"
         if (itemIndex !== -1) {
             const updatedItem = { ...updatedInventory[itemIndex] };
-            updatedItem.quantity -= 1;
-    
-            updatedInventory[itemIndex] = updatedItem;
-            
-            setInventoryFunction(updatedInventory);
-            setEnlargedItem(updatedItem);
-            setErrorMessage("");
+            console.log(updatedItem, updatedItem.quantity)
+            const sell_card = async () => {
+                try {
+                    const response = await fetch(serviceAddress + 'nexus/0', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            'operation' : 'sell_card',
+                            'token' : token,
+                            "card" : updatedItem.id2,
+                            "quantity" : updatedItem.quantity
+                        }),
+                    });
+                    if (!response.ok) {
+                        alert('Access was: "Failed to connect');
+                        return
+                    }
+                    updatedItem.quantity -= 1;
+                    updatedInventory[itemIndex] = updatedItem;
+                    
+                    setInventoryFunction(updatedInventory);
+                    setEnlargedItem(updatedItem);
+                    setErrorMessage("");
+                } catch (error) {
+                    alert('Access was: "Failed to connect');
+                }
+            };
+            sell_card().then()
+        
+
         } else {
             setErrorMessage("Item not found in inventory!");
         }

@@ -1,20 +1,18 @@
-import {useLayoutEffect, useState} from "react";
+import { useState } from "react";
 import { NavLink, useNavigate } from 'react-router-dom';
 import './Login.css';
 import './Home.css';
-import VisibilityIcon from '@mui/icons-material/Visibility';
-import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
-import { Button } from "@mui/material";
 import { CheckCircle2, XCircle } from 'lucide-react'
 import bcrypt from "bcryptjs";
-import {GetToken, VerifyToken} from "./TokenVerifier";
 
 function SignUp() {
     const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false)
-    const togglePasswordVisibility = () => {setShowPassword(!showPassword)}
     const [showRepeatPassword, setShowRepeatPassword] = useState(false)
-    const toggleRepeatPasswordVisibility = () => {setShowRepeatPassword(!showRepeatPassword)}
+    const togglePasswordVisibility = () => {
+        setShowPassword((prev) => !prev);
+        setShowRepeatPassword((prev) => !prev);
+      };
     const [nickname, setNickname] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -186,19 +184,6 @@ function SignUp() {
                                 onChange={handlePasswordChange}
                                 className={`input_field ${!PasswordIsValid && password !== '' ? 'border-2 border-red-500' : ''}`}
                             /> 
-                            <Button
-                                type="button"
-                                variant="ghost"
-                                size="icon"
-                                onClick={togglePasswordVisibility}
-                                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                            >
-                                {showPassword ? (
-                                    <VisibilityOffIcon className="h-4 w-4 text-gray-500" />
-                                ) : (
-                                    <VisibilityIcon className="h-4 w-4 text-gray-500" />
-                                )}
-                            </Button>
                     </div>
                 </div>
                 {!PasswordIsValid && password !== '' && (<p className="text-sm text-red-500 mt-0.5" role="alert">Password must be at least 8 characters long</p>)}
@@ -216,28 +201,30 @@ function SignUp() {
                                 onChange={handleRepeatPasswordChange}
                                 className={`input_field ${!RepeatPasswordIsValid && repeat_password !== '' ? 'border-2 border-red-500' : ''}`}
                             /> 
-                            <Button
-                                type="button"
-                                variant="ghost"
-                                size="icon"
-                                onClick={toggleRepeatPasswordVisibility}
-                                aria-label={showRepeatPassword ? 'Hide password' : 'Show password'}
-                            >
-                                {showRepeatPassword ? (
-                                    <VisibilityOffIcon className="h-4 w-4 text-gray-500" />
-                                ) : (
-                                    <VisibilityIcon className="h-4 w-4 text-gray-500" />
-                                )}
-                            </Button>
+                            {!RepeatPasswordIsValid && repeat_password !== '' && (<p className="text-sm text-red-500 mt-0.5" role="alert">Password must be at least 8 characters long</p>)}
+                            {errors.repeat_password && <p className="text-red-500 text-sm">{errors.repeat_password}</p>}
+                            <div className="flex items-center mt-2">
+                                <input
+                                    type="checkbox"
+                                    id="show-password"
+                                    checked={showPassword}
+                                    onChange={togglePasswordVisibility}
+                                    className="h-4 w-4 appearance-none bg-[#1e1e1e] border border-gray-500 rounded checked:bg-blue-500 focus:ring-offset-0 cursor-pointer"
+                                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                />
+                                <label
+                                    htmlFor="show-password"
+                                    className="ml-2 text-sm text-gray-500 cursor-pointer"
+                                >
+                                    Show Password
+                                </label>
+                            </div>
                     </div>
                 </div>
-                {!RepeatPasswordIsValid && repeat_password !== '' && (<p className="text-sm text-red-500 mt-0.5" role="alert">Password must be at least 8 characters long</p>)}
-                {errors.repeat_password && <p className="text-red-500 text-sm">{errors.repeat_password}</p>}
         </div>
         <p><input className="submit" type="submit" value="Register account"/></p>
         <NavLink to="../login">Log In</NavLink>
         </form>
-        <NavLink style={{maxHeight: 'max-content', backgroundColor: '#240053', border: 'solid #4900A9 2px', marginTop: '2vh'}} className={({isActive}) => (isActive ? "active" : "nav-links")} to='../'>Go to Home</NavLink>
         </>
 
     )
