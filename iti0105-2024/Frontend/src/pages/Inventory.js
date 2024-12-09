@@ -189,31 +189,39 @@ const Inventory = () => {
 
     const handleSell = (e) => {
         e.stopPropagation();
-
+    
         if (enlargedItem.quantity === 1) {
             setErrorMessage("You can't sell the last card!");
             return;
         }
-
-        const updatedInventory = enlargedItem.rarity ? [...inventoryTeachers] : [...inventoryBasketball]; 
+    
+        let updatedInventory;
+        let setInventoryFunction;
+    
+        if (enlargedItem.id2.startsWith("Teachers-")) {
+            updatedInventory = [...inventoryTeachers];
+            setInventoryFunction = setInventoryTeachers;
+        } else if (enlargedItem.id2.startsWith("Basketball-")) {
+            updatedInventory = [...inventoryBasketball];
+            setInventoryFunction = setInventoryBasketball;
+        } else {
+            setErrorMessage("Unknown item type!");
+            return;
+        }
+    
         const itemIndex = updatedInventory.findIndex(item => item.id === enlargedItem.id);
-
+    
         if (itemIndex !== -1) {
-            const updatedItem = updatedInventory[itemIndex];
+            const updatedItem = { ...updatedInventory[itemIndex] };
             updatedItem.quantity -= 1;
-
-            if (updatedItem.quantity === 0) {
-                updatedInventory.splice(itemIndex, 1);
-            } else {
-                updatedInventory[itemIndex] = updatedItem;
-            }
-
-            if (enlargedItem.rarity) {
-                setInventoryTeachers(updatedInventory);
-                setInventoryBasketball(updatedInventory);
-            }
-            setEnlargedItem(updatedItem.quantity > 0 ? updatedItem : null);
+    
+            updatedInventory[itemIndex] = updatedItem;
+            
+            setInventoryFunction(updatedInventory);
+            setEnlargedItem(updatedItem);
             setErrorMessage("");
+        } else {
+            setErrorMessage("Item not found in inventory!");
         }
     };
 

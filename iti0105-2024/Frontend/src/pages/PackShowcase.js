@@ -2,7 +2,10 @@ import React, { useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import './PackShowcase.css';
 import packImage from '../images/Karttech_mystery.png';
-import BasketballPackImage from '../images/Taltech_Basketball_pack.png'
+import Basketball from '../images/basketball_players/pack/Tal Tech Basketball card pack pilt 1.png';
+import Teachers from '../images/teachers/pack/TalTech Teachers Pack pilt.png';
+import Christmas from '../images/christmas/pack/Taltech Christmas pack.png';
+import Taltech from '../images/taltech/pack/Tal Tech card pack.png';
 import { GetToken, VerifyToken } from "./TokenVerifier";
 import { useCollection } from './CollectionContext';
 
@@ -43,12 +46,13 @@ const PackShowcase = () => {
         { id: 11, id2: "Basketball-E-Post",name: 'Post', fullname: 'Siim-Markus Post', image: require('../images/basketball_players/Siim_Markus_Post_epic_pilt.png'), video: require('../images/basketball_players/Siim_Markus_Post_epic_video.mp4'), rarity: 'epic', quantity: 0, locked: true },
         { id: 12, id2: "Basketball-L-Metsalu",name: 'Metsalu', fullname: 'Oliver Metsalu', image: require('../images/basketball_players/Oliver_Metsalu_legendary_pilt.png'), video: require('../images/basketball_players/Oliver_Metsalu_legendary_video.mp4'), rarity: 'legendary', quantity: 0, locked: true },
     ];
-    const navigate = useNavigate();
-    const packImageFinal = useRef(packImage);
+    const navigate = useNavigate()
+    const packImageFinal = useRef(packImage)
+    const [packImageChosen, setPackImageChosen] = useState(packImage)
     const cardsContainerRef = useRef(null);
-    const [buttonText, setButtonText] = useState("Open Pack");
+    const [buttonText, setButtonText] = useState("Open Pack")
 
-    const { collection } = useCollection("");
+    const { collection } = useCollection("")
     const [cardImage1, setCardImage1] = useState("")
     const [cardImage2, setCardImage2] = useState("")
     const [cardImage3, setCardImage3] = useState("")
@@ -57,6 +61,15 @@ const PackShowcase = () => {
     console.log(collection)
     useLayoutEffect(() => {
         if (!initialized.current) {
+            if (collection === 'Basketball'){
+                setPackImageChosen(Basketball)
+            } else if (collection === 'Teachers'){
+                setPackImageChosen(Teachers)
+            } else if (collection === 'Christmas'){
+                setPackImageChosen(Christmas)
+            } else if (collection === 'Taltech'){
+                setPackImageChosen(Taltech)
+            }
             initialized.current = true
             const check = async () => {
                 if (await VerifyToken(GetToken()) === false) {
@@ -66,6 +79,7 @@ const PackShowcase = () => {
             check().then();
         }
     }, [navigate]);
+
     const handleButtonClick = () => {
         if (buttonText === "Open Pack") {
             setButtonText("Claim Cards");
@@ -73,15 +87,12 @@ const PackShowcase = () => {
                 openPack();
             }
         } else {
-            navigate("/inventory");
+            navigate("/shop");
         }
         const token = GetToken();
         let serviceAddress = "http://127.0.0.1:8080/"
         if (collection === ""){
             const get_card = async () => {
-                if (opened.current) {
-                    return
-                }
                 try {
                     const response = await fetch(serviceAddress + 'nexus/0', {
                         method: 'POST',
@@ -132,14 +143,32 @@ const PackShowcase = () => {
                     return
                 }
                 try {
+                    const response_karbux = await fetch(serviceAddress + 'nexus/0', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            'operation' : 'get_karbux',
+                            'token' : token,
+                        }),
+                    });
+                    if (!response_karbux.ok) {
+                        alert('Access was: "Failed to connect');
+                        return
+                    }
+                    const karbux = await response_karbux.json();
+                    console.log(karbux)
                     const response = await fetch(serviceAddress + 'nexus/0', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json'
                         },
                         body: JSON.stringify({
-                            'operation' : 'open_card', // Siia asendada vastava operatsiooniga
+                            'operation' : 'buy_card_pack',
                             'token' : token,
+                            'collection' : 'Basketball',
+                            'karbux' : karbux['result'],
                         }),
                     });
                     if (!response.ok) {
@@ -147,11 +176,11 @@ const PackShowcase = () => {
                         return
                     }
                     const data = await response.json();
+                    console.log(data)
                     opened.current = true
                     const card1image = data.card1
                     const card2image = data.card2
                     const card3image = data.card3
-
                     const basketball1 = inventoryBasketballData.find(item => item.id2 === card1image);
                     setCardImage1(basketball1.image)
                     const basketball2 = inventoryBasketballData.find(item => item.id2 === card2image);
@@ -238,21 +267,44 @@ const PackShowcase = () => {
                     return
                 }
                 try {
+                    const response_karbux = await fetch(serviceAddress + 'nexus/0', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            'operation' : 'get_karbux',
+                            'token' : token,
+                        }),
+                    });
+                    if (!response_karbux.ok) {
+                        alert('Access was: "Failed to connect');
+                        return
+                    }
+                    const karbux = await response_karbux.json();
+                    console.log(karbux)
                     const response = await fetch(serviceAddress + 'nexus/0', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json'
                         },
                         body: JSON.stringify({
-                            'operation' : 'open_card',  // Siia asendada vastava operatsiooniga
+                            'operation' : 'buy_card_pack',
                             'token' : token,
+                            'collection' : 'Teachers',
+                            'karbux' : karbux['result'],
                         }),
                     });
                     if (!response.ok) {
                         alert('Access was: "Failed to connect');
                         return
                     }
+                    if (!response.ok) {
+                        alert('Access was: "Failed to connect');
+                        return
+                    }
                     const data = await response.json();
+                    console.log(data)
                     opened.current = true
                     const card1image = data.card1
                     const card2image = data.card2
@@ -292,12 +344,12 @@ const PackShowcase = () => {
             <div className="pack-and-cards-wrapper">
                 <div className="pack-image-wrapper" ref={packImageFinal}>
                     <img
-                        src={packImage}
+                        src={packImageChosen}
                         alt="Pack"
                         className="pack-image"
                         width="300"
                         height="400"
-                        style={{ maxWidth: '80%', height: 'auto' }}
+                        style={{ maxWidth: '80%', maxHeight: 'fit-content', marginTop: '20vh', marginBottom: '10vh' }}
                     />
                 </div>
                 {/* Cards Container */}
@@ -314,9 +366,11 @@ const PackShowcase = () => {
                 </div>
             </div>
             {/* Promo Button */}
-            <button className="promo-button" onClick={handleButtonClick}>
-                {buttonText}
-            </button>
+            <div className="mt-40">
+                <button className="promo-button" onClick={handleButtonClick}>
+                    {buttonText}
+                </button>
+            </div>
         </div>
     );
 };
