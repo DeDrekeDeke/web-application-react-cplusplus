@@ -34,19 +34,15 @@ const VerifyToken = async (token) => {
             }),
         });
         if (!response.ok) {
-            console.error('Failed to connect to server.');
             return TestValue;
         }
         const data = await response.json();
         if (data.result === "approved") {
-            console.log("Token verified successfully");
             return true
         } else {
-            console.log("Token verification failed");
             return TestValue
         }
     } catch (error) {
-        console.error('An error occurred while verifying the token:', error);
         return TestValue
     }
 };

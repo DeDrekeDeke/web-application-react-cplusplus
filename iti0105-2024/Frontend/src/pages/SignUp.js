@@ -69,13 +69,10 @@ function SignUp() {
                     }),
                 });
                 if (!response.ok) {
-                    alert('Access was: yay');
-                    return;
+                    alert('Backend is down. Try again later.');
                 }
-                const data = await response.json();
-                alert(`Access was: ${data['result']}`);
             } catch (error) {
-                alert('Access was: Failed to connect');
+                alert('Backend is down. Try again later.');
             }
         };
         const validateForm = () => {

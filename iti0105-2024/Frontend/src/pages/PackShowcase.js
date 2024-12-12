@@ -45,6 +45,7 @@ const PackShowcase = () => {
         { id: 10, id2: "Basketball-E-Kitsing",name: 'Kitsing', fullname: 'Kristjan Kitsing', image: require('../images/basketball_players/Kristjan_Kitsing_epic_pilt.png'), video: require('../images/basketball_players/Kristjan_Kitsing_epic_video.mp4'), rarity: 'epic', quantity: 0, locked: true },
         { id: 11, id2: "Basketball-E-Post",name: 'Post', fullname: 'Siim-Markus Post', image: require('../images/basketball_players/Siim_Markus_Post_epic_pilt.png'), video: require('../images/basketball_players/Siim_Markus_Post_epic_video.mp4'), rarity: 'epic', quantity: 0, locked: true },
         { id: 12, id2: "Basketball-L-Metsalu",name: 'Metsalu', fullname: 'Oliver Metsalu', image: require('../images/basketball_players/Oliver_Metsalu_legendary_pilt.png'), video: require('../images/basketball_players/Oliver_Metsalu_legendary_video.mp4'), rarity: 'legendary', quantity: 0, locked: true },
+        
     ];
     const navigate = useNavigate()
     const packImageFinal = useRef(packImage)
@@ -58,7 +59,6 @@ const PackShowcase = () => {
     const [cardImage3, setCardImage3] = useState("")
     const opened = useRef(false)
     const initialized = useRef(false)
-    console.log(collection)
     useLayoutEffect(() => {
         if (!initialized.current) {
             if (collection === 'Basketball'){
