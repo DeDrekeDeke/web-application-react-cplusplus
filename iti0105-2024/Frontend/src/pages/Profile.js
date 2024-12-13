@@ -2,7 +2,7 @@ import './NavBar.css';
 import NavBar from './NavBar';
 import {NavLink, useNavigate} from "react-router-dom";
 import {useState, useLayoutEffect, useRef} from "react";
-import {GetToken, VerifyToken} from "./TokenVerifier";
+import {GetToken, VerifyToken, RemoveToken} from "./TokenVerifier";
 
 const Profile = () => {
     const navigate = useNavigate();
@@ -48,6 +48,33 @@ const Profile = () => {
             get_info().then()
         }
     }, [navigate]);
+    const handleButtonClick = () => {
+        const token = GetToken();
+        let serviceAddress = "http://127.0.0.1:8080/"
+        const logoff = async () => {
+            try {
+                const response = await fetch(serviceAddress + 'nexus/0', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        'operation' : 'log_off',
+                        'token' : token,
+                    }),
+                });
+                if (!response.ok) {
+                    RemoveToken()
+                    return
+                }
+                RemoveToken()
+            } catch (error) {
+                RemoveToken()
+            }
+        };
+        logoff().then()
+        navigate("../login");
+    };
     return (
         <>
             <NavBar />
@@ -65,7 +92,7 @@ const Profile = () => {
                 </div>
             <div className='nav-links'>
                 <NavLink className='nav-links' style={{maxHeight: 'max-content', backgroundColor: '#240053', border: 'solid #4900A9 2px', marginRight: '1vh', borderRadius: '60px'}}  to='../inventory'>Go to inventory</NavLink>
-                <NavLink className='nav-links' style={{maxHeight: 'max-content', backgroundColor: '#4F0063', border: 'solid #DB00FF 2px', borderRadius: '60px'}}  to='../login'>Log Out</NavLink>
+                <button className='nav-links' style={{maxHeight: 'max-content', backgroundColor: '#4F0063', border: 'solid #DB00FF 2px', borderRadius: '60px'}}  onClick={handleButtonClick}>Log Out</button>
             </div>
         </>
     );

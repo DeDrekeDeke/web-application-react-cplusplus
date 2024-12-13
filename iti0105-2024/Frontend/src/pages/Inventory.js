@@ -83,7 +83,7 @@ const Inventory = () => {
                         }),
                     });
                     if (!response.ok) {
-                        alert('Access was: "Failed to connect');
+                        navigate("../login");
                         return
                     }
                     const data = await response.json();
@@ -99,7 +99,7 @@ const Inventory = () => {
                     setInventoryTeachers(updatedInventoryTeachers);
 
                 } catch (error) {
-                    alert('Access was: "Failed to connect');
+                    navigate("../login");
                 }
             };
             get_inventory().then()
@@ -118,7 +118,7 @@ const Inventory = () => {
                         }),
                     });
                     if (!response.ok) {
-                        alert('Access was: "Failed to connect');
+                        navigate("../login");
                         return
                     }
                     const data = await response.json();
@@ -135,7 +135,7 @@ const Inventory = () => {
                     setInventoryBasketball(updatedInventoryBasketball);
 
                 } catch (error) {
-                    alert('Access was: "Failed to connect');
+                    navigate("../login");
                 }
             };
             get_basketball().then()
@@ -322,8 +322,8 @@ const Inventory = () => {
                 </div>
             </nav>
             <div className="nav-links">
-                <NavLink className="nav-links" style={{maxHeight: 'max-content', backgroundColor: '#240053', border: 'solid #4900A9 2px', marginRight: '1vh', borderRadius: '60px'}} to="../profile">Go to profile</NavLink>
-                <NavLink className="nav-links" style={{maxHeight: 'max-content', backgroundColor: '#4F0063', border: 'solid #DB00FF 2px', borderRadius: '60px'}} to="../login">Log Out</NavLink>
+                <NavLink className="nav-links" style={{maxHeight: 'max-content', backgroundColor: '#240053', border: 'solid #4900A9 2px', marginRight: '1vh', borderRadius: '60px'}} to="../profile">Go to Profile</NavLink>
+
             </div>
 
             <div className="flex flex-col items-center space-y-4 text-white">
