@@ -33,25 +33,51 @@ const Inventory = () => {
         { id: 18, id2: "Teachers-L-TanelTammet", name: 'Tammet', fullname: 'Tanel Tammet', image: require('../images/teachers/Tanel_Tammet_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
     ];
     const inventoryBasketballData = [
-        { id: 1, id2: "Basketball-C-Arop",name: 'Arop', fullname: 'Birk Birger Arop', image: require('../images/basketball_players/Birk_Birger_Arop_pilt.png'), video: require('../images/basketball_players/Birk_Birger_Arop_video.mp4'), rarity: 'common', quantity: 0, locked: true },
-        { id: 2, id2: "Basketball-C-Pehka",name: 'Pehka', fullname: 'Ran Andre Pehka', image: require('../images/basketball_players/Ran_Andre_Pehka_pilt.png'), video: require('../images/basketball_players/Ran_Andre_Pehka_video.mp4'), rarity: 'common', quantity: 0, locked: true },
-        { id: 3, id2: "Basketball-C-Tassa",name: 'Tassa', fullname: 'Aleksander Tassa', image: require('../images/basketball_players/Aleksander_Tassa_pilt.png'), video: require('../images/basketball_players/Aleksander_Tassa_video.mp4'), rarity: 'common', quantity: 0, locked: true },
-        { id: 4, id2: "Basketball-U-Jurkatamm",name: 'Jurkatamm', fullname: 'Taavi Jurkatamm', image: require('../images/basketball_players/Taavi_Jurkatamm_uncommon_pilt.png'), video: require('../images/basketball_players/Taavi_Jurkatamm_uncommon_video.mp4'), rarity: 'uncommon', quantity: 0, locked: true },
-        { id: 5, id2: "Basketball-U-Killing",name: 'Killing', fullname: 'Kris Killing', image: require('../images/basketball_players/Kris_Killing_uncommon_pilt.png'), video: require('../images/basketball_players/Kris_Killing_uncommon_video.mp4'), rarity: 'uncommon', quantity: 0, locked: true },
-        { id: 6, id2: "Basketball-U-Valb",name: 'Välb', fullname: 'Kaarel Välb', image: require('../images/basketball_players/Kaarel_Välb_uncommon_pilt.png'), video: require('../images/basketball_players/Kaarel_Välb_uncommon_video.mp4'), rarity: 'uncommon', quantity: 0, locked: true },
-        { id: 7, id2: "Basketball-R-Andre",name: 'Andre', fullname: 'Rasmus Andre', image: require('../images/basketball_players/Rasmus_Andre_rare_pilt.png'), video: require('../images/basketball_players/Rasmus_Andre_rare_video.mp4'), rarity: 'rare', quantity: 0, locked: true },
-        { id: 8, id2: "Basketball-R-Jurgens",name: 'Jürgens', fullname: 'Carlos Jürgens', image: require('../images/basketball_players/Carlos_Jürgens_rare_pilt.png'), video: require('../images/basketball_players/Carlos_Jürgens_rare_video.mp4'), rarity: 'rare', quantity: 0, locked: true },
-        { id: 9, id2: "Basketball-R-Varrak",name: 'Varrak', fullname: 'Alar Varrak', image: require('../images/basketball_players/Alar_Varrak_rare_pilt.png'), video: require('../images/basketball_players/Alar_Varrak_rare_video.mp4'), rarity: 'rare', quantity: 0, locked: true },        
-        { id: 10, id2: "Basketball-E-Kitsing",name: 'Kitsing', fullname: 'Kristjan Kitsing', image: require('../images/basketball_players/Kristjan_Kitsing_epic_pilt.png'), video: require('../images/basketball_players/Kristjan_Kitsing_epic_video.mp4'), rarity: 'epic', quantity: 0, locked: true },
-        { id: 11, id2: "Basketball-E-Post",name: 'Post', fullname: 'Siim-Markus Post', image: require('../images/basketball_players/Siim_Markus_Post_epic_pilt.png'), video: require('../images/basketball_players/Siim_Markus_Post_epic_video.mp4'), rarity: 'epic', quantity: 0, locked: true },
-        { id: 12, id2: "Basketball-L-Metsalu",name: 'Metsalu', fullname: 'Oliver Metsalu', image: require('../images/basketball_players/Oliver_Metsalu_legendary_pilt.png'), video: require('../images/basketball_players/Oliver_Metsalu_legendary_video.mp4'), rarity: 'legendary', quantity: 0, locked: true },
+        { id: 1, id2: "Basketball-C-Arop", name: 'Arop', fullname: 'Birk Birger Arop', image: require('../images/basketball_players/Birk_Birger_Arop_pilt.png'), video: require('../images/basketball_players/Birk_Birger_Arop_video.mp4'), rarity: 'common', quantity: 0, locked: true },
+        { id: 2, id2: "Basketball-C-Pehka", name: 'Pehka', fullname: 'Ran Andre Pehka', image: require('../images/basketball_players/Ran_Andre_Pehka_pilt.png'), video: require('../images/basketball_players/Ran_Andre_Pehka_video.mp4'), rarity: 'common', quantity: 0, locked: true },
+        { id: 3, id2: "Basketball-C-Tassa", name: 'Tassa', fullname: 'Aleksander Tassa', image: require('../images/basketball_players/Aleksander_Tassa_pilt.png'), video: require('../images/basketball_players/Aleksander_Tassa_video.mp4'), rarity: 'common', quantity: 0, locked: true },
+        { id: 4, id2: "Basketball-U-Jurkatamm", name: 'Jurkatamm', fullname: 'Taavi Jurkatamm', image: require('../images/basketball_players/Taavi_Jurkatamm_uncommon_pilt.png'), video: require('../images/basketball_players/Taavi_Jurkatamm_uncommon_video.mp4'), rarity: 'uncommon', quantity: 0, locked: true },
+        { id: 5, id2: "Basketball-U-Killing", name: 'Killing', fullname: 'Kris Killing', image: require('../images/basketball_players/Kris_Killing_uncommon_pilt.png'), video: require('../images/basketball_players/Kris_Killing_uncommon_video.mp4'), rarity: 'uncommon', quantity: 0, locked: true },
+        { id: 6, id2: "Basketball-U-Valb", name: 'Välb', fullname: 'Kaarel Välb', image: require('../images/basketball_players/Kaarel_Välb_uncommon_pilt.png'), video: require('../images/basketball_players/Kaarel_Välb_uncommon_video.mp4'), rarity: 'uncommon', quantity: 0, locked: true },
+        { id: 7, id2: "Basketball-R-Andre", name: 'Andre', fullname: 'Rasmus Andre', image: require('../images/basketball_players/Rasmus_Andre_rare_pilt.png'), video: require('../images/basketball_players/Rasmus_Andre_rare_video.mp4'), rarity: 'rare', quantity: 0, locked: true },
+        { id: 8, id2: "Basketball-R-Jurgens", name: 'Jürgens', fullname: 'Carlos Jürgens', image: require('../images/basketball_players/Carlos_Jürgens_rare_pilt.png'), video: require('../images/basketball_players/Carlos_Jürgens_rare_video.mp4'), rarity: 'rare', quantity: 0, locked: true },
+        { id: 9, id2: "Basketball-R-Varrak", name: 'Varrak', fullname: 'Alar Varrak', image: require('../images/basketball_players/Alar_Varrak_rare_pilt.png'), video: require('../images/basketball_players/Alar_Varrak_rare_video.mp4'), rarity: 'rare', quantity: 0, locked: true },        
+        { id: 10, id2: "Basketball-E-Kitsing", name: 'Kitsing', fullname: 'Kristjan Kitsing', image: require('../images/basketball_players/Kristjan_Kitsing_epic_pilt.png'), video: require('../images/basketball_players/Kristjan_Kitsing_epic_video.mp4'), rarity: 'epic', quantity: 0, locked: true },
+        { id: 11, id2: "Basketball-E-Post", name: 'Post', fullname: 'Siim-Markus Post', image: require('../images/basketball_players/Siim_Markus_Post_epic_pilt.png'), video: require('../images/basketball_players/Siim_Markus_Post_epic_video.mp4'), rarity: 'epic', quantity: 0, locked: true },
+        { id: 12, id2: "Basketball-L-Metsalu", name: 'Metsalu', fullname: 'Oliver Metsalu', image: require('../images/basketball_players/Oliver_Metsalu_legendary_pilt.png'), video: require('../images/basketball_players/Oliver_Metsalu_legendary_video.mp4'), rarity: 'legendary', quantity: 0, locked: true },
     ];
+    const inventoryChristmasData = [
+        { id: 1, id2: "Christmas-C-Taltech", name: 'Taltech', fullname: 'Taltech - Christmas', image: require('../images/christmas/Christmas_TalTech_common.png'), rarity: 'common', quantity: 0, locked: true },
+        { id: 2, id2: "Christmas-C-Spordiklubi", name: 'Sport', fullname: 'Spordiklubi - Christmas', image: require('../images/christmas/Christmas_TalTech_Spordiklubi_common.png'), rarity: 'common', quantity: 0, locked: true },
+        { id: 3, id2: "Christmas-U-Tipikas", name: 'Juulius', fullname: 'Juulius Tipikas - Christmas', image: require('../images/christmas/Christmas_Juulius_Tipikas_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
+        { id: 4, id2: "Christmas-U-Voll", name: 'Hendrik', fullname: 'Hendrik Voll - Christmas', image: require('../images/christmas/Hendrik_Voll_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
+        { id: 5, id2: "Christmas-R-Kitsing", name: 'Kristjan', fullname: 'Kristjan Kitsing - Christmas', image: require('../images/christmas/Christmas_Kristjan_Kitsing_rare.png'), rarity: 'rare', quantity: 0, locked: true },
+        { id: 6, id2: "Christmas-R-Tux", name: 'Tux', fullname: 'Killer Tux - Christmas', image: require('../images/christmas/Tux_killer.png'), rarity: 'rare', quantity: 0, locked: true },
+        { id: 7, id2: "Christmas-E-Luberg", name: 'Ago', fullname: 'Ago Luberg - Christmas', image: require('../images/christmas/Ago_Luberg_Epic.png'), rarity: 'epic', quantity: 0, locked: true },
+        { id: 8, id2: "Christmas-L-Land", name: 'Tiit', fullname: 'Tiit Land - Christmas', image: require('../images/christmas/Tiit_Land_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
+        ];
+    const inventoryTaltechData = [
+        { id: 1, id2: "Taltech-C-Loodusteaduskond", name: 'Loodus', fullname: 'Loodusteaduskond - Taltech', image: require('../images/taltech/Loodusteaduskond_common.png'), rarity: 'common', quantity: 0, locked: true },
+        { id: 2, id2: "Taltech-C-Majandusteaduskond", name: 'Majandus', fullname: 'Majandusteaduskond - Taltech', image: require('../images/taltech/Majandusteaduskond_common.png'), rarity: 'common', quantity: 0, locked: true },
+        { id: 3, id2: "Taltech-U-Mereakadeemia", name: 'Meri', fullname: 'Mereakadeemia - Taltech', image: require('../images/taltech/Mereakadeemia_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
+        { id: 4, id2: "Taltech-R-Inseneeriateaduskond", name: 'Inseneeria', fullname: 'Inseneeriateaduskond - Taltech', image: require('../images/taltech/Inseneeria_teaduskond_rare.png'), rarity: 'rare', quantity: 0, locked: true },
+        { id: 5, id2: "Taltech-R-Taltech", name: 'Taltech', fullname: 'Taltechi logo - Taltech', image: require('../images/taltech/TalTech_logo_rare.png'), rarity: 'rare', quantity: 0, locked: true },
+        { id: 6, id2: "Taltech-E-Tux", name: 'Tux', fullname: 'Tux - Taltech', image: require('../images/taltech/Tux_epic.png'), rarity: 'epic', quantity: 0, locked: true },
+        { id: 7, id2: "Taltech-E-IT", name: 'IT', fullname: 'IT-teaduskond - Taltech', image: require('../images/taltech/It_teaduskond_epic.png'), rarity: 'epic', quantity: 0, locked: true },
+        { id: 8, id2: "Taltech-L-Tipikas", name: 'Juulius', fullname: 'Juulius Tipikas - Taltech', image: require('../images/taltech/Juulius_Tipikas_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
+        ];
 
     const [inventoryTeachers, setInventoryTeachers] = useState(inventoryTeachersData);
     const [inventoryBasketball, setInventoryBasketball] = useState(inventoryBasketballData);
-    const [enlargedItem, setEnlargedItem] = useState(null);
+    const [inventoryChristmas, setInventoryChristmas] = useState(inventoryChristmasData);
+    const [inventoryTaltech, setInventoryTaltech] = useState(inventoryTaltechData);
+
     const [isFirstInventoryOpen, setIsFirstInventoryOpen] = useState(false);
     const [isSecondInventoryOpen, setIsSecondInventoryOpen] = useState(false);
+    const [isThirdInventoryOpen, setIsThirdInventoryOpen] = useState(false);
+    const [isFourthInventoryOpen, setIsFourthInventoryOpen] = useState(false);
+
+    const [enlargedItem, setEnlargedItem] = useState(null);
     const [errorMessage, setErrorMessage] = useState("");
     const navigate = useNavigate();
     const initialized = useRef(false)
@@ -139,6 +165,77 @@ const Inventory = () => {
                 }
             };
             get_basketball().then()
+            const get_christmas = async () => {
+                try {
+                    const response = await fetch(serviceAddress + 'nexus/0', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            'operation' : 'get_inventory',
+                            'token' : token,
+                            "collection" : "Christmas"
+                        }),
+                    });
+                    if (!response.ok) {
+                        navigate("../login");
+                        return
+                    }
+                    const data = await response.json();
+
+                    const updatedInventoryChristmas = inventoryChristmasData.map((christmas) => {
+                        const quantityFromJson = data[christmas.id2];
+                        console.log(quantityFromJson)
+                        return {
+                            ...christmas,
+                            quantity: quantityFromJson !== undefined ? quantityFromJson : christmas.quantity,
+                            locked: quantityFromJson > 0 ? false : christmas.locked
+                        };
+                    });
+                    setInventoryChristmas(updatedInventoryChristmas);
+
+                } catch (error) {
+                    navigate("../login");
+                }
+            };
+            get_christmas().then()
+
+            const get_taltech = async () => {
+                try {
+                    const response = await fetch(serviceAddress + 'nexus/0', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            'operation' : 'get_inventory',
+                            'token' : token,
+                            "collection" : "Taltech"
+                        }),
+                    });
+                    if (!response.ok) {
+                        navigate("../login");
+                        return
+                    }
+                    const data = await response.json();
+
+                    const updatedInventoryTaltech = inventoryTaltechData.map((taltech) => {
+                        const quantityFromJson = data[taltech.id2];
+                        console.log(quantityFromJson)
+                        return {
+                            ...taltech,
+                            quantity: quantityFromJson !== undefined ? quantityFromJson : taltech.quantity,
+                            locked: quantityFromJson > 0 ? false : taltech.locked
+                        };
+                    });
+                    setInventoryTaltech(updatedInventoryTaltech);
+
+                } catch (error) {
+                    navigate("../login");
+                }
+            };
+            get_taltech().then()
         }
     }, [navigate]);
 
@@ -182,6 +279,17 @@ const Inventory = () => {
         }
     };
 
+    const getSellValue = (rarity) => {
+        switch (rarity) {
+          case 'common': return 50;
+          case 'uncommon': return 100;
+          case 'rare': return 200;
+          case 'epic': return 400;
+          case 'legendary': return 800;
+          default: return 0;
+        }
+      };
+    
     const closeEnlargedItem = () => {
         setEnlargedItem(null);
         setErrorMessage("");
@@ -204,6 +312,12 @@ const Inventory = () => {
         } else if (enlargedItem.id2.startsWith("Basketball-")) {
             updatedInventory = [...inventoryBasketball];
             setInventoryFunction = setInventoryBasketball;
+        } else if (enlargedItem.id2.startsWith("Christmas-")) {
+            updatedInventory = [...inventoryChristmas];
+            setInventoryFunction = setInventoryChristmas;
+        } else if (enlargedItem.id2.startsWith("Taltech-")) {
+            updatedInventory = [...inventoryTaltech];
+            setInventoryFunction = setInventoryTaltech;
         } else {
             setErrorMessage("Unknown item type!");
             return;
@@ -345,6 +459,27 @@ const Inventory = () => {
                     />
                 </div>
 
+                <div className={`mt-4 ${isSecondInventoryOpen ? 'translate-y-[4vh]' : ''}`}>
+                    <InventoryDropdown
+                        isOpen={isThirdInventoryOpen}
+                        setIsOpen={setIsThirdInventoryOpen}
+                        label="Christmas"
+                        inventoryItems={inventoryChristmas}
+                        setEnlargedItem={setEnlargedItem}
+                    />
+                </div>
+
+                <div className={`mt-4 ${isThirdInventoryOpen ? 'translate-y-[4vh]' : ''}`}>
+                    <InventoryDropdown
+                        isOpen={isFourthInventoryOpen}
+                        setIsOpen={setIsFourthInventoryOpen}
+                        label="Taltech"
+                        inventoryItems={inventoryTaltech}
+                        setEnlargedItem={setEnlargedItem}
+                    />
+                </div>
+
+
                 {enlargedItem && (
                     <div className="fixed-overlay" onClick={closeEnlargedItem}>
                         <Card className="enlarged-card relative"
@@ -356,15 +491,14 @@ const Inventory = () => {
                             }}
                             onClick={(e) => e.stopPropagation()}
                         >
-                            <span className="btn-inner">
-                                <span className="btn-label">
+                            <span className="btn-label">
                                     <Button
                                         variant="contained"
                                         className="bg-red-200 text-red-600 px-3 py-1 rounded-md hover:bg-red-300 z-10"
                                         onClick={handleSell}
                                         disabled={enlargedItem.quantity <= 1}
                                     >
-                                        Sell
+                                        Sell for {getSellValue(enlargedItem.rarity)}
                                     </Button>
                                     <br/>
                                     <span className={`text-lg font-bold ${getRarityClasses(enlargedItem.rarity)}`}>
@@ -374,6 +508,7 @@ const Inventory = () => {
                                         <div className="text-red-600 mt-1 text-sm">{errorMessage}</div>
                                     )}
                                 </span>
+                            <span className="btn-inner">
                                 <CardContent className="p-6 flex flex-col items-center justify-center h-full">
                                     {enlargedItem.video && enlargedItem.video.endsWith('.mp4') ? (
                                         <video
