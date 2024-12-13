@@ -208,6 +208,17 @@ const Inventory = () => {
         }
     };
 
+    const getSellValue = (rarity) => {
+        switch (rarity) {
+          case 'common': return 50;
+          case 'uncommon': return 100;
+          case 'rare': return 200;
+          case 'epic': return 400;
+          case 'legendary': return 800;
+          default: return 0;
+        }
+      };
+    
     const closeEnlargedItem = () => {
         setEnlargedItem(null);
         setErrorMessage("");
@@ -416,7 +427,7 @@ const Inventory = () => {
                                         onClick={handleSell}
                                         disabled={enlargedItem.quantity <= 1}
                                     >
-                                        Sell
+                                        Sell for {getSellValue(enlargedItem.rarity)}
                                     </Button>
                                     <br/>
                                     <span className={`text-lg font-bold ${getRarityClasses(enlargedItem.rarity)}`}>
