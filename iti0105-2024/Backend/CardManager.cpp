@@ -7,7 +7,7 @@
 #include <iostream>
 using namespace std;
 using namespace nlohmann;
-vector<string> collections = {"Teachers", "Basketball"};
+vector<string> collections = {"Teachers", "Basketball", "Christmas", "Taltech"};
 vector<char> table;
 string random_collection() {
     thread_local mt19937 rg{random_device{}()};

@@ -47,24 +47,24 @@ const Inventory = () => {
         { id: 12, id2: "Basketball-L-Metsalu", name: 'Metsalu', fullname: 'Oliver Metsalu', image: require('../images/basketball_players/Oliver_Metsalu_legendary_pilt.png'), video: require('../images/basketball_players/Oliver_Metsalu_legendary_video.mp4'), rarity: 'legendary', quantity: 0, locked: true },
     ];
     const inventoryChristmasData = [
-        { id: 1, id2: "Christmas-C-Taltech", name: 'Taltech', fullname: 'Taltech - Christmas', image: require('../images/christmas/Christmas_TalTech_common.png'), rarity: 'common', quantity: 2, locked: false },
-        { id: 2, id2: "Christmas-C-Spordiklubi", name: 'Sport', fullname: 'Spordiklubi - Christmas', image: require('../images/christmas/Christmas_TalTech_Spordiklubi_common.png'), rarity: 'common', quantity: 2, locked: false },
-        { id: 3, id2: "Christmas-U-Tipikas", name: 'Juulius', fullname: 'Juulius Tipikas - Christmas', image: require('../images/christmas/Christmas_Juulius_Tipikas_uncommon.png'), rarity: 'uncommon', quantity: 2, locked: false },
-        { id: 4, id2: "Christmas-U-Voll", name: 'Hendrik', fullname: 'Hendrik Voll - Christmas', image: require('../images/christmas/Hendrik_Voll_uncommon.png'), rarity: 'uncommon', quantity: 2, locked: false },
-        { id: 5, id2: "Christmas-R-Kitsing", name: 'Kristjan', fullname: 'Kristjan Kitsing - Christmas', image: require('../images/christmas/Christmas_Kristjan_Kitsing_rare.png'), rarity: 'rare', quantity: 2, locked: false },
-        { id: 6, id2: "Christmas-R-Tux", name: 'Tux', fullname: 'Killer Tux - Christmas', image: require('../images/christmas/Tux_killer.png'), rarity: 'rare', quantity: 2, locked: false },
-        { id: 7, id2: "Christmas-E-Luberg", name: 'Ago', fullname: 'Ago Luberg - Christmas', image: require('../images/christmas/Ago_Luberg_Epic.png'), rarity: 'epic', quantity: 2, locked: false },
-        { id: 8, id2: "Christmas-L-Land", name: 'Tiit', fullname: 'Tiit Land - Christmas', image: require('../images/christmas/Tiit_Land_legendary.png'), rarity: 'legendary', quantity: 2, locked: false },
+        { id: 1, id2: "Christmas-C-Taltech", name: 'Taltech', fullname: 'Taltech - Christmas', image: require('../images/christmas/Christmas_TalTech_common.png'), rarity: 'common', quantity: 0, locked: true },
+        { id: 2, id2: "Christmas-C-Spordiklubi", name: 'Sport', fullname: 'Spordiklubi - Christmas', image: require('../images/christmas/Christmas_TalTech_Spordiklubi_common.png'), rarity: 'common', quantity: 0, locked: true },
+        { id: 3, id2: "Christmas-U-Tipikas", name: 'Juulius', fullname: 'Juulius Tipikas - Christmas', image: require('../images/christmas/Christmas_Juulius_Tipikas_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
+        { id: 4, id2: "Christmas-U-Voll", name: 'Hendrik', fullname: 'Hendrik Voll - Christmas', image: require('../images/christmas/Hendrik_Voll_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
+        { id: 5, id2: "Christmas-R-Kitsing", name: 'Kristjan', fullname: 'Kristjan Kitsing - Christmas', image: require('../images/christmas/Christmas_Kristjan_Kitsing_rare.png'), rarity: 'rare', quantity: 0, locked: true },
+        { id: 6, id2: "Christmas-R-Tux", name: 'Tux', fullname: 'Killer Tux - Christmas', image: require('../images/christmas/Tux_killer.png'), rarity: 'rare', quantity: 0, locked: true },
+        { id: 7, id2: "Christmas-E-Luberg", name: 'Ago', fullname: 'Ago Luberg - Christmas', image: require('../images/christmas/Ago_Luberg_Epic.png'), rarity: 'epic', quantity: 0, locked: true },
+        { id: 8, id2: "Christmas-L-Land", name: 'Tiit', fullname: 'Tiit Land - Christmas', image: require('../images/christmas/Tiit_Land_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
         ];
     const inventoryTaltechData = [
-        { id: 1, id2: "Taltech-C-Loodusteaduskond", name: 'Loodus', fullname: 'Loodusteaduskond - Taltech', image: require('../images/taltech/Loodusteaduskond_common.png'), rarity: 'common', quantity: 2, locked: false },
-        { id: 2, id2: "Taltech-C-Majandusteaduskond", name: 'Majandus', fullname: 'Majandusteaduskond - Taltech', image: require('../images/taltech/Majandusteaduskond_common.png'), rarity: 'common', quantity: 2, locked: false },
-        { id: 3, id2: "Taltech-U-Mereakadeemina", name: 'Meri', fullname: 'Mereakadeemina - Taltech', image: require('../images/taltech/Mereakadeemia_uncommon.png'), rarity: 'uncommon', quantity: 2, locked: false },
-        { id: 4, id2: "Taltech-R-Inseneeriateaduskond", name: 'Inseneeria', fullname: 'Inseneeriateaduskond - Taltech', image: require('../images/taltech/Inseneeria_teaduskond_rare.png'), rarity: 'rare', quantity: 2, locked: false },
-        { id: 5, id2: "Taltech-R-Taltech", name: 'Taltech', fullname: 'Taltechi logo - Taltech', image: require('../images/taltech/TalTech_logo_rare.png'), rarity: 'rare', quantity: 2, locked: false },
-        { id: 6, id2: "Taltech-E-Tux", name: 'Tux', fullname: 'Tux - Taltech', image: require('../images/taltech/Tux_epic.png'), rarity: 'epic', quantity: 2, locked: false },
-        { id: 7, id2: "Taltech-E-IT", name: 'IT', fullname: 'IT-teaduskond - Taltech', image: require('../images/taltech/It_teaduskond_epic.png'), rarity: 'epic', quantity: 2, locked: false },
-        { id: 8, id2: "Taltech-L-Tipikas", name: 'Juulius', fullname: 'Juulius Tipikas - Taltech', image: require('../images/taltech/Juulius_Tipikas_legendary.png'), rarity: 'legendary', quantity: 2, locked: false },
+        { id: 1, id2: "Taltech-C-Loodusteaduskond", name: 'Loodus', fullname: 'Loodusteaduskond - Taltech', image: require('../images/taltech/Loodusteaduskond_common.png'), rarity: 'common', quantity: 0, locked: true },
+        { id: 2, id2: "Taltech-C-Majandusteaduskond", name: 'Majandus', fullname: 'Majandusteaduskond - Taltech', image: require('../images/taltech/Majandusteaduskond_common.png'), rarity: 'common', quantity: 0, locked: true },
+        { id: 3, id2: "Taltech-U-Mereakadeemia", name: 'Meri', fullname: 'Mereakadeemia - Taltech', image: require('../images/taltech/Mereakadeemia_uncommon.png'), rarity: 'uncommon', quantity: 0, locked: true },
+        { id: 4, id2: "Taltech-R-Inseneeriateaduskond", name: 'Inseneeria', fullname: 'Inseneeriateaduskond - Taltech', image: require('../images/taltech/Inseneeria_teaduskond_rare.png'), rarity: 'rare', quantity: 0, locked: true },
+        { id: 5, id2: "Taltech-R-Taltech", name: 'Taltech', fullname: 'Taltechi logo - Taltech', image: require('../images/taltech/TalTech_logo_rare.png'), rarity: 'rare', quantity: 0, locked: true },
+        { id: 6, id2: "Taltech-E-Tux", name: 'Tux', fullname: 'Tux - Taltech', image: require('../images/taltech/Tux_epic.png'), rarity: 'epic', quantity: 0, locked: true },
+        { id: 7, id2: "Taltech-E-IT", name: 'IT', fullname: 'IT-teaduskond - Taltech', image: require('../images/taltech/It_teaduskond_epic.png'), rarity: 'epic', quantity: 0, locked: true },
+        { id: 8, id2: "Taltech-L-Tipikas", name: 'Juulius', fullname: 'Juulius Tipikas - Taltech', image: require('../images/taltech/Juulius_Tipikas_legendary.png'), rarity: 'legendary', quantity: 0, locked: true },
         ];
 
     const [inventoryTeachers, setInventoryTeachers] = useState(inventoryTeachersData);
@@ -165,6 +165,77 @@ const Inventory = () => {
                 }
             };
             get_basketball().then()
+            const get_christmas = async () => {
+                try {
+                    const response = await fetch(serviceAddress + 'nexus/0', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            'operation' : 'get_inventory',
+                            'token' : token,
+                            "collection" : "Christmas"
+                        }),
+                    });
+                    if (!response.ok) {
+                        navigate("../login");
+                        return
+                    }
+                    const data = await response.json();
+
+                    const updatedInventoryChristmas = inventoryChristmasData.map((christmas) => {
+                        const quantityFromJson = data[christmas.id2];
+                        console.log(quantityFromJson)
+                        return {
+                            ...christmas,
+                            quantity: quantityFromJson !== undefined ? quantityFromJson : christmas.quantity,
+                            locked: quantityFromJson > 0 ? false : christmas.locked
+                        };
+                    });
+                    setInventoryChristmas(updatedInventoryChristmas);
+
+                } catch (error) {
+                    navigate("../login");
+                }
+            };
+            get_christmas().then()
+
+            const get_taltech = async () => {
+                try {
+                    const response = await fetch(serviceAddress + 'nexus/0', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            'operation' : 'get_inventory',
+                            'token' : token,
+                            "collection" : "Taltech"
+                        }),
+                    });
+                    if (!response.ok) {
+                        navigate("../login");
+                        return
+                    }
+                    const data = await response.json();
+
+                    const updatedInventoryTaltech = inventoryTaltechData.map((taltech) => {
+                        const quantityFromJson = data[taltech.id2];
+                        console.log(quantityFromJson)
+                        return {
+                            ...taltech,
+                            quantity: quantityFromJson !== undefined ? quantityFromJson : taltech.quantity,
+                            locked: quantityFromJson > 0 ? false : taltech.locked
+                        };
+                    });
+                    setInventoryTaltech(updatedInventoryTaltech);
+
+                } catch (error) {
+                    navigate("../login");
+                }
+            };
+            get_taltech().then()
         }
     }, [navigate]);
 
