@@ -82,6 +82,36 @@ const Inventory = () => {
     const navigate = useNavigate();
     const initialized = useRef(false)
 
+    const [karbux, setKarbux] = useState(''); // User's KarBux
+
+    const token = GetToken();
+    let serviceAddress = "http://127.0.0.1:8080/"
+
+            const get_karbux = async () => {
+                try {
+                    const response_karbux = await fetch(serviceAddress + 'nexus/0', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            'operation' : 'get_karbux',
+                            'token' : token,
+                        }),
+                    });
+                    if (!response_karbux.ok) {
+                        alert('Access was: "Failed to connect');
+                        return
+                    }
+                    const karbux2 = await response_karbux.json();
+                    setKarbux(karbux2['result']);
+                } 
+                catch (error) {
+                    alert('Access was: "Failed to connect');
+                }
+            };
+            get_karbux().then()
+
     useLayoutEffect(() => {
         if (!initialized.current) {
             initialized.current = true
@@ -378,9 +408,9 @@ const Inventory = () => {
                 {label} <ChevronDown className={`ml-2 h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
             </Button>
             {isOpen && (
-                <Card className="top-full items-center left-0 mt-2 w-[400px] z-10 border-4 border-fuchsia-950 bg-black">
+                <Card className="top-full items-center left-0 mt-2 w-full sm:w-[600px] md:w-[700px] lg:w-[800px] z-10 border-4 border-fuchsia-950 bg-black">
                     <CardContent className="p-2">
-                        <div className="grid grid-cols-4 gap-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
                             {inventoryItems.filter(item => !item.image.endsWith('.mp4')).map((item) => (
                                 <Button
                                     key={item.id}
@@ -402,10 +432,10 @@ const Inventory = () => {
                                                 <div className="absolute inset-0 bg-black bg-opacity-80 flex justify-center items-center">
                                                     <Lock className="text-white h-8 w-8" />
                                                 </div>
-                                                <img src={item.image} alt={item.name} className="w-[100px] h-[140px] object-cover opacity-30" />
+                                                <img src={item.image} alt={item.name} className="w-full sm:w-[120px] md:w-[150px] lg:w-[180px] xl:w-[200px] h-auto max-h-[280px] object-cover opacity-30" />
                                             </div>
                                         ) : (
-                                            <img src={item.image} alt={item.name} className="w-[100px] h-[140px] object-cover" />
+                                            <img src={item.image} alt={item.name} className="w-full sm:w-[120px] md:w-[150px] lg:w-[180px] xl:w-[200px] h-auto max-h-[280px] object-cover" />
                                         )}
                                         <span className={`text-xs mt-2 text-center ${getRarityClasses(item.rarity)}`}>{item.name}</span>
                                     </div>
@@ -425,6 +455,10 @@ const Inventory = () => {
 
     return (
         <>
+        {/* KarBux Display */}
+        <div className="karbux-display">
+                KarBux: {karbux}
+            </div>
             <nav className="navbar">
                 <div className="nav-links">
                     <Row>
@@ -459,7 +493,7 @@ const Inventory = () => {
                     />
                 </div>
 
-                <div className={`mt-4 ${isSecondInventoryOpen ? 'translate-y-[4vh]' : ''}`}>
+                <div className={`mt-4 ${isFirstInventoryOpen ? 'translate-y-[4vh]' : ''}${isSecondInventoryOpen ? 'translate-y-[4vh]' : ''}`}>
                     <InventoryDropdown
                         isOpen={isThirdInventoryOpen}
                         setIsOpen={setIsThirdInventoryOpen}
@@ -469,7 +503,7 @@ const Inventory = () => {
                     />
                 </div>
 
-                <div className={`mt-4 ${isThirdInventoryOpen ? 'translate-y-[4vh]' : ''}`}>
+                <div className={`mt-4 ${isFirstInventoryOpen ? 'translate-y-[4vh]' : ''}${isSecondInventoryOpen ? 'translate-y-[4vh]' : ''}${isThirdInventoryOpen ? 'translate-y-[4vh]' : ''}`}>
                     <InventoryDropdown
                         isOpen={isFourthInventoryOpen}
                         setIsOpen={setIsFourthInventoryOpen}
@@ -489,7 +523,10 @@ const Inventory = () => {
                                 '--rarity-color-10': `${getRarityColor(enlargedItem.rarity)}1A`,
                                 '--rarity-color-05': `${getRarityColor(enlargedItem.rarity)}0D`,
                             }}
-                            onClick={(e) => e.stopPropagation()}
+                            oonClick={(e) => {
+                                e.stopPropagation();
+                                closeEnlargedItem();
+                            }}
                         >
                             <span className="btn-label">
                                     <Button

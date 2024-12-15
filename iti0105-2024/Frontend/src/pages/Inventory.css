@@ -35,6 +35,21 @@ body {
   }
 }
 
+/* KarBux Display */
+.karbux-display {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #39FF14;
+  background-color: #240053;
+  padding: 10px 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
 .btn-aurora {
   --rarity-color: #ffd700; /* Default gold */
   --rarity-color-30: rgba(255, 215, 0, 0.3);
