@@ -77,6 +77,8 @@ json POST_processor(const Bytes &body) {
         result["result"] = generate_redeem_code(v["token"], v["hour"], v["minute"]);
     } else if (v["operation"] == "check_redeem_code" && v.size() == 3) {
         result["result"] = check_redeem_code(v["token"], v["redeem_code"]);
+    } else if (v["operation"] == "admin_token_auth" && v.size() == 2) {
+        result["result"] = admin_token_authentication(v["token"]);
     } else {
         result["result"] = "error";
     }
