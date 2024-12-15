@@ -77,10 +77,15 @@ const Inventory = () => {
     const [isThirdInventoryOpen, setIsThirdInventoryOpen] = useState(false);
     const [isFourthInventoryOpen, setIsFourthInventoryOpen] = useState(false);
 
+    const [karbux, setKarbux] = useState(0);
+
     const [enlargedItem, setEnlargedItem] = useState(null);
     const [errorMessage, setErrorMessage] = useState("");
     const navigate = useNavigate();
     const initialized = useRef(false)
+
+    
+    
 
     useLayoutEffect(() => {
         if (!initialized.current) {
@@ -366,6 +371,34 @@ const Inventory = () => {
         }
     };
 
+    const token = GetToken();
+    let serviceAddress = "http://127.0.0.1:8080/"
+
+            const get_karbux = async () => {
+                try {
+                    const response_karbux = await fetch(serviceAddress + 'nexus/0', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            'operation' : 'get_karbux',
+                            'token' : token,
+                        }),
+                    });
+                    if (!response_karbux.ok) {
+                        alert('Access was: "Failed to connect');
+                        return
+                    }
+                    const karbux2 = await response_karbux.json();
+                    setKarbux(karbux2['result']);
+                } 
+                catch (error) {
+                    alert('Access was: "Failed to connect');
+                }
+            };
+            get_karbux().then()
+
     const InventoryDropdown = ({ isOpen, setIsOpen, label, inventoryItems, setEnlargedItem }) => (
         <div className="relative">
             <Button
@@ -438,6 +471,11 @@ const Inventory = () => {
             <div className="nav-links">
                 <NavLink className="nav-links" style={{maxHeight: 'max-content', backgroundColor: '#240053', border: 'solid #4900A9 2px', marginRight: '1vh', borderRadius: '60px'}} to="../profile">Go to Profile</NavLink>
 
+            </div>
+
+            {/* KarBux Display */}
+            <div className="karbux-display">
+                KarBux: {karbux}
             </div>
 
             <div className="flex flex-col items-center space-y-4 text-white">
