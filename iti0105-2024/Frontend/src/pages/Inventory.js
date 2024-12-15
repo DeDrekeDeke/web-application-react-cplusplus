@@ -399,62 +399,68 @@ const Inventory = () => {
             };
             get_karbux().then()
 
-    const InventoryDropdown = ({ isOpen, setIsOpen, label, inventoryItems, setEnlargedItem }) => (
-        <div className="relative">
-            <Button
-                variant="outline"
-                className="w-[200px]"
-                onClick={() => setIsOpen(!isOpen)}
-                aria-expanded={isOpen}
-                aria-haspopup="true"
-            >
-                {label} <ChevronDown className={`ml-2 h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-            </Button>
-            {isOpen && (
-                <Card className="top-full items-center left-0 mt-2 w-[400px] z-10 border-4 border-fuchsia-950 bg-black">
-                    <CardContent className="p-2">
-                        <div className="grid grid-cols-4 gap-3">
-                            {inventoryItems.filter(item => !item.image.endsWith('.mp4')).map((item) => (
-                                <Button
-                                    key={item.id}
-                                    variant="ghost"
-                                    className={`p-2 h-auto aspect-auto hover:shadow-lg ${getHoverEffectClass(item.rarity)} relative card-glow card-glow-${item.rarity} ${item.locked ? 'cursor-not-allowed opacity-50' : ''}`} 
-                                    onClick={(e) => {
-                                        if (item.locked) {
-                                            e.preventDefault();
-                                            return;
-                                        }
-                                        e.stopPropagation();
-                                        setEnlargedItem(item);
-                                    }}
-                                    disabled={item.locked}
-                                >
-                                    <div className="flex flex-col items-center justify-center">
-                                        {item.locked ? (
-                                            <div className="relative">
-                                                <div className="absolute inset-0 bg-black bg-opacity-80 flex justify-center items-center">
+            const InventoryDropdown = ({ isOpen, setIsOpen, label, inventoryItems, setEnlargedItem }) => (
+                <div className="relative">
+                    {/* Dropdown Button */}
+                    <Button
+                        variant="outline"
+                        className="inventory-dropdown-button"
+                        onClick={() => setIsOpen(!isOpen)}
+                        aria-expanded={isOpen}
+                        aria-haspopup="true"
+                    >
+                        {label} <ChevronDown className={`ml-2 h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                    </Button>
+            
+                    {/* Dropdown Content */}
+                    {isOpen && (
+                        <Card className="inventory-dropdown-content">
+                            <CardContent className="p-4">
+                                <div className="inventory-container">
+                                    {/* Map through items */}
+                                    {inventoryItems.map((item) => (
+                                        <div
+                                            key={item.id}
+                                            className={`inventory-card card-glow card-glow-${item.rarity} ${
+                                                item.locked ? "cursor-not-allowed opacity-50" : ""
+                                            }`}
+                                            onClick={() => {
+                                                if (!item.locked) {
+                                                    setEnlargedItem(item);
+                                                }
+                                            }}
+                                        >
+                                            {/* Item Image */}
+                                            <img
+                                                src={item.image}
+                                                alt={item.name}
+                                                className={`inventory-image ${item.locked ? "opacity-30" : ""}`}
+                                            />
+                                            
+                                            {/* Item Name */}
+                                            <span className={`inventory-title ${getRarityClasses(item.rarity)}`}>{item.name}</span>
+                                            
+                                            {/* Item Quantity */}
+                                            {item.quantity > 1 && (
+                                                <span className="inventory-quantity">{item.quantity}</span>
+                                            )}
+            
+                                            {/* Locked Overlay */}
+                                            {item.locked && (
+                                                <div className="inventory-locked-overlay">
                                                     <Lock className="text-white h-8 w-8" />
                                                 </div>
-                                                <img src={item.image} alt={item.name} className="w-[100px] h-[140px] object-cover opacity-30" />
-                                            </div>
-                                        ) : (
-                                            <img src={item.image} alt={item.name} className="w-[100px] h-[140px] object-cover" />
-                                        )}
-                                        <span className={`text-xs mt-2 text-center ${getRarityClasses(item.rarity)}`}>{item.name}</span>
-                                    </div>
-                                    {item.quantity > 1 && (
-                                        <span className="absolute bottom-6 bg-black text-white rounded-full text-xs w-6 h-6 flex items-center justify-center">
-                                            {item.quantity}
-                                        </span>
-                                    )}
-                                </Button>
-                            ))}
-                        </div>
-                    </CardContent>
-                </Card>
-            )}
-        </div>
-    );
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+                            </CardContent>
+                        </Card>
+                    )}
+                </div>
+            );
+            
+
 
     return (
         <>
