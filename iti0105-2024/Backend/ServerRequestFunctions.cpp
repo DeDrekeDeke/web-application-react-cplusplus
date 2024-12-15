@@ -159,3 +159,13 @@ json open_card(const string &received_token, const string &redeem_code) {
     result["card3"] = cards[2];
     return result;
 }
+string admin_token_authentication(const string &received_token) {
+    if (authenticate_token(received_token)) {
+        if (const string email = who_owns_token(received_token); email == "aranti@taltech.ee" || email == "jopall@taltech.ee" || email == "riplun@taltech.ee") {
+            return "approved";
+        } else {
+            return "declined";
+        }
+    }
+    return "declined";
+}

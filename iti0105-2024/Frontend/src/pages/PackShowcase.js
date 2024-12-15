@@ -6,7 +6,7 @@ import Basketball from '../images/basketball_players/pack/Tal Tech Basketball ca
 import Teachers from '../images/teachers/pack/TalTech Teachers Pack pilt.png';
 import Christmas from '../images/christmas/pack/Taltech Christmas pack.png';
 import Taltech from '../images/taltech/pack/Tal Tech card pack.png';
-import { GetToken, VerifyToken } from "./TokenVerifier";
+import { GetToken, VerifyToken, GetCode } from "./TokenVerifier";
 import { useCollection } from './CollectionContext';
 
 const PackShowcase = () => {
@@ -72,7 +72,6 @@ const navigate = useNavigate()
     const [packImageChosen, setPackImageChosen] = useState(packImage)
     const cardsContainerRef = useRef(null);
     const [buttonText, setButtonText] = useState("Open Pack")
-
     const { collection } = useCollection("")
     const [cardImage1, setCardImage1] = useState("")
     const [cardImage2, setCardImage2] = useState("")
@@ -101,6 +100,7 @@ const navigate = useNavigate()
     }, [navigate]);
 
     const handleButtonClick = () => {
+        
         if (buttonText === "Open Pack") {
             setButtonText("Claim Cards");
             if (!opened.current) {
@@ -110,6 +110,7 @@ const navigate = useNavigate()
             navigate("/shop");
         }
         const token = GetToken();
+        const code = GetCode();
         let serviceAddress = "http://127.0.0.1:8080/"
         if (collection === ""){
             const get_card = async () => {
@@ -122,10 +123,11 @@ const navigate = useNavigate()
                         body: JSON.stringify({
                             'operation' : 'open_card',
                             'token' : token,
+                            'redeem_code' : code,
                         }),
                     });
                     if (!response.ok) {
-                        alert('Access was: "Failed to connect');
+                        navigate('../getpack')
                         return
                     }
                     const data = await response.json();
@@ -133,7 +135,9 @@ const navigate = useNavigate()
                     const card1image = data.card1
                     const card2image = data.card2
                     const card3image = data.card3
-
+                    if (card1image === undefined || card2image === undefined || card3image === undefined) {
+                        navigate('../getpack')
+                    }
                     if (inventoryTeachersData.find(item => item.id2 === card1image)){
                         const teacher1 = inventoryTeachersData.find(item => item.id2 === card1image);
                         setCardImage1(teacher1.image)
@@ -212,7 +216,6 @@ const navigate = useNavigate()
                         return
                     }
                     const data = await response.json();
-                    console.log(data)
                     opened.current = true
                     const card1image = data.card1
                     const card2image = data.card2
@@ -362,7 +365,6 @@ const navigate = useNavigate()
                         return
                     }
                     const karbux = await response_karbux.json();
-                    console.log(karbux)
                     const response = await fetch(serviceAddress + 'nexus/0', {
                         method: 'POST',
                         headers: {
@@ -384,7 +386,6 @@ const navigate = useNavigate()
                         return
                     }
                     const data = await response.json();
-                    console.log(data)
                     opened.current = true
                     const card1image = data.card1
                     const card2image = data.card2
