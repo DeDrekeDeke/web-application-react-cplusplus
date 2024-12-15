@@ -17,4 +17,3 @@ int get_karbux(const string &token);
 string generate_redeem_code(const string &token, const int &hour, const int &minute);
 string check_redeem_code(const string &token, const string &redeem_code);
 json open_card(const string &received_token, const string &redeem_code);
-string admin_token_authentication(const string &received_token);
