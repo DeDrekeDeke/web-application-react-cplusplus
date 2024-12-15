@@ -11,6 +11,7 @@ import Confirmation from "./pages/Confirmation";
 import NoPage from "./pages/NoPage";
 import PackShowcase from "./pages/PackShowcase"; // Import PackShowcase
 import Background from './pages/Background';
+import Admin from './pages/Admin';
 import { CollectionProvider } from './pages/CollectionContext';
 import './App.css';
 
@@ -33,6 +34,7 @@ export default function App() {
                         <Route path="signup" element={<SignUp />} />
                         <Route path="confirmation" element={<Confirmation />} />
                         <Route path="packshowcase" element={<PackShowcase />} />
+                        <Route path="admin" element={<Admin />} />
                         <Route path="*" element={<NoPage />} />
                     </Routes>
                 </BrowserRouter>
