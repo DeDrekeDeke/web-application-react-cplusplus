@@ -2,6 +2,7 @@
 #include "Database.h"
 #include "TokenManager.h"
 #include "CardManager.h"
+#include "RedeemManager.h"
 #include <string>
 #include <iostream>
 using namespace std;
@@ -36,25 +37,6 @@ json fetch_from_inventory(const string &received_token, const string &collection
         return {};
     }
     return get_inventory(email, collection);
-}
-json open_card(const string &received_token) {
-    const string collection = random_collection();
-    const string email = who_owns_token(received_token);
-    if (email.empty()) {
-        return "error";
-    }
-    int co = 0; // for an infinite while loop to be finite
-    vector<string> cards;
-    while(cards.size() < 3 && co <= 105) {
-        cards = random_card(email, collection);
-        co++; // this should never get big hopefully...
-    }
-    add_to_inventory(email, collection, cards);
-    json result;
-    result["card1"] = cards[0];
-    result["card2"] = cards[1];
-    result["card3"] = cards[2];
-    return result;
 }
 json get_account_info(const string &token) {
     const string email = who_owns_token(token);
@@ -127,4 +109,53 @@ int get_karbux(const string &token) {
         return 0;
     }
     return read_from_bank(email);
+}
+string generate_redeem_code(const string &token, const int &hour, const int &minute) {
+    const string email = who_owns_token(token);
+    if (email.empty()) {
+        return "error";
+    }
+    if (email != "aranti@taltech.ee" && email != "jopall@taltech.ee" && email != "riplun@taltech.ee") {
+        return "error";
+    }
+    string redeem_code = create_redeem_code(hour, minute);
+    return redeem_code;
+}
+string check_redeem_code(const string &token, const string &redeem_code) {
+    const string email = who_owns_token(token);
+    if (email.empty()) {
+        return "error";
+    }
+    if (!validate_redeem_code(redeem_code)) {
+        return "Incorrect code";
+    }
+    if (has_redeem_code_been_already_used(redeem_code, email)) {
+        return "Code already used";
+    }
+    return "Code can be redeemed";
+}
+json open_card(const string &received_token, const string &redeem_code) {
+    if (check_redeem_code(received_token, redeem_code) != "Code can be redeemed") {
+        return "error";
+    }
+    const string email = who_owns_token(received_token);
+    if (email.empty()) {
+        return "error";
+    }
+    if (!redeem_redeem_code(redeem_code, email)) {
+        return "error";
+    }
+    const string collection = random_collection();
+    int co = 0; // for an infinite while loop to be finite
+    vector<string> cards;
+    while(cards.size() < 3 && co <= 105) {
+        cards = random_card(email, collection);
+        co++; // this should never get big hopefully...
+    }
+    add_to_inventory(email, collection, cards);
+    json result;
+    result["card1"] = cards[0];
+    result["card2"] = cards[1];
+    result["card3"] = cards[2];
+    return result;
 }

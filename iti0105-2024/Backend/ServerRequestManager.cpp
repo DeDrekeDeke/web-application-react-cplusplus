@@ -63,8 +63,8 @@ json POST_processor(const Bytes &body) {
         result["result"] = "approved";
     } else if (v["operation"] == "get_inventory" && v.size() == 3) {
         result = fetch_from_inventory(v["token"], v["collection"]);
-    } else if (v["operation"] == "open_card" && v.size() == 2) {
-        result = open_card(v["token"]);
+    } else if (v["operation"] == "open_card" && v.size() == 3) {
+        result = open_card(v["token"], v["redeem_code"]);
     } else if (v["operation"] == "get_account_info" && v.size() == 2) {
         result = get_account_info(v["token"]);
     } else if (v["operation"] == "buy_card_pack" && v.size() == 4) {
@@ -73,6 +73,10 @@ json POST_processor(const Bytes &body) {
         result["result"] = sell_card(v["token"], v["card"], v["quantity"]);
     } else if (v["operation"] == "get_karbux" && v.size() == 2) {
         result["result"] = get_karbux(v["token"]);
+    } else if (v["operation"] == "generate_redeem_code" && v.size() == 4) {
+        result["result"] = generate_redeem_code(v["token"], v["hour"], v["minute"]);
+    } else if (v["operation"] == "check_redeem_code" && v.size() == 3) {
+        result["result"] = check_redeem_code(v["token"], v["redeem_code"]);
     } else {
         result["result"] = "error";
     }
