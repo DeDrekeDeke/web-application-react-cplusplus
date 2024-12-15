@@ -4,14 +4,14 @@ import './GetPack.css';
 import "bootstrap/dist/css/bootstrap.css";
 import NavBar from "./NavBar";
 import packImage from '../images/Karttech_mystery.png';
-import {GetToken, VerifyToken} from "./TokenVerifier";
+import {GetToken, VerifyToken, SaveCode} from "./TokenVerifier";
 import { useCollection } from './CollectionContext';
 
 const GetPack = () => {
     const [code, setCode] = useState("");
     const [error, setError] = useState("");
     const navigate = useNavigate();
-    const {collection, setCollection} = useCollection("")
+    const { setCollection} = useCollection("")
     const initialized = useRef(false)
     useLayoutEffect(() => {
         if (!initialized.current) {
@@ -24,15 +24,53 @@ const GetPack = () => {
             check().then();
         }
     }, [navigate]);
+    const token = GetToken();
+    let serviceAddress = "http://127.0.0.1:8080/"
     const submitCode = () => {
-        if (code.trim() === "") {
-            setError("Please enter a valid code.");
-            return;
-        }
+        const check_redeem_code = async () => {
+            try {
+                const response = await fetch(serviceAddress + 'nexus/0', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        'operation' : 'check_redeem_code',
+                        'token' : token,
+                        'redeem_code' : code,
+                    }),
+                });
+                if (!response.ok) {
+                    navigate("../login");
+                    return
+                }
+                const data = await response.json();
+                console.log(data['result'])
+                if (data['result'] === 'Incorrect code') {               
+                    setError("Incorrect code")
+                    return;
+                }
+                if (data['result'] === 'Code already used') {               
+                    setError("Code already used")
+                    return;
+                }
+                if (data['result'] === 'error') {               
+                    setError("Incorrect code")
+                    return;
+                }
+                if (data['result'] === 'Code can be redeemed') {
+                    SaveCode(code)            
+                    setCode(code)   
+                    navigate('../packshowcase');
+                }
+    
+            } catch (error) {
+                navigate("../login");
+            }
+        };
+        check_redeem_code().then()
         setError("");
-        setCode("");
         setCollection("")
-        navigate("/PackShowcase");
     };
 
     return (

@@ -34,7 +34,7 @@ const Profile = () => {
                         }),
                     });
                     if (!response.ok) {
-                        alert('Access was: "Failed to connect');
+                        navigate('../login')
                         return
                     }
                     const data = await response.json();
@@ -42,7 +42,7 @@ const Profile = () => {
                     setCreated(data['Created'])
                     setKarbux(data['Karbux'])
                 } catch (error) {
-                    alert('Access was: "Failed to connect');
+                    navigate('../login')
                 }
             };
             get_info().then()

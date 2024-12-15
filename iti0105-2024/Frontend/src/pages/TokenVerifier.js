@@ -76,4 +76,21 @@ const VerifyAdminToken = async (token) => {
         return TestValue
     }
 };
-export {VerifyToken, VerifyAdminToken, GetToken, SaveToken, RemoveToken};
+
+const GetCode = () => {
+        const codeString = sessionStorage.getItem('code');
+        if (!codeString) return "";
+        try {
+            const codes = JSON.parse(codeString);
+            return codes['code'] || "";
+        } catch {
+            return "";
+        }
+    };
+
+const SaveCode = (givenCode) => {
+    console.log(givenCode)
+    if (!givenCode) return;
+    sessionStorage.setItem('code', JSON.stringify({ code: givenCode }));
+};
+export {VerifyToken, VerifyAdminToken, GetToken, SaveToken, RemoveToken, GetCode, SaveCode};
