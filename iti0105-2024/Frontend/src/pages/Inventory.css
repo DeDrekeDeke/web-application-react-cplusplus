@@ -485,9 +485,17 @@ body {
 }
 
 .inventory-quantity {
-  color: white; /* Set your desired color */
-  font-weight: bold; /* Optional: Make it stand out */
-  font-size: 1.5rem; /* Optional: Adjust size for better readability */
+  position: absolute; /* Positioning */
+    bottom: 6px; /* Distance from the bottom */
+    background-color: black; /* Background color */
+    color: white; /* Text color */
+    border-radius: 50%; /* Makes it circular */
+    font-size: 0.75rem; /* Matches `text-xs` */
+    width: 1.5rem; /* Matches `w-6` */
+    height: 1.5rem; /* Matches `h-6` */
+    display: flex; /* Flexbox for centering */
+    align-items: center; /* Centers text vertically */
+    justify-content: center; /* Centers text horizontally */
 }
 
 
