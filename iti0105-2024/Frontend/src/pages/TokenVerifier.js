@@ -46,4 +46,34 @@ const VerifyToken = async (token) => {
         return TestValue
     }
 };
-export {VerifyToken, GetToken, SaveToken, RemoveToken};
+const VerifyAdminToken = async (token) => {
+    const serviceAddress = "http://127.0.0.1:8080/";
+    const TestValue = false; // the value has to be false for tokens to work
+    if (!token || token.length !== 50) {
+        return TestValue;
+    }
+    try {
+        const response = await fetch(`${serviceAddress}nexus/0`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                "operation": 'admin_token_auth',
+                "token" : token,
+            }),
+        });
+        if (!response.ok) {
+            return TestValue;
+        }
+        const data = await response.json();
+        if (data.result === "approved") {
+            return true
+        } else {
+            return TestValue
+        }
+    } catch (error) {
+        return TestValue
+    }
+};
+export {VerifyToken, VerifyAdminToken, GetToken, SaveToken, RemoveToken};
