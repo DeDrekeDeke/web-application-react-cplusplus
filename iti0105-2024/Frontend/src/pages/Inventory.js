@@ -77,15 +77,40 @@ const Inventory = () => {
     const [isThirdInventoryOpen, setIsThirdInventoryOpen] = useState(false);
     const [isFourthInventoryOpen, setIsFourthInventoryOpen] = useState(false);
 
-    const [karbux, setKarbux] = useState(0);
-
     const [enlargedItem, setEnlargedItem] = useState(null);
     const [errorMessage, setErrorMessage] = useState("");
     const navigate = useNavigate();
     const initialized = useRef(false)
 
-    
-    
+    const [karbux, setKarbux] = useState(''); // User's KarBux
+
+    const token = GetToken();
+    let serviceAddress = "http://127.0.0.1:8080/"
+
+            const get_karbux = async () => {
+                try {
+                    const response_karbux = await fetch(serviceAddress + 'nexus/0', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            'operation' : 'get_karbux',
+                            'token' : token,
+                        }),
+                    });
+                    if (!response_karbux.ok) {
+                        alert('Access was: "Failed to connect');
+                        return
+                    }
+                    const karbux2 = await response_karbux.json();
+                    setKarbux(karbux2['result']);
+                } 
+                catch (error) {
+                    alert('Access was: "Failed to connect');
+                }
+            };
+            get_karbux().then()
 
     useLayoutEffect(() => {
         if (!initialized.current) {
@@ -371,99 +396,69 @@ const Inventory = () => {
         }
     };
 
-    const token = GetToken();
-    let serviceAddress = "http://127.0.0.1:8080/"
-
-            const get_karbux = async () => {
-                try {
-                    const response_karbux = await fetch(serviceAddress + 'nexus/0', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify({
-                            'operation' : 'get_karbux',
-                            'token' : token,
-                        }),
-                    });
-                    if (!response_karbux.ok) {
-                        alert('Access was: "Failed to connect');
-                        return
-                    }
-                    const karbux2 = await response_karbux.json();
-                    setKarbux(karbux2['result']);
-                } 
-                catch (error) {
-                    alert('Access was: "Failed to connect');
-                }
-            };
-            get_karbux().then()
-
-            const InventoryDropdown = ({ isOpen, setIsOpen, label, inventoryItems, setEnlargedItem }) => (
-                <div className="relative">
-                    {/* Dropdown Button */}
-                    <Button
-                        variant="outline"
-                        className="inventory-dropdown-button"
-                        onClick={() => setIsOpen(!isOpen)}
-                        aria-expanded={isOpen}
-                        aria-haspopup="true"
-                    >
-                        {label} <ChevronDown className={`ml-2 h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`} />
-                    </Button>
-            
-                    {/* Dropdown Content */}
-                    {isOpen && (
-                        <Card className="inventory-dropdown-content">
-                            <CardContent className="p-4">
-                                <div className="inventory-container">
-                                    {/* Map through items */}
-                                    {inventoryItems.map((item) => (
-                                        <div
-                                            key={item.id}
-                                            className={`inventory-card card-glow card-glow-${item.rarity} ${
-                                                item.locked ? "cursor-not-allowed opacity-50" : ""
-                                            }`}
-                                            onClick={() => {
-                                                if (!item.locked) {
-                                                    setEnlargedItem(item);
-                                                }
-                                            }}
-                                        >
-                                            {/* Item Image */}
-                                            <img
-                                                src={item.image}
-                                                alt={item.name}
-                                                className={`inventory-image ${item.locked ? "opacity-30" : ""}`}
-                                            />
-                                            
-                                            {/* Item Name */}
-                                            <span className={`inventory-title ${getRarityClasses(item.rarity)}`}>{item.name}</span>
-                                            
-                                            {/* Item Quantity */}
-                                            {item.quantity > 1 && (
-                                                <span className="inventory-quantity">{item.quantity}</span>
-                                            )}
-            
-                                            {/* Locked Overlay */}
-                                            {item.locked && (
-                                                <div className="inventory-locked-overlay">
+    const InventoryDropdown = ({ isOpen, setIsOpen, label, inventoryItems, setEnlargedItem }) => (
+        <div className="relative">
+            <Button
+                variant="outline"
+                className="w-[200px]"
+                onClick={() => setIsOpen(!isOpen)}
+                aria-expanded={isOpen}
+                aria-haspopup="true"
+            >
+                {label} <ChevronDown className={`ml-2 h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+            </Button>
+            {isOpen && (
+                <Card className="top-full items-center left-0 mt-2 w-full sm:w-[600px] md:w-[700px] lg:w-[800px] z-10 border-4 border-fuchsia-950 bg-black">
+                    <CardContent className="p-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                            {inventoryItems.filter(item => !item.image.endsWith('.mp4')).map((item) => (
+                                <Button
+                                    key={item.id}
+                                    variant="ghost"
+                                    className={`p-2 h-auto aspect-auto hover:shadow-lg ${getHoverEffectClass(item.rarity)} relative card-glow card-glow-${item.rarity} ${item.locked ? 'cursor-not-allowed opacity-50' : ''}`} 
+                                    onClick={(e) => {
+                                        if (item.locked) {
+                                            e.preventDefault();
+                                            return;
+                                        }
+                                        e.stopPropagation();
+                                        setEnlargedItem(item);
+                                    }}
+                                    disabled={item.locked}
+                                >
+                                    <div className="flex flex-col items-center justify-center">
+                                        {item.locked ? (
+                                            <div className="relative">
+                                                <div className="absolute inset-0 bg-black bg-opacity-80 flex justify-center items-center">
                                                     <Lock className="text-white h-8 w-8" />
                                                 </div>
-                                            )}
-                                        </div>
-                                    ))}
-                                </div>
-                            </CardContent>
-                        </Card>
-                    )}
-                </div>
-            );
-            
-
+                                                <img src={item.image} alt={item.name} className="w-full sm:w-[120px] md:w-[150px] lg:w-[180px] xl:w-[200px] h-auto max-h-[280px] object-cover opacity-30" />
+                                            </div>
+                                        ) : (
+                                            <img src={item.image} alt={item.name} className="w-full sm:w-[120px] md:w-[150px] lg:w-[180px] xl:w-[200px] h-auto max-h-[280px] object-cover" />
+                                        )}
+                                        <span className={`text-xs mt-2 text-center ${getRarityClasses(item.rarity)}`}>{item.name}</span>
+                                    </div>
+                                    {item.quantity > 1 && (
+                                        <span className="absolute bottom-6 bg-black text-white rounded-full text-xs w-6 h-6 flex items-center justify-center">
+                                            {item.quantity}
+                                        </span>
+                                    )}
+                                </Button>
+                            ))}
+                        </div>
+                    </CardContent>
+                </Card>
+            )}
+        </div>
+    );
 
     return (
         <>
+        {/* KarBux Display */}
+        <div className="karbux-display">
+                KarBux: {karbux}
+            </div>
             <nav className="navbar">
                 <div className="nav-links">
                     <Row>
@@ -477,11 +472,6 @@ const Inventory = () => {
             <div className="nav-links">
                 <NavLink className="nav-links" style={{maxHeight: 'max-content', backgroundColor: '#240053', border: 'solid #4900A9 2px', marginRight: '1vh', borderRadius: '60px'}} to="../profile">Go to Profile</NavLink>
 
-            </div>
-
-            {/* KarBux Display */}
-            <div className="karbux-display">
-                KarBux: {karbux}
             </div>
 
             <div className="flex flex-col items-center space-y-4 text-white">
@@ -503,7 +493,7 @@ const Inventory = () => {
                     />
                 </div>
 
-                <div className={`mt-4 ${isSecondInventoryOpen ? 'translate-y-[4vh]' : ''}`}>
+                <div className={`mt-4 ${isFirstInventoryOpen ? 'translate-y-[4vh]' : ''}${isSecondInventoryOpen ? 'translate-y-[4vh]' : ''}`}>
                     <InventoryDropdown
                         isOpen={isThirdInventoryOpen}
                         setIsOpen={setIsThirdInventoryOpen}
@@ -513,7 +503,7 @@ const Inventory = () => {
                     />
                 </div>
 
-                <div className={`mt-4 ${isThirdInventoryOpen ? 'translate-y-[4vh]' : ''}`}>
+                <div className={`mt-4 ${isFirstInventoryOpen ? 'translate-y-[4vh]' : ''}${isSecondInventoryOpen ? 'translate-y-[4vh]' : ''}${isThirdInventoryOpen ? 'translate-y-[4vh]' : ''}`}>
                     <InventoryDropdown
                         isOpen={isFourthInventoryOpen}
                         setIsOpen={setIsFourthInventoryOpen}
@@ -533,7 +523,10 @@ const Inventory = () => {
                                 '--rarity-color-10': `${getRarityColor(enlargedItem.rarity)}1A`,
                                 '--rarity-color-05': `${getRarityColor(enlargedItem.rarity)}0D`,
                             }}
-                            onClick={(e) => e.stopPropagation()}
+                            oonClick={(e) => {
+                                e.stopPropagation();
+                                closeEnlargedItem();
+                            }}
                         >
                             <span className="btn-label">
                                     <Button

@@ -1,4 +1,3 @@
-/* Reset and Base Styling */
 html {
   font-size: 16px;
   box-sizing: border-box;
@@ -15,125 +14,9 @@ body {
   margin: 0;
   padding: 0;
   height: 100%;
-  font-family: Arial, sans-serif; /* Changed to match .shop-container */
-  background: linear-gradient(to bottom, black 0%, #260057 100%); /* Optional: consistent background */
-  color: white; /* Optional: consistent text color */
+  font-family: sans-serif;
 }
 
-.MuiCardContent-root {
-  background-color: gray;
-  padding: 20px;
-  border-radius:
-}
-
-/* Shop Container and Header */
-.shop-container {
-  font-family: Arial, sans-serif;
-  background: linear-gradient(to bottom, black 0%, #260057 100%);
-  color: white;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 20px;
-}
-
-.shop-header {
-  text-align: center;
-  width: 100%;
-  padding: 20px;
-  margin-bottom: 40px;
-  z-index: 1;
-}
-
-.shop-title {
-  font-size: 4rem;
-  font-weight: bold;
-}
-
-.shop-text-green {
-  color: #39FF14;
-}
-
-.shop-text-yellow {
-  color: #DFFF00;
-}
-
-.packs-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-  width: 80%;
-  max-width: 1200px;
-  margin: 0 auto;
-  z-index: 1;
-}
-
-/* Pack Card Styling */
-.pack-card {
-  background: #333333;
-  border-radius: 10px;
-  padding: 15px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  box-shadow: 0 4px 8px #f760e7;
-}
-
-.pack-image {
-  width: 100%;
-  max-width: 150px;
-  border-radius: 10px;
-  margin-bottom: 10px;
-}
-
-.pack-price {
-  font-size: 1.2rem;
-  color: #39FF14;
-  margin: 10px 0;
-}
-
-/* Buy Button Styling */
-.buy-button {
-  background-color: #240053;
-  border: solid #4900A9 2px;
-  border-radius: 10px;
-  color: white;
-  padding: 1vh;
-  cursor: pointer;
-  transition: border 0.3s;
-  z-index: 1;
-}
-
-.buy-button:hover {
-  border-color: #f760e7;
-}
-
-/* KarBux Display */
-.karbux-display {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #39FF14;
-  background-color: #240053;
-  padding: 10px 15px;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-  z-index: 1;
-}
-
-.error-message {
-  margin-top: 20px;
-  color: red;
-  font-size: 1.2rem;
-  text-align: center;
-  font-weight: bold;
-}
-
-/* Button Aurora Animations (unchanged) */
 @keyframes btn-glow {
   0% {
     background-position: 0 100%;
@@ -152,14 +35,28 @@ body {
   }
 }
 
-/* Aurora Buttons */
+/* KarBux Display */
+.karbux-display {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #39FF14;
+  background-color: #240053;
+  padding: 10px 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
 .btn-aurora {
   --rarity-color: #ffd700; /* Default gold */
   --rarity-color-30: rgba(255, 215, 0, 0.3);
   --rarity-color-10: rgba(255, 215, 0, 0.1);
   --rarity-color-05: rgba(255, 215, 0, 0.05);
 
-  display: inline-block;
+  display: inline-block; 
   max-width: 100%; 
 }
 
@@ -214,6 +111,7 @@ body {
   max-width: 100%;
 }
 
+
 .btn-background:before {
   content: "";
   position: absolute;
@@ -227,6 +125,7 @@ body {
     0 0 1.25rem var(--rarity-color),
     inset 0 0 0.625rem var(--rarity-color);
 }
+
 
 .btn-background:after {
   content: "";
@@ -308,14 +207,10 @@ body {
   position: relative;
   overflow: hidden;
   max-width: 100%;
-  background: #333333;
-  border-radius: 10px;
-  padding: 15px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  box-shadow: 0 4px 8px #f760e7;
+  border: 0.0625rem solid #ccc; 
+  border-radius: 0.25rem; 
+  padding: 1rem;
+  background: #fff;
   box-sizing: border-box;
   transition: padding 0.3s, border-radius 0.3s;
 }
@@ -338,7 +233,6 @@ body {
   pointer-events: none;
 }
 
-/* Rarity-Specific Card Glows */
 .card-glow-common::before {
   background: linear-gradient(
     to bottom right,
@@ -425,122 +319,15 @@ body {
   font-size: 0.85rem;
 }
 
-/* INVENTORY SECTION */
-/* Make the inventory items appear larger and more spacious */
-.inventory-container {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 4 columns in one row */
-  gap: 30px;
-  width: 90%;
-  max-width: 1400px;
-  margin: 40px auto;
-}
-
-.inventory-card {
-  background: #333333;
-  border-radius: 10px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  position: relative;
-  box-shadow: 0 6px 12px #f760e7;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.inventory-card:hover {
-  transform: scale(1.05);
-  box-shadow: 0 8px 16px #f760e7;
-}
-
-
-.inventory-image {
-  width: 100%;
-  max-width: 200px;
-  height: auto;
-  border-radius: 10px;
-  object-fit: cover;
-  margin-bottom: 15px;
-}
-
-.inventory-title {
-  font-size: 1.2rem;
-  color: #fff;
-  margin: 15px 0;
-}
-
-/* Locked Overlay */
-.inventory-locked {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.inventory-locked-icon {
-  font-size: 2.5rem;
-  color: #fff;
-  opacity: 0.9;
-}
-
-.inventory-quantity {
-  position: absolute; /* Positioning */
-    bottom: 6px; /* Distance from the bottom */
-    background-color: black; /* Background color */
-    color: white; /* Text color */
-    border-radius: 50%; /* Makes it circular */
-    font-size: 0.75rem; /* Matches `text-xs` */
-    width: 1.5rem; /* Matches `w-6` */
-    height: 1.5rem; /* Matches `h-6` */
-    display: flex; /* Flexbox for centering */
-    align-items: center; /* Centers text vertically */
-    justify-content: center; /* Centers text horizontally */
-}
-
-
-/* Quantity Badge */
-.quantity-badge {
-  position: absolute;
-  bottom: 6px;
-  right: 6px;
-  background: black;
-  color: white;
-  border-radius: 50%;
-  font-size: 0.75rem;
-  width: 24px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-/* Responsive Adjustments for Inventory */
-@media (max-width: 1200px) {
-  .inventory-container {
-    grid-template-columns: repeat(3, 1fr); /* 3 columns for medium screens */
+@media (max-width: 400px), (max-height: 500px) {
+  .enlarged-card {
+    padding: 0.3rem;
   }
-}
-
-@media (max-width: 900px) {
-  .inventory-container {
-    grid-template-columns: repeat(2, 1fr); /* 2 columns for smaller screens */
+  .enlarged-card img,
+  .enlarged-card video {
+    max-height: 40vh; 
   }
-}
-
-@media (max-width: 600px) {
-  .inventory-container {
-    grid-template-columns: 1fr; /* 1 column for mobile screens */
-  }
-
-  .inventory-card {
-    padding: 15px;
-  }
-
-  .inventory-image {
-    max-width: 160px;
-  }
-
-  .inventory-title {
-    font-size: 1.1rem;
+  .btn-label {
+    font-size: 0.8rem;
   }
 }
