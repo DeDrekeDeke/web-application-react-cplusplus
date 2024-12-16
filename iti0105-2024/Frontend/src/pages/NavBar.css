@@ -17,10 +17,30 @@
   padding: 1vh;
 }
 
-.profile_pic{
-  width: 10vh;
-  height: 10vh;
-  border: solid #f760e7;
+.profile_pic {
+  width: 15vw;
+  height: 15vw;
+  border: 2px solid #f760e7;
+  border-radius: 50%;
+  overflow: hidden;
+  min-width: 60px;
+  min-height: 60px;
+  max-width: 100px;
+  max-height: 100px;
+}
+
+@media (max-width: 768px) {
+  .profile_pic {
+    width: 20vw;
+    height: 20vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile_pic {
+    width: 25vw;
+    height: 25vw;
+  }
 }
 .container{
   align-items: center;
