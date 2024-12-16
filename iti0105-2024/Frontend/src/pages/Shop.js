@@ -87,21 +87,21 @@ const Shop = () => {
                 <div className="pack-card">
                     <img src={Basketball} className="pack-image" />
                     <p className="pack-price">400 KarBux</p>
-                    <button className="buy-button" onClick={() => handleBuy(300, "Basketball")}>BUY</button>
+                    <button className="buy-button" onClick={() => handleBuy(400, "Basketball")}>BUY</button>
                 </div>
 
                 {/*Pack 2*/}
                 <div className="pack-card">
                     <img src={Christmas} className="pack-image" />
                     <p className="pack-price">400 KarBux</p>
-                    <button className="buy-button" onClick={() => handleBuy(500, "Christmas")}>BUY</button>
+                    <button className="buy-button" onClick={() => handleBuy(400, "Christmas")}>BUY</button>
                 </div>
 
                 {/*Pack 3*/}
                 <div className="pack-card">
                     <img src={Taltech} className="pack-image" />
                     <p className="pack-price">400 KarBux</p>
-                    <button className="buy-button" onClick={() => handleBuy(450, "Taltech")}>BUY</button>
+                    <button className="buy-button" onClick={() => handleBuy(400, "Taltech")}>BUY</button>
                 </div>
 
                 {/*Pack 4*/}
