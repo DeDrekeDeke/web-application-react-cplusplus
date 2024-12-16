@@ -3,6 +3,7 @@ import NavBar from './NavBar';
 import {NavLink, useNavigate} from "react-router-dom";
 import {useState, useLayoutEffect, useRef} from "react";
 import {GetToken, VerifyToken, RemoveToken} from "./TokenVerifier";
+import profile from "../images/KARTECH Logo.png"
 
 const Profile = () => {
     const navigate = useNavigate();
@@ -80,14 +81,21 @@ const Profile = () => {
             <NavBar />
             <div className='flex items-center justify-center relative w-fit ml-auto mr-auto p-4 backdrop-blur-sm rounded-xl border-current border-2 mt-4'>
                 <div className="flex space-x-20">
-                <div className='text-sm text-left text-white'>
-                    <p>Nickname: {nickname}</p>
-                    <p>Created: {created}</p>
-                    <p>KarBux: {karbux}</p>
-                </div>
-                <div className='profile_pic'>
-
-                </div>
+                    <div className='text-sm text-left text-white'>
+                        <p>Nickname: {nickname}</p>
+                        <p>Created: {created}</p>
+                        <p>KarBux: {karbux}</p>
+                    </div>
+                    <div className="profile_pic relative overflow-hidden rounded-full">
+                        <img 
+                            src={profile} 
+                            style={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            }}
+                        />
+                    </div>
                 </div>
                 </div>
             <div className='nav-links'>
